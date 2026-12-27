@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mostafa Mahmoud courses</title>
-<meta name="claude:search" content="Course website for Mostafa Mahmoud, a customer service and training specialist. Visitors browse courses for beginners, trainers and team leads, open each outline, and prepare an enrolment message. English and Arabic. Looks like a theatre stage in oxblood velvet and powder blue, with a headset in the spotlight and a portrait of the trainer. Also: training academy landing page, online course storefront.">
+<meta name="claude:search" content="Course website for Mostafa Mahmoud, a customer service and training specialist. Visitors browse courses for beginners, trainers and team leads, open each outline, and prepare an enrolment message. English and Arabic. Opens on a 3D theatre stage in oxblood velvet and powder blue: curtains part, a headset sits in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
 <meta name="description" content="Customer service and training courses by Mostafa Mahmoud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,14 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 :focus-visible{outline:3px solid #4d8fc0;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+{
+const m=q=>matchMedia(q).matches,n=navigator;
+let gl=null;
+try{gl=!m('(prefers-reduced-motion:reduce)')&&!n.connection?.saveData&&!(n.deviceMemory<=2)&&innerHeight>=500&&document.createElement('canvas').getContext('webgl2')}catch{}
+if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_lose_context')?.loseContext()}
+}
+</script>
 </head>
 <body>
 
@@ -43,11 +51,46 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 </style>
 <header class="top"><div class="in">
 <a class="me" href="#home" data-ar="مصطفى محمود">Mostafa Mahmoud</a>
-<nav><a href="#courses" data-ar="الكورسات">Courses</a><a href="#method" data-ar="طريقة التدريب">How he trains</a><a href="#about" data-ar="عن مصطفى">About</a></nav>
+<nav><a href="#courses" data-ar="الكورسات">Courses</a><a href="#act" data-ar="طريقة التدريب">How he trains</a><a href="#about" data-ar="عن مصطفى">About</a></nav>
 <button id="lang" type="button" lang="ar">العربية</button>
 </div></header>
 
 <style>
+.show{position:relative;background:var(--night)}
+.pin>canvas{display:none}
+.live .show{height:480svh}
+.live .pin{position:sticky;top:68px;height:calc(100svh - 68px);min-height:520px;overflow:hidden;background:#14050a;color:#fff}
+.live .pin>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.live.lit .pin>canvas{opacity:1}
+.live .stage{position:absolute;inset:0;background:none;overflow:visible;padding-top:clamp(28px,6.5svh,64px)}
+.live .beam,.live .floor,.live .set{display:none}
+.live .stage .cur{width:50.2%;border-radius:0;animation:none;z-index:-1;transition:visibility 0s .5s}
+.live.lit .stage .cur{visibility:hidden}
+.live .say{position:static;width:min(1240px,calc(100% - 36px))}
+.live .stage h1{font-size:clamp(33px,min(5.5vw,10svh),92px);line-height:1.06}
+.live .stage p{position:absolute;inset-inline-start:max(5vw,20px);bottom:clamp(26px,5svh,46px);margin:0;width:min(330px,29vw);text-align:start;text-shadow:0 1px 14px #14050a}
+.live .cta{position:absolute;inset-inline-end:max(5vw,20px);bottom:clamp(26px,5svh,46px);flex-direction:column;align-items:stretch}
+.live:lang(ar) .stage h1{line-height:1.28;font-size:clamp(33px,min(5.6vw,9.4svh),80px)}
+.live .method{position:absolute;inset:0;padding:0;background:none;pointer-events:none}
+.live .method .in{position:static;max-width:none}
+.live .method h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.live .method ol{display:block;margin:0}
+.live .method li{position:absolute;inset-inline-start:max(5vw,20px);bottom:clamp(70px,13svh,130px);width:min(430px,calc(100% - 40px));padding:0;opacity:0}
+.live .method li::before{content:none}
+.live .method h3{white-space:nowrap;font-size:clamp(38px,min(6vw,10svh),80px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.live:lang(ar) .method h3{line-height:1.35;letter-spacing:0;margin-bottom:6px}
+.live .method p{font-size:18px;color:#f4e4e1}
+.veil{display:none}
+.live .veil{display:block;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(to right,#14050ae0,#14050a80 34%,#14050a00 62%)}
+.live[dir=rtl] .veil{transform:scaleX(-1)}
+.reel{display:none}
+.live .reel{display:flex;gap:6px;position:absolute;inset-inline:max(5vw,20px);bottom:clamp(26px,5svh,46px);opacity:0}
+.reel i{flex:1;height:4px;background:#ffffff38}
+.reel b{display:block;height:100%;background:var(--sky);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .reel b{transform-origin:right}
+@media(max-width:760px){.live .stage h1{font-size:clamp(27px,min(7.2vw,6.2svh),52px)}.live:lang(ar) .stage h1{font-size:clamp(31px,min(9.4vw,6.2svh),54px)}.live .stage p{text-wrap:balance;inset-inline:22px;width:auto;bottom:92px;text-align:center;font-size:16px;margin-inline:auto;max-width:25em}.live .cta{inset-inline:18px;bottom:24px;flex-flow:row nowrap;justify-content:center}.live .cta .btn{padding-inline:16px;font-size:15px;flex:0 1 190px}.live .stage::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#14050a00,#14050acc 60%)}.live .veil,.live[dir=rtl] .veil{transform:none;background:linear-gradient(#14050a00 58%,#14050ac0 74%,#14050af0)}.live .method li{bottom:clamp(56px,9svh,90px)}.live .method p{font-size:16px}}
+.mark{display:none}
+.live .mark{display:block;position:absolute;top:calc(380svh / 3 + 20px)}
 .stage{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) 0 0}
 .beam{position:absolute;inset:0;background:linear-gradient(#ffe3cf4d,#ffe3cf12);clip-path:polygon(43% 0,57% 0,84% 100%,16% 100%)}
 .cur{position:absolute;top:0;bottom:0;width:clamp(30px,17vw,300px);background:linear-gradient(#17050a99,#17050a00 34%,#17050a00 62%,#17050acc),repeating-linear-gradient(90deg,#3a0a15 0,#6b1729 13px,#8f2a40 22px,#7a1d32 31px,#4a0e1b 44px,#5e1424 53px,#7d2035 61px,#3a0a15 74px);animation:open 1.3s cubic-bezier(.2,.7,.2,1) both}
@@ -63,7 +106,8 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .set{position:relative;display:block;width:min(470px,78%);margin:22px auto 0}
 </style>
 <main>
-<section class="stage" id="home">
+<div class="show" id="home"><i class="mark" id="act"></i><div class="pin"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
+<section class="stage">
 <div class="beam"></div><div class="floor"></div>
 <div class="cur l"></div><div class="cur r"></div>
 <div class="say">
@@ -91,6 +135,26 @@ The live call is the show.</h1>
 <rect x="176" y="264" width="52" height="30" rx="15" fill="#bdd7ea" transform="rotate(-8 202 279)"/><path d="M186 286q18 4 34-4" stroke="#7fa5be" stroke-width="5" fill="none" stroke-linecap="round"/>
 </svg>
 </section>
+
+<style>
+.method{background:#5e1424;color:#fff}.method p{color:#f0dcda}
+.method ol{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.method li{padding-inline-end:28px}
+.method li::before{content:"";display:block;height:14px;margin-inline-end:-28px;margin-bottom:22px;background:#a34a5b}
+.method li:nth-child(2)::before{background:#dca9ad}.method li:nth-child(3)::before{background:#bdd7ea;margin-inline-end:0}
+.method h3{font-size:24px;line-height:1.35;margin-bottom:8px}
+@media(max-width:720px){.method ol{grid-template-columns:minmax(0,1fr);gap:30px}.method li{padding:0}.method li::before{margin-inline-end:0!important}.method li:nth-child(1)::before{width:33%}.method li:nth-child(2)::before{width:66%}}
+</style>
+<section class="band method" id="method"><div class="in">
+<h2 data-ar="تدريب بيتستخدم في الشغل">Training that gets used</h2>
+<ol>
+<li><h3 data-ar="نتدرب">Rehearse</h3><p data-ar="تتمرن على المواقف نفسها اللي هتقابلها، وتغلط من غير ما العميل يكون على الخط.">Practise the situations you will really face, and make your mistakes with no customer on the line.</p></li>
+<li><h3 data-ar="نطلع لايف">Go live</h3><p data-ar="تاخد اللي اتعلمته لمكالمات حقيقية، ومعاك كوتشينج على الحاجات اللي محتاجة تتحسن.">Take it to real calls, with coaching on the parts that need work.</p></li>
+<li><h3 data-ar="نراجع">Check back</h3><p data-ar="نشوف إيه اللي ثبت بعد شهر، وبعد ٣ شهور، وبعد ٦ شهور. تدريب أقل ومتابعة أكتر.">See what stuck after one month, three months and six. Train less, check more.</p></li>
+</ol>
+</div></section>
+<div class="reel" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</div></div>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:36px}
@@ -124,24 +188,6 @@ details[open] summary i{background-size:100% 3px,0 0}
 <div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><button class="btn" type="button" data-c="0" data-ar="عايز أسجل">Ask for a place</button></div><ol id="lo"></ol></div>
 <h3 class="sub" data-ar="للمدربين والتيم ليدرز">For trainers and team leads</h3>
 <div id="list"></div>
-</div></section>
-
-<style>
-.method{background:#5e1424;color:#fff}.method p{color:#f0dcda}
-.method ol{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-.method li{padding-inline-end:28px}
-.method li::before{content:"";display:block;height:14px;margin-inline-end:-28px;margin-bottom:22px;background:#a34a5b}
-.method li:nth-child(2)::before{background:#dca9ad}.method li:nth-child(3)::before{background:#bdd7ea;margin-inline-end:0}
-.method h3{font-size:24px;line-height:1.35;margin-bottom:8px}
-@media(max-width:720px){.method ol{grid-template-columns:minmax(0,1fr);gap:30px}.method li{padding:0}.method li::before{margin-inline-end:0!important}.method li:nth-child(1)::before{width:33%}.method li:nth-child(2)::before{width:66%}}
-</style>
-<section class="band method" id="method"><div class="in">
-<h2 data-ar="تدريب بيتستخدم في الشغل">Training that gets used</h2>
-<ol>
-<li><h3 data-ar="نتدرب">Rehearse</h3><p data-ar="تتمرن على المواقف نفسها اللي هتقابلها، وتغلط من غير ما العميل يكون على الخط.">Practise the situations you will really face, and make your mistakes with no customer on the line.</p></li>
-<li><h3 data-ar="نطلع لايف">Go live</h3><p data-ar="تاخد اللي اتعلمته لمكالمات حقيقية، ومعاك كوتشينج على الحاجات اللي محتاجة تتحسن.">Take it to real calls, with coaching on the parts that need work.</p></li>
-<li><h3 data-ar="نراجع">Check back</h3><p data-ar="نشوف إيه اللي ثبت بعد شهر، وبعد ٣ شهور، وبعد ٦ شهور. تدريب أقل ومتابعة أكتر.">See what stuck after one month, three months and six. Train less, check more.</p></li>
-</ol>
 </div></section>
 
 <style>
@@ -253,6 +299,55 @@ const start=d=>{let l=d?.l;if(!l)try{l=localStorage.getItem('mm-lang')}catch{}sh
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({l:L,open:$('dlg').open,c:$('course').value,h:$('how').value,n:$('who').value}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+<script type="module">
+const root=document.documentElement,$=q=>document.querySelector(q);
+if(root.classList.contains('live')){
+  const show=$('.show'),pin=$('.pin'),cv=$('#cv'),say=$('.stage'),veil=$('.veil'),reel=$('.reel'),acts=[...document.querySelectorAll('.method li')],bars=[...document.querySelectorAll('.reel b')];
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),hold=v=>{const i=Math.min(2,Math.floor(v)),t=clamp((v-i-.14)/.72);return i+t*t*(3-2*t)};
+  const goal=()=>hold(clamp(-(show.getBoundingClientRect().top-68)/(show.offsetHeight-pin.offsetHeight))*3);
+  let stage,p=goal(),born=0,last=0,time=0,seen=true,raf=0,slow=0,level=0,count=0;
+  const text=()=>{
+    const h=clamp(1-p/.17);say.style.opacity=h;say.style.transform=`translateY(${-(1-h)*60}px)`;say.style.visibility=h?'visible':'hidden';
+    veil.style.opacity=clamp((p-.55)/.35);reel.style.opacity=clamp((p-.45)/.3);
+    acts.forEach((a,i)=>{const d=p-i-1,o=i===2&&d>0?1:clamp((.4-Math.abs(d))/.22);a.style.opacity=o;a.style.transform=`translateY(${clamp(-d,-1,1)*70}px)`});
+    bars.forEach((b,i)=>b.style.transform=`scaleX(${clamp(p-i)})`);
+  };
+  const plain=()=>{cancelAnimationFrame(raf);stage=null;root.classList.remove('live','lit');for(const e of[say,...acts])e.removeAttribute('style')};
+  const tick=now=>{
+    raf=0;
+    if(!seen||document.hidden)return;
+    const real=last?now-last:16,dt=Math.min(.05,real/1000);last=now;time+=dt;born+=dt;
+    p+=(goal()-p)*(1-Math.exp(-dt*7));
+    text();
+    const v=clamp((born-.35)/2.6);
+    stage.draw(p,dt,time,1-(1-v)**3,root.dir==='rtl');
+    if(born>1&&real<400){slow+=real;if(++count===50){if(slow/50>30){if(level<3){stage.quality(++level);size()}else if(slow/50>75&&scrollY<40)return plain()}slow=count=0}}
+    raf=requestAnimationFrame(tick);
+  };
+  const wake=()=>{if(!raf&&stage&&seen&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
+  const size=()=>stage?.size(pin.clientWidth,pin.clientHeight);
+  text();
+  addEventListener('scroll',()=>{if(!stage){p=goal();text()}},{passive:true});
+  try{
+    const late=new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),12000));
+    const lite=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+    const {mount}=await Promise.race([import('./stage.js'),late]);
+    stage=mount(cv,{lite,lang:root.lang});
+    if(lite)level=1;
+    stage.quality(level);size();
+    await Promise.race([Promise.all([stage.ready,stage.compile()]),late]);
+    stage.draw(p,.016,0,0,root.dir==='rtl');
+    root.classList.add('lit');
+    new ResizeObserver(size).observe(pin);
+    new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()}).observe(pin);
+    document.addEventListener('visibilitychange',wake);
+    pin.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')stage?.aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)});
+    new MutationObserver(()=>stage?.label(root.lang)).observe(root,{attributes:true,attributeFilter:['lang']});
+    cv.addEventListener('webglcontextlost',plain);
+    wake();
+  }catch{plain()}
 }
 </script>
 </body>
