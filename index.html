@@ -217,6 +217,12 @@ summary i::after{transform:rotate(90deg)}
 .lead{position:relative;overflow:hidden}
 .lead::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(340px circle at var(--mx,20%) var(--my,0%),#d8e7e640,#d8e7e600)}
 .lead:hover::before{opacity:1}.lead>*{position:relative}
+.cert{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,88px)}
+.cert img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 34px 60px -30px #0a343a8c,0 2px 8px #0a343a1f}
+[dir=rtl] .cert .e,[dir=ltr] .cert .a{display:none}
+.cert h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.3}
+.cert p{color:var(--soft);margin:14px 0 24px;max-width:34em}
+@media(max-width:720px){.cert{grid-template-columns:minmax(0,1fr)}}
 .other{margin:84px 0 24px}
 .other h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.3}
 .other p{color:var(--soft);margin-top:8px;max-width:40em}
@@ -272,6 +278,9 @@ summary i::after{transform:rotate(90deg)}
 <p data-ar="الأسعار بالجنيه المصري. وأي كورس ممكن يتفصّل على فريقك أو شركتك، اطلب عرض.">Prices are in Egyptian pounds. Any course can also be tailored to your team or company. Just ask for a proposal.</p></div>
 <div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><strong class="cost" id="lc"></strong><a class="btn" id="lw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اسأل على واتساب">Ask on WhatsApp</span></a></div><ol id="lo"></ol></div>
 <div id="list"></div>
+<div class="cert"><div><img class="e" src="certificate-en.webp" width="1797" height="1270" alt="Sample certificate of achievement for Communication Skills, with an apricot stage curtain and teal lettering" loading="lazy"><img class="a" src="certificate-ar.webp" width="1797" height="1270" alt="نموذج شهادة إنجاز لكورس مهارات التواصل" loading="lazy"></div>
+<div><h3 data-ar="شهادة بتوضح إنت بتعرف تعمل إيه">A certificate that shows what you can do</h3><p data-ar="بتاخدها لما تكمل الجلسات وتنجح في التقييم العملي. مكتوب فيها المهارات اللي اتقيّمت عليها، وأي حد يقدر يتأكد منها أونلاين.">You get it when you finish the sessions and pass the practical assessment. It lists the skills you were assessed on, and anyone can check it online.</p>
+<a class="btn deep" href="check.html"><span data-ar="اتأكد من شهادة">Check a certificate</span></a></div></div>
 <div class="other"><h3 data-ar="محتاج موضوع تاني؟">Need another topic?</h3><p data-ar="المواضيع دي لسه ملهاش سعر ولا ميعاد. دوس على اللي محتاجه واسألني عنه.">These have no price or schedule yet. Tap the one you need and ask me about it.</p></div>
 <div id="tracks"></div>
 </div></section>
