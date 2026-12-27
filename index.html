@@ -6,6 +6,9 @@
 <title>Mostafa Mahmoud courses</title>
 <meta name="claude:search" content="Course website for Mostafa Mahmoud, a learning and development specialist. Visitors browse courses in workplace skills, training, instructional design and content creation, open each outline, and prepare an enrolment message. English and Arabic. Opens on a 3D theatre stage in oxblood velvet and powder blue: curtains part, a stage microphone stands in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
 <meta name="description" content="Training courses for any job, for trainers and for team leads, by Mostafa Mahmoud.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14050a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
@@ -43,13 +46,14 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .top .in{display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);min-height:68px;padding-inline:max(18px,2vw)}
 .top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .top a:hover{color:var(--sky)}
-.top .me{font-weight:800;font-size:18px;margin-inline-end:auto}
+.top .me svg{flex:none;width:34px;height:34px;fill:currentColor}
+.top .me{gap:12px;font-weight:800;font-size:18px;margin-inline-end:auto}
 .top button{min-height:44px;padding:0 14px;background:none;border:1px solid #ffe3cf59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif;cursor:pointer}
 .top nav{display:flex;gap:clamp(12px,2.6vw,32px)}
 @media(max-width:640px){.top nav{display:none}}
 </style>
 <header class="top"><div class="in">
-<a class="me" href="#home" data-ar="مصطفى محمود">Mostafa Mahmoud</a>
+<a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#bdd7ea"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
 <nav><a href="#courses" data-ar="الكورسات">Courses</a><a href="#act" data-ar="طريقة التدريب">How he trains</a><a href="#about" data-ar="عن مصطفى">About</a></nav>
 <button id="lang" type="button" lang="ar">العربية</button>
 </div></header>
