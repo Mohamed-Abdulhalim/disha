@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a certificate</title>
+<meta name="claude:search" content="Certificate check page for Mostafa Mahmoud's training courses. A person enters the ID printed on a certificate and sees the name, course, date and hours it was issued for. English and Arabic, in deep teal with apricot.">
+<meta name="description" content="Enter a certificate ID to see who earned it, for which course and when.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05161a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(80% 90% at 50% 0,#17626a 0,#0f4c52 40%,#082b30 100%) #082b30;color:#f2f8f7;font:400 16px/1.65 Alexandria,system-ui,sans-serif}
+h1,h2,p,dl,dd{margin:0}
+header{background:#05161a}
+header div{max-width:1160px;min-height:68px;margin:auto;padding-inline:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header a{display:flex;align-items:center;gap:12px;min-height:44px;color:#ebf3f2;text-decoration:none;font-weight:800;font-size:18px}
+header a:hover{color:#f5b98f}
+header svg{width:34px;height:34px;fill:currentColor}
+header button{min-height:44px;padding:0 14px;background:none;border:1px solid #e1edec59;border-radius:6px;color:#ebf3f2;font:500 15px Alexandria,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #e58a4a;outline-offset:3px}
+main{flex:1;width:100%;max-width:680px;margin:auto;padding:clamp(40px,8vw,88px) 18px}
+h1{font-size:clamp(30px,5.4vw,46px);font-weight:700;line-height:1.15;letter-spacing:-.015em}
+:lang(ar) h1{line-height:1.35;letter-spacing:0}
+main>p{margin-top:14px;color:#cfe4e2}
+form{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;align-items:flex-end}
+label{flex:1 1 280px;font-weight:500}
+input{display:block;width:100%;height:54px;margin-top:8px;padding:0 16px;border:2px solid #ffffff00;border-radius:6px;background:#fff;color:#0a2a2f;font:700 18px Alexandria,sans-serif;text-transform:uppercase;direction:ltr;text-align:start}
+[dir=rtl] input{text-align:right}
+input::placeholder{color:#5c777b;font-weight:400}
+form button{height:54px;padding:0 28px;border:0;border-radius:6px;background:#f5b98f;color:#0a2a2c;font:700 16px Alexandria,sans-serif;cursor:pointer}
+form button:hover{background:#ffd0ad}
+#out{margin-top:30px}
+#out>p{font-weight:500;font-size:17px}
+#out a{color:#f5b98f;font-weight:700}
+.card{background:#fff;color:#0a2a2f;border-radius:8px;overflow:hidden;box-shadow:0 40px 70px -34px #04191d;display:grid;grid-template-columns:16px minmax(0,1fr)}
+.card::before{content:"";background:linear-gradient(90deg,#eeaa82,#f8c4a0,#eeaa82)}
+.card>div{padding:clamp(22px,4.4vw,36px)}
+.card p{color:#17626a;font-weight:700}
+.card h2{margin-top:6px;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.card dl{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;border-top:1px solid #b9cfcd;padding-top:20px}
+.card dt{font-size:14px;color:#4a676b}
+.card dd{font-weight:700}
+.card .wide{grid-column:1/-1}.card .wide dd{font-size:20px;color:#0d4a50}.card .id dd{font-size:16px;color:inherit}
+</style>
+</head>
+<body>
+<header><div><a href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-t="name"></span></a><button id="lang" type="button"></button></div></header>
+<main>
+<h1 data-t="title">Check a certificate</h1>
+<p data-t="intro"></p>
+<form id="form"><label for="code"><span data-t="label"></span><input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MM-CS-0000-0000" maxlength="24"></label><button data-t="go"></button></form>
+<div id="out" aria-live="polite"></div>
+</main>
+<script>
+{
+const T={
+  en:{other:'العربية',name:'Mostafa Mahmoud',title:'Check a certificate',intro:'Every certificate I give has its own ID. Enter it to see who earned it, for which course and when.',label:'Certificate ID',go:'Check',wait:'Checking…',empty:'Enter the ID printed on the certificate.',none:'No certificate has this ID. Check the letters and numbers, or ',ask:'ask me on WhatsApp',fail:'The check could not load. Check your connection and try again.',achievement:'Valid certificate of achievement',attendance:'Valid certificate of attendance',course:'Course',date:'Completed',hours:'Training time',h:n=>n===1?'1 hour':n+' hours',format:'Format',online:'Online',person:'In person',both:'Online and in person',id:'Certificate ID',hi:'Hi Mostafa, I would like to check a certificate. ID: '},
+  ar:{other:'English',name:'مصطفى محمود',title:'اتأكد من شهادة',intro:'كل شهادة بديها ليها رقم خاص بيها. اكتبه وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.',label:'رقم الشهادة',go:'اتأكد',wait:'بنتأكد…',empty:'اكتب الرقم المطبوع على الشهادة.',none:'مفيش شهادة بالرقم ده. راجع الحروف والأرقام، أو ',ask:'اسألني على واتساب',fail:'الصفحة مقدرتش تتأكد دلوقتي. راجع الإنترنت وجرب تاني.',achievement:'شهادة إنجاز صحيحة',attendance:'شهادة حضور صحيحة',course:'الكورس',date:'تاريخ الإتمام',hours:'مدة التدريب',h:n=>n===1?'ساعة واحدة':n===2?'ساعتين':n+(n>2&&n<11?' ساعات':' ساعة'),format:'طريقة التدريب',online:'أونلاين',person:'حضوري',both:'أونلاين وحضوري',id:'رقم الشهادة',hi:'أهلاً مصطفى، عايز أتأكد من شهادة. رقمها: '}
+};
+const COURSES={CS:['Communication Skills','مهارات التواصل'],TNA:['Training Needs Analysis','تحليل الاحتياجات التدريبية'],LA:['Learning Associate Level','مستوى Learning Associate'],PM:['Performance Management','إدارة الأداء'],ID:['Instructional Design','التصميم التعليمي']};
+const $=i=>document.getElementById(i),enc=new TextEncoder(),out=$('out'),box=$('code');
+let L='en',state=null,run=0;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const derive=async(code,use)=>crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('mm-'+use),iterations:300000},await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveBits']),256);
+const unscramble=async(data,key)=>{
+  const o=new Uint8Array(data.length);
+  for(let i=0;i*32<data.length;i++){
+    const s=new Uint8Array(36);s.set(new Uint8Array(key));new DataView(s.buffer).setUint32(32,i);
+    const k=new Uint8Array(await crypto.subtle.digest('SHA-256',s));
+    for(let j=0;j<32&&i*32+j<data.length;j++)o[i*32+j]=data[i*32+j]^k[j];
+  }
+  return JSON.parse(new TextDecoder().decode(o));
+};
+const draw=()=>{
+  const w=T[L];out.replaceChildren();
+  if(!state)return;
+  if(state.kind==='none'){
+    const p=el('p',w.none),a=el('a',w.ask);a.href='https://wa.me/201557287432?text='+encodeURIComponent(w.hi+state.code);a.target='_blank';a.rel='noopener';p.append(a,'.');out.append(p);return;
+  }
+  if(state.kind!=='found'){out.append(el('p',w[state.kind]));return}
+  const r=state.record,card=el('div',null,'card'),d=el('div'),dl=el('dl');
+  const [y,m,q]=r.d.split('-').map(Number),day=new Date(y,m-1,q).toLocaleDateString(L==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const row=(k,v,c)=>{const x=el('div',null,c);x.append(el('dt',k),el('dd',v));dl.append(x);return x};
+  const name=el('h2',r.n);name.dir='auto';name.style.textAlign='start';
+  row(w.course,COURSES[r.c]?.[L==='ar'?1:0]??r.c,'wide');row(w.date,day);row(w.hours,w.h(r.h));row(w.format,w[r.f]);
+  const code=row(w.id,'').lastChild,s=el('span',state.code);s.dir='ltr';code.append(s);
+  d.append(el('p',w[r.k]),name,dl);card.append(d);out.append(card);
+};
+const check=async raw=>{
+  const code=raw.trim().toUpperCase().replace(/[\s\u2010-\u2015]+/g,m=>/\s/.test(m)?'':'-'),me=++run;
+  const set=s=>{if(me===run){state=s;draw()}};
+  if(!code){box.focus();return set({kind:'empty'})}
+  set({kind:'wait'});
+  try{
+    const r=await fetch('certificates.json',{cache:'no-store'});if(!r.ok)throw 0;
+    const list=await r.json(),hit=list[hex(await derive(code,'find'))];
+    if(!hit)return set({kind:'none',code});
+    set({kind:'found',code,record:await unscramble(bytes(hit),await derive(code,'read'))});
+  }catch{set({kind:'fail'})}
+};
+const show=l=>{
+  L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T[l].title;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+  $('lang').textContent=T[l].other;$('lang').lang=l==='ar'?'en':'ar';draw();
+};
+$('lang').addEventListener('click',()=>{const l=L==='en'?'ar':'en';try{localStorage.setItem('mm-lang',l)}catch{}show(l)});
+$('form').addEventListener('submit',e=>{e.preventDefault();check(box.value)});
+let l;try{l=localStorage.getItem('mm-lang')}catch{}
+show(l==='ar'?'ar':'en');
+const id=new URLSearchParams(location.search).get('id');
+if(id){box.value=id;check(id)}
+}
+</script>
+</body>
+</html>
