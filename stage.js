@@ -144,7 +144,7 @@ void drape(vec3 q){
 
 function curtainMaterial(side, color, rich) {
   const m = rich
-    ? new T.MeshPhysicalMaterial({ color, roughness: .92, sheen: 1, sheenColor: new T.Color('#a04a5c'), sheenRoughness: .38, side: T.DoubleSide })
+    ? new T.MeshPhysicalMaterial({ color, roughness: .92, sheen: 1, sheenColor: new T.Color('#7d4650'), sheenRoughness: .38, side: T.DoubleSide })
     : new T.MeshStandardMaterial({ color, roughness: .85, side: T.DoubleSide });
   m.envMapIntensity = .35;
   const u = m.userData.u = { uOpen: { value: 0 }, uLag: { value: 0 }, uSide: { value: side }, uTime: { value: 0 }, uSwing: { value: 0 } };
@@ -249,8 +249,8 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   scene.add(floor);
 
-  const front = pairOfCurtains(CURTAIN_Z, '#5f1628', !lite);
-  const back = pairOfCurtains(-9.6, '#451422', false);
+  const front = pairOfCurtains(CURTAIN_Z, '#5e2036', !lite);
+  const back = pairOfCurtains(-9.6, '#39121b', false);
   scene.add(front.g, back.g);
 
   const key = new T.SpotLight('#ffe6cf', 0, 18, .25, .55, 1.6);
@@ -261,7 +261,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   key.shadow.camera.near = 3; key.shadow.camera.far = 10;
   const fill = new T.SpotLight('#ffdcc4', 0, 30, .5, 1, 1.4);
   fill.position.set(-2.5, 4.4, 11); fill.target.position.set(0, 2, 0);
-  const rim = new T.SpotLight('#a9d2f2', 0, 16, .27, .7, 1.4);
+  const rim = new T.SpotLight('#a9d2f2', 0, 8.5, .27, .7, 1.4);
   rim.position.set(3.8, 4.2, -4.4); rim.target.position.set(0, 1.5, 0);
   const work = new T.SpotLight('#ffd9b8', 0, 20, .8, 1, 1.4);
   work.position.set(-3.4, 4.6, -5.4); work.target.position.set(0, 1.5, 1.2);
@@ -413,7 +413,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
       const k = track([[0, 1], [.35, 1], [.85, .1], [1.4, .1], [1.75, 1.15], [2.3, 1.1], [2.75, .4], [3, .4]], p) * lit;
       key.intensity = 330 * k;
       fill.intensity = track([[0, 46], [.4, 26], [.9, 0], [1.5, 0], [1.9, 74], [2.6, 20], [3, 14]], p) * mix(.55, 1, lit);
-      rim.intensity = track([[0, 95], [.6, 60], [1, 14], [1.6, 14], [2, 46], [3, 26]], p) * lit;
+      rim.intensity = 2.1 * track([[0, 95], [.6, 60], [1, 14], [1.6, 14], [2, 46], [3, 26]], p) * lit;
       work.intensity = track([[0, 0], [.4, 6], [.95, 92], [1.35, 92], [1.7, 14], [2.4, 18], [3, 40]], p);
       scene.environmentIntensity = track([[0, .42], [1, .3], [1.6, .2], [2, .34], [3, .4]], p) * mix(.3, 1, lit);
       mats.glow.emissiveIntensity = track([[0, .5], [.8, .05], [1.55, .05], [1.85, 5], [3, 4]], p);
