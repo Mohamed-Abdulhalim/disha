@@ -64,58 +64,58 @@ function leatherBump() {
   });
 }
 
-function buildHeadset(mats) {
-  const g = new T.Group();
-  const add = (geo, mat, parent = g) => { const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  const arc = (rx, ry, y0, from, to) => t => {
-    const a = mix(from, to, t) * Math.PI / 180;
-    const n = new T.Vector3(Math.cos(a) / rx, Math.sin(a) / ry, 0).normalize();
-    return { p: new T.Vector3(Math.cos(a) * rx, y0 + Math.sin(a) * ry, 0), n };
-  };
-  const cap = (t, k) => Math.sqrt(clamp(1 - Math.max(0, Math.abs(t - .5) * 2 - (1 - k)) ** 2 / (k * k), .0004));
+function buildMicrophone(mats) {
+  const g = new T.Group(), body = new T.Group();
+  body.scale.z = .86;
+  body.rotation.x = -.13;
+  g.add(body);
+  const add = (geo, mat, parent = body) => { const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const R = .72, HH = 1.08, BELT = .135;
+  const outline = a => new T.Vector3(Math.cos(a) ** .5 * R, Math.sin(a) * HH, 0);
+  const inner = [];
+  for (let i = 0; i <= 40; i++) { const q = outline((1 - i / 40) * Math.PI / 2); inner.push(new T.Vector2(Math.max(0, q.x * .965), q.y * .97)); }
+  const cloth = [...inner, ...inner.slice(0, -1).reverse().map(q => new T.Vector2(q.x, -q.y))].reverse();
+  add(new T.LatheGeometry(cloth, 80), mats.cloth);
 
-  add(sweep(arc(1.02, 1.12, .28, 6, 174), t => { const c = cap(t, .06); return superellipse(.034 * mix(.6, 1, c), mix(.15, .12, Math.abs(t - .5) * 2) * c, 5); }, 120), mats.shell);
-  add(sweep(arc(.945, 1.045, .28, 34, 146), t => { const c = cap(t, .16); return superellipse(.062 * c, .128 * c, 2.6); }, 110), mats.leather);
-
-  for (const s of [-1, 1]) {
-    const rod = add(new T.CylinderGeometry(.03, .03, .42, 20), mats.steel);
-    rod.position.set(s * 1.035, .32, 0);
-    const sleeve = add(new T.CylinderGeometry(.052, .046, .14, 24), mats.dark);
-    sleeve.position.set(s * 1.03, .43, 0);
-
-    const yoke = add(new T.TorusGeometry(.485, .026, 14, 72, Math.PI), mats.steel);
-    yoke.rotation.y = Math.PI / 2; yoke.scale.y = 1.12; yoke.position.set(s * 1.05, -.37, 0);
-    for (const z of [-1, 1]) {
-      const pin = add(new T.SphereGeometry(.05, 20, 16), mats.steel);
-      pin.position.set(s * 1.05, -.37, z * .475);
+  const from = Math.asin(BELT / HH), to = Math.PI / 2 * .9;
+  const count = 46, spin = new T.Matrix4();
+  for (const up of [1, -1]) {
+    const path = t => {
+      const a = up > 0 ? mix(from, to, t) : mix(to, from, t), q = outline(a), d = outline(a + .004).sub(outline(a - .004)).normalize();
+      return { p: new T.Vector3(q.x, q.y * up, 0), n: new T.Vector3(d.y, -d.x * up, 0) };
+    };
+    const rib = new T.InstancedMesh(sweep(path, t => superellipse(.032, mix(.027, .009, (up > 0 ? t : 1 - t) ** 1.6), 3.5, 12), 34), mats.steel, count);
+    for (let i = 0; i < count; i++) rib.setMatrixAt(i, spin.makeRotationY(i / count * Math.PI * 2));
+    rib.castShadow = rib.receiveShadow = true;
+    body.add(rib);
+    for (const face of [-1, 1]) {
+      const spine = add(sweep(path, t => superellipse(.05, mix(.15, .115, up > 0 ? t : 1 - t), 5, 26), 40), mats.shell);
+      spine.rotation.y = face * Math.PI / 2;
     }
-
-    const cup = new T.Group();
-    cup.position.set(s * 1.03, -.37, 0);
-    cup.rotation.z = -s * Math.PI / 2;
-    cup.scale.set(1.17, 1, 1);
-    g.add(cup);
-    add(lathe([[0, .17], [.2, .17], [.31, .155], [.39, .1], [.425, .02], [.42, -.06], [.39, -.1], [0, -.1]]), mats.shell, cup);
-    const plate = add(new T.CylinderGeometry(.262, .262, .03, 72), mats.dark, cup);
-    plate.position.y = .168;
-    const ring = add(new T.TorusGeometry(.268, .013, 14, 90), mats.glow, cup);
-    ring.rotation.x = Math.PI / 2; ring.position.y = .181; ring.castShadow = false;
-    const badge = add(lathe([[0, .012], [.08, .012], [.105, .006], [.11, -.01], [0, -.01]]), mats.steel, cup);
-    badge.position.y = .19;
-    const pad = add(new T.TorusGeometry(.285, .115, 26, 80), mats.leather, cup);
-    pad.rotation.x = Math.PI / 2; pad.position.y = -.17; pad.scale.z = 1.05;
-    const mesh = add(new T.CylinderGeometry(.22, .22, .04, 48), mats.dark, cup);
-    mesh.position.y = -.14;
+    const hoop = add(new T.TorusGeometry(outline(.86).x + .02, .021, 12, 90), mats.steel);
+    hoop.rotation.x = Math.PI / 2; hoop.position.y = up * outline(.86).y;
+    const cap = add(lathe([[0, .06], [.16, .052], [.27, .012], [.3, -.03], [.29, -.07], [0, -.07]]), mats.shell);
+    cap.position.y = up * (HH - .02); if (up < 0) cap.rotation.x = Math.PI;
   }
 
-  const joint = add(new T.CylinderGeometry(.075, .085, .1, 32), mats.dark);
-  joint.rotation.z = Math.PI / 2; joint.position.set(-1.23, -.62, .13);
-  const boom = new T.CatmullRomCurve3([[-1.25, -.62, .13], [-1.24, -.76, .34], [-1.12, -.9, .66], [-.88, -.96, .9], [-.6, -.96, 1]].map(v => new T.Vector3(...v)));
-  add(new T.TubeGeometry(boom, 70, .021, 12), mats.steel);
-  const foam = add(new T.CapsuleGeometry(.078, .14, 10, 28), mats.foam);
-  foam.rotation.set(0, .28, Math.PI / 2); foam.position.set(-.5, -.96, 1.02);
-  const collar = add(new T.CylinderGeometry(.04, .034, .07, 20), mats.dark);
-  collar.rotation.set(0, .28, Math.PI / 2); collar.position.set(-.635, -.96, .985);
+  add(lathe([[0, BELT], [R - .02, BELT], [R + .045, BELT - .03], [R + .06, 0], [R + .045, -BELT + .03], [R - .02, -BELT], [0, -BELT]], 100), mats.shell);
+  const glow = add(new T.TorusGeometry(R + .062, .017, 14, 120), mats.glow);
+  glow.rotation.x = Math.PI / 2; glow.castShadow = false;
+  for (const s of [-1, 1]) {
+    const edge = add(new T.TorusGeometry(R + .012, .02, 12, 110), mats.steel);
+    edge.rotation.x = Math.PI / 2; edge.position.y = s * BELT;
+  }
+
+  const yoke = add(new T.TorusGeometry(.96, .037, 16, 90, Math.PI), mats.steel, g);
+  yoke.rotation.z = Math.PI; yoke.scale.y = 1.3;
+  for (const s of [-1, 1]) {
+    const pin = add(new T.CylinderGeometry(.05, .05, .24, 24), mats.steel, g);
+    pin.rotation.z = Math.PI / 2; pin.position.x = s * .88;
+    const knob = add(lathe([[0, .07], [.1, .066], [.14, .03], [.14, -.03], [.1, -.066], [0, -.07]], 40), mats.leather, g);
+    knob.rotation.z = -s * Math.PI / 2; knob.position.x = s * 1.05;
+  }
+  const joint = add(lathe([[0, .1], [.07, .09], [.1, 0], [.08, -.1], [0, -.11]], 40), mats.dark, g);
+  joint.position.y = -1.29;
   return g;
 }
 
@@ -210,21 +210,19 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
     leather: new T.MeshPhysicalMaterial({ color: '#5d1022', roughness: .5, bumpMap: bump, bumpScale: 1.1, clearcoat: .18, clearcoatRoughness: .5 }),
     steel: new T.MeshStandardMaterial({ color: '#c9bfbc', roughness: .24, metalness: 1 }),
     dark: new T.MeshPhysicalMaterial({ color: '#1f0a10', roughness: .38, metalness: .4, clearcoat: .4 }),
-    foam: new T.MeshStandardMaterial({ color: '#a9cbe3', roughness: 1, bumpMap: bump, bumpScale: 2 }),
+    cloth: new T.MeshStandardMaterial({ color: '#4a0e1c', roughness: 1, bumpMap: bump, bumpScale: 3 }),
     glow: new T.MeshStandardMaterial({ color: '#bdd7ea', roughness: .3, emissive: '#9fcdf0', emissiveIntensity: .3 })
   };
 
   const set = new T.Group();
   scene.add(set);
-  const headset = buildHeadset(mats);
-  headset.position.y = 1.52;
-  set.add(headset);
+  const mic = buildMicrophone(mats);
+  mic.position.y = 1.8;
+  set.add(mic);
   const solid = (geo, mat, y, parent = set) => { const m = new T.Mesh(geo, mat); m.position.y = y; m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  solid(new T.CylinderGeometry(.034, .034, 2.5, 32), mats.steel, 1.48);
+  solid(new T.CylinderGeometry(.045, .045, .34, 32), mats.steel, .42);
   solid(lathe([[0, .055], [.3, .055], [.44, .04], [.47, 0], [.46, -.03], [0, -.03]]), mats.dark, .2);
   solid(new T.CylinderGeometry(.075, .1, .07, 32), mats.steel, .28);
-  const saddle = sweep(t => { const a = mix(62, 118, t) * Math.PI / 180; return { p: new T.Vector3(Math.cos(a) * .885, 1.79 + Math.sin(a) * .955, 0), n: new T.Vector3(Math.cos(a), Math.sin(a), 0) }; }, () => superellipse(.028, .1, 5), 40);
-  solid(saddle, mats.steel, 0);
 
   const lacquer = new T.MeshPhysicalMaterial({ color: '#2a0911', roughness: .32, clearcoat: .7, clearcoatRoughness: .16 });
   solid(new T.CylinderGeometry(1.42, 1.46, .16, 110), lacquer, .08, scene);
