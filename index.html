@@ -191,8 +191,10 @@ details[open] summary i{background-size:100% 3px,0 0}
 </div></section>
 
 <style>
-.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(32px,5vw,72px);align-items:stretch}
-.about img{display:block;width:100%;height:100%;min-height:340px;max-height:720px;object-fit:cover;object-position:50% 40%;border-radius:10px;background:#14050a}
+.about{position:relative;overflow:hidden;background:#14050a;color:#f8efed;--soft:#cdb3b5;--line:#4f2731;--link:#bdd7ea;--edge:to right}
+[dir=rtl] .about{--edge:to left}
+.about .in>div{position:relative;width:49%;margin-inline-start:auto}
+.about img{position:absolute;inset-block:0;inset-inline-start:0;width:54%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);mask-composite:intersect}
 .about p{margin-top:20px;max-width:36em}
 .about a{color:var(--link);font-weight:700}
 .about dl{margin:32px 0 0}
@@ -200,7 +202,7 @@ details[open] summary i{background-size:100% 3px,0 0}
 .about dl div:last-child{border-bottom:1px solid var(--line)}
 .about dt{color:var(--soft)}
 .about dd{margin:2px 0 0;font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.45}
-@media(max-width:720px){.about .in{grid-template-columns:minmax(0,1fr)}.about img{height:auto;aspect-ratio:5/6}}
+@media(max-width:720px){.about{padding-top:0}.about img{position:static;display:block;width:100vw;margin-inline:calc(50% - 50vw);height:auto;aspect-ratio:895/960;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}.about .in>div{width:auto;margin-top:-56px}}
 .end{background:var(--night);color:#fff;text-align:center}
 .end p{margin:16px auto 26px;max-width:34em;color:#eedcda}
 footer{background:#170509;color:#d3b9b8;padding:22px max(5vw,18px)}
@@ -208,7 +210,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 footer a{color:#fff}
 </style>
 <section class="band about" id="about"><div class="in">
-<img src="mostafa.jpg" width="740" height="864" alt="Mostafa Mahmoud in a navy suit, seated in front of a red stage curtain" loading="lazy">
+<img src="mostafa.jpg" width="895" height="960" alt="Mostafa Mahmoud in a navy suit, seated in front of a red stage curtain" loading="lazy">
 <div><h2 data-ar="مصطفى محمود">Mostafa Mahmoud</h2>
 <p data-ar="مصطفى بدأ في خدمة العملاء، وبعدها انتقل لتدريب الناس اللي بيشتغلوا فيها. النهارده شغال في التعلم والتطوير، وبياخد الموظفين الجداد من قاعة التدريب لأول مكالماتهم.">Mostafa started out handling customers himself, then moved into training the people who do. Today he works in learning and development, taking new hires from the classroom to their first live calls.</p>
 <p><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-ar="مصطفى على لينكدإن">Mostafa on LinkedIn</a></p>
