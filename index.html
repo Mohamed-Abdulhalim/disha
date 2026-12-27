@@ -10,8 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--night:#2b0a13;--velvet:#74192c;--shade:#dfcbc7;--sky:#bdd7ea;--bg:light-dark(#fff,#1a070c);--ink:light-dark(#2b0a13,#f8efed);--soft:light-dark(#71545a,#cdb3b5);--line:light-dark(#e2d2d1,#4f2731);--link:light-dark(#8a1f35,#bdd7ea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--night:#14050a;--sky:#bdd7ea;--bg:#14050a;--raised:#210b11;--ink:#f7ede7;--soft:#c7b0a6;--line:#ffe3cf24;--link:#bdd7ea;--velvet:repeating-linear-gradient(90deg,#14050a00 0,#14050a29 22px,#ffdcc408 38px,#14050a00 58px),radial-gradient(110% 150% at 14% -12%,#9a3a48 0,#6d1a2b 34%,#4a0f1d 66%,#2e0912 100%)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Alexandria,system-ui,sans-serif;overflow-x:clip}
@@ -40,12 +39,12 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:var(--ink);box-shadow:0 1px var(--line)}
 .top .in{display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);min-height:68px;padding-inline:max(18px,2vw)}
 .top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .top a:hover{color:var(--sky)}
 .top .me{font-weight:800;font-size:18px;margin-inline-end:auto}
-.top button{min-height:44px;padding:0 14px;background:none;border:1px solid #9c6571;border-radius:6px;color:#fff;font:500 15px Alexandria,sans-serif;cursor:pointer}
+.top button{min-height:44px;padding:0 14px;background:none;border:1px solid #ffe3cf59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif;cursor:pointer}
 .top nav{display:flex;gap:clamp(12px,2.6vw,32px)}
 @media(max-width:640px){.top nav{display:none}}
 </style>
@@ -79,7 +78,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .live .method li::before{content:none}
 .live .method h3{white-space:nowrap;font-size:clamp(38px,min(6vw,10svh),80px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
 .live:lang(ar) .method h3{line-height:1.35;letter-spacing:0;margin-bottom:6px}
-.live .method p{font-size:18px;color:#f4e4e1}
+.live .method p{font-size:18px;color:#f0dfd6}
 .veil{display:none}
 .live .veil{display:block;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(to right,#14050ae0,#14050a80 34%,#14050a00 62%)}
 .live[dir=rtl] .veil{transform:scaleX(-1)}
@@ -101,7 +100,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .say{position:relative;width:min(760px,calc(100% - max(92px,38vw)));margin-inline:auto}
 @media(max-width:900px){.say{width:min(620px,calc(100% - 104px))}.cur{width:clamp(30px,9vw,80px)}}
 .stage h1{font-size:clamp(28px,4.2vw,50px);white-space:pre-line}
-.stage p{margin:20px auto 26px;font-size:17px;max-width:34em;color:#eedcda}
+.stage p{margin:20px auto 26px;font-size:17px;max-width:34em;color:#f0d9cf}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .set{position:relative;display:block;width:min(470px,78%);margin:22px auto 0}
 </style>
@@ -137,7 +136,7 @@ The live call is the show.</h1>
 </section>
 
 <style>
-.method{background:#5e1424;color:#fff}.method p{color:#f0dcda}
+.method{background:#5e1424;color:#fff}.method p{color:#f0d9cf}
 .method ol{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .method li{padding-inline-end:28px}
 .method li::before{content:"";display:block;height:14px;margin-inline-end:-28px;margin-bottom:22px;background:#a34a5b}
@@ -159,14 +158,15 @@ The live call is the show.</h1>
 <style>
 .head{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:36px}
 .head p{max-width:30em;color:var(--soft)}
-.lead{background:var(--sky);color:#2b0a13;border-radius:10px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+#courses{background:radial-gradient(70% 620px at 22% 0,#3a151b 0,#14050a00 100%),var(--bg)}
+.lead{background:var(--velvet);color:#fff6ef;box-shadow:0 34px 70px -30px #000,inset 0 1px #ffd9c03d;border-radius:10px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
 .lead h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.2}
 :lang(ar) .lead h3{line-height:1.4}
 .lead p{margin:14px 0 24px;max-width:32em}
-.lead .btn{background:#2b0a13;color:#fff}.lead .btn:hover{background:#521422}
+.lead p{color:#f0d9cf}
 .lead ol{list-style:none;padding:0}
-.lead li{padding:15px 0;border-top:2px solid #2b0a13;font-weight:700;font-size:18px}
-.lead li:last-child{border-bottom:2px solid #2b0a13}
+.lead li{padding:15px 0;border-top:1px solid #ffe3cf4d;font-weight:700;font-size:18px}
+.lead li:last-child{border-bottom:1px solid #ffe3cf4d}
 .sub{font-size:22px;font-weight:700;margin:56px 0 12px}
 details{border-top:1px solid var(--line)}
 #list details:last-child{border-bottom:1px solid var(--line)}
@@ -191,7 +191,7 @@ details[open] summary i{background-size:100% 3px,0 0}
 </div></section>
 
 <style>
-.about{position:relative;overflow:hidden;background:#14050a;color:#f8efed;--soft:#cdb3b5;--line:#4f2731;--link:#bdd7ea;--edge:to right}
+.about{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);--edge:to right}
 [dir=rtl] .about{--edge:to left}
 .about .in>div{position:relative;width:49%;margin-inline-start:auto}
 .about img{position:absolute;inset-block:0;inset-inline-start:0;width:54%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);mask-composite:intersect}
@@ -203,11 +203,11 @@ details[open] summary i{background-size:100% 3px,0 0}
 .about dt{color:var(--soft)}
 .about dd{margin:2px 0 0;font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.45}
 @media(max-width:720px){.about{padding-top:0}.about img{position:static;display:block;width:100vw;margin-inline:calc(50% - 50vw);height:auto;aspect-ratio:895/960;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}.about .in>div{width:auto;margin-top:-56px}}
-.end{background:var(--night);color:#fff;text-align:center}
-.end p{margin:16px auto 26px;max-width:34em;color:#eedcda}
-footer{background:#170509;color:#d3b9b8;padding:22px max(5vw,18px)}
+.end{background:radial-gradient(60% 130% at 50% -20%,#7a2434 0,#4a0f1d 42%,#22080f 100%);color:#fff6ef;text-align:center}
+.end p{margin:16px auto 26px;max-width:34em;color:#f0d9cf}
+footer{background:#0e0306;color:var(--soft);padding:22px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-footer a{color:#fff}
+footer a{color:var(--ink)}
 </style>
 <section class="band about" id="about"><div class="in">
 <img src="mostafa.jpg" width="895" height="960" alt="Mostafa Mahmoud in a navy suit, seated in front of a red stage curtain" loading="lazy">
@@ -231,11 +231,11 @@ footer a{color:#fff}
 <footer><div class="in"><span data-ar="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</span><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/imostafamahmoud</a></div></footer>
 
 <style>
-dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:0;border-radius:10px;padding:clamp(20px,4vw,34px);background:var(--bg);color:var(--ink)}
+dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:0;border-radius:10px;padding:clamp(20px,4vw,34px);background:var(--raised);box-shadow:inset 0 1px #ffd9c02e,0 40px 90px #000;color:var(--ink)}
 dialog::backdrop{background:#170509c9}
 dialog h2{font-size:28px}
 dialog label{display:block;margin-top:16px;font-weight:500}
-dialog input,dialog select,dialog textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px/1.5 Alexandria,sans-serif}
+dialog input,dialog select,dialog textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #ffe3cf4d;border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px/1.5 Alexandria,sans-serif}
 dialog textarea{min-height:128px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 #say{margin-top:12px;min-height:1.6em;color:var(--soft)}
