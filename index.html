@@ -167,6 +167,13 @@ The live call is the show.</h1>
 .lead ol{list-style:none;padding:0}
 .lead li{padding:15px 0;border-top:1px solid #ffe3cf4d;font-weight:700;font-size:18px}
 .lead li:last-child{border-bottom:1px solid #ffe3cf4d}
+#tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(32px,5vw,72px);margin-top:72px}
+#tracks h3{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.25;margin-bottom:20px}
+#tracks ul{list-style:none;padding:0;border-bottom:1px solid var(--line)}
+#tracks li{border-top:1px solid var(--line)}
+#tracks button{display:block;width:100%;min-height:50px;padding:12px 0;border:0;background:none;color:var(--ink);font:500 17px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer}
+#tracks button:hover{color:var(--link)}
+@media(max-width:720px){#tracks{grid-template-columns:minmax(0,1fr)}}
 .sub{font-size:22px;font-weight:700;margin:56px 0 12px}
 details{border-top:1px solid var(--line)}
 #list details:last-child{border-bottom:1px solid var(--line)}
@@ -188,6 +195,7 @@ details[open] summary i{background-size:100% 3px,0 0}
 <div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><button class="btn" type="button" data-c="0" data-ar="عايز أسجل">Ask for a place</button></div><ol id="lo"></ol></div>
 <h3 class="sub" data-ar="للمدربين والتيم ليدرز">For trainers and team leads</h3>
 <div id="list"></div>
+<div id="tracks"></div>
 </div></section>
 
 <style>
@@ -218,6 +226,7 @@ footer a{color:var(--ink)}
 <div><dt data-ar="دوره الحالي">Current role</dt><dd data-ar="أخصائي تعلم وتطوير وقائد مرحلة النستنج في Alorica">L&amp;D Specialist and Nesting Lead at Alorica</dd></div>
 <div><dt data-ar="الخبرة">Experience</dt><dd data-ar="أكتر من ١٠ سنين في خدمة العملاء والتدريب">Over a decade in customer service and training</dd></div>
 <div><dt data-ar="اشتغل على حسابات">Accounts he has worked on</dt><dd data-ar="Vodafone UK وTUI UK وMicrosoft">Vodafone UK, TUI UK and Microsoft</dd></div>
+<div><dt data-ar="بيعمل إيه">What he does</dt><dd data-ar="تدريب وتصميم تعليمي وصناعة محتوى تدريبي">Training delivery, instructional design and content creation</dd></div>
 <div><dt data-ar="الشهادات">Certifications</dt><dd data-ar="تدريب المدربين (TTT) وCOPC">Train the trainer (TTT) and COPC</dd></div>
 </dl></div>
 </div></section>
@@ -269,16 +278,51 @@ const SITE={
     {price:'',en:['Scorecards people understand','For anyone who reports on training results',['Choosing what to measure','Building a simple scorecard','Checks at one, three and six months','Presenting results to managers']],
      ar:['سكور كارد الناس تفهمه','لأي حد بيقدم تقارير عن نتايج التدريب',['تختار تقيس إيه','تعمل سكور كارد بسيط','مراجعة بعد شهر و٣ و٦ شهور','عرض النتايج على المديرين']]}
   ],
+  tracks:[
+    {en:"Instructional design",ar:"التصميم التعليمي",titles:[
+      ["Foundations of instructional design", "أساسيات التصميم التعليمي"],
+      ["How adults learn", "إزاي الكبار بيتعلموا"],
+      ["Training needs analysis", "تحليل الاحتياجات التدريبية"],
+      ["The ADDIE model", "نموذج ADDIE"],
+      ["SAM and agile course design", "نموذج SAM والتصميم المرن"],
+      ["Learning objectives with Bloom's taxonomy", "كتابة الأهداف التعليمية بتصنيف بلوم"],
+      ["Curriculum and learning path design", "تصميم المناهج ومسارات التعلم"],
+      ["Storyboarding a course", "كتابة الستوري بورد للكورس"],
+      ["Scenario-based learning", "التعلم بالسيناريوهات"],
+      ["Blended learning design", "تصميم التعلم المدمج"],
+      ["Gamification in training", "التلعيب في التدريب"],
+      ["Assessment and quiz design", "تصميم الاختبارات والتقييم"],
+      ["Measuring training with the Kirkpatrick model", "قياس أثر التدريب بنموذج كيركباتريك"],
+      ["Setting up courses in an LMS", "تجهيز الكورسات على نظام LMS"]
+    ]},
+    {en:"Content creation",ar:"صناعة المحتوى التدريبي",titles:[
+      ["Writing training content people understand", "كتابة محتوى تدريبي الناس تفهمه"],
+      ["Facilitator guides and participant workbooks", "دليل المدرب وكتيب المتدرب"],
+      ["Presentation design for training", "تصميم العروض التدريبية"],
+      ["Job aids and quick guides", "الأدلة السريعة وأدوات المساعدة في الشغل"],
+      ["Infographics for learning", "الإنفوجرافيك التعليمي"],
+      ["E-learning with Articulate Storyline", "عمل كورسات إلكترونية بـ Articulate Storyline"],
+      ["E-learning with Articulate Rise", "عمل كورسات إلكترونية بـ Articulate Rise"],
+      ["Interactive content with H5P", "محتوى تفاعلي بـ H5P"],
+      ["Training videos from script to edit", "فيديوهات التدريب من السكريبت للمونتاج"],
+      ["Screen recording and software tutorials", "تسجيل الشاشة وشرح البرامج"],
+      ["Voice-over for e-learning", "التعليق الصوتي للكورسات"],
+      ["Microlearning content", "محتوى التعلم المصغر"],
+      ["Accessible learning content", "محتوى تعليمي مناسب للجميع"],
+      ["AI tools for training content", "أدوات الذكاء الاصطناعي في المحتوى التدريبي"]
+    ]}
+  ],
   how:{en:['Live online','In person','No preference'],ar:['أونلاين لايف','حضوري','مفيش فرق']}
 };
-const W={en:{ask:'Ask for a place',price:'Price to be announced',other:'العربية',done:'Message copied. Now open the link and paste it to Mostafa.',fail:'Copying was blocked. Select the message above and copy it yourself.',li:'Open LinkedIn',wa:'Open WhatsApp',m:(c,h,n)=>`Hi Mostafa, I would like a place on "${c}".\nHow I want to learn: ${h}.\nPlease send me the date and price.${n?'\n'+n:''}`},
- ar:{ask:'عايز أسجل',price:'السعر هيتحدد قريب',other:'English',done:'الرسالة اتنسخت. افتح اللينك وابعتها لمصطفى.',fail:'النسخ اتمنع. حدد الرسالة اللي فوق وانسخها بنفسك.',li:'افتح لينكدإن',wa:'افتح واتساب',m:(c,h,n)=>`أهلاً مصطفى، حابب أحجز مكان في كورس "${c}".\nطريقة التعلم: ${h}.\nممكن تبعتلي الميعاد والسعر؟${n?'\n'+n:''}`}};
+const W={en:{main:'Customer service and training',ask:'Ask for a place',price:'Price to be announced',other:'العربية',done:'Message copied. Now open the link and paste it to Mostafa.',fail:'Copying was blocked. Select the message above and copy it yourself.',li:'Open LinkedIn',wa:'Open WhatsApp',m:(c,h,n)=>`Hi Mostafa, I would like a place on "${c}".\nHow I want to learn: ${h}.\nPlease send me the date and price.${n?'\n'+n:''}`},
+ ar:{main:'خدمة العملاء والتدريب',ask:'عايز أسجل',price:'السعر هيتحدد قريب',other:'English',done:'الرسالة اتنسخت. افتح اللينك وابعتها لمصطفى.',fail:'النسخ اتمنع. حدد الرسالة اللي فوق وانسخها بنفسك.',li:'افتح لينكدإن',wa:'افتح واتساب',m:(c,h,n)=>`أهلاً مصطفى، حابب أحجز مكان في كورس "${c}".\nطريقة التعلم: ${h}.\nممكن تبعتلي الميعاد والسعر؟${n?'\n'+n:''}`}};
 const $=i=>document.getElementById(i),T=[...document.querySelectorAll('[data-ar]')];
 T.forEach(e=>e.dataset.en=e.textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const root=document.documentElement;
 let L='en';
-const msg=()=>{const c=SITE.courses[+$('course').value||0];$('msg').value=W[L].m(c[L][0],SITE.how[L][+$('how').value||0],$('who').value.trim());$('go').href=SITE.whatsapp?`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent($('msg').value)}`:SITE.linkedin};
+const nameOf=(v,l)=>{const m=/^t(\d+)-(\d+)$/.exec(v);return m?SITE.tracks[m[1]].titles[m[2]][l==='ar'?1:0]:SITE.courses[+v||0][l][0]};
+const msg=()=>{$('msg').value=W[L].m(nameOf($('course').value,L),SITE.how[L][+$('how').value||0],$('who').value.trim());$('go').href=SITE.whatsapp?`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent($('msg').value)}`:SITE.linkedin};
 const show=l=>{
   L=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   T.forEach(e=>e.textContent=e.dataset[l]);
@@ -287,7 +331,8 @@ const show=l=>{
   const open=[...$('list').children].map(d=>d.open);
   $('list').innerHTML=SITE.courses.slice(1).map((c,i)=>`<details${(open[i]??i===0)?' open':''}><summary><b>${esc(c[l][0])}</b><span>${esc(c[l][1])}</span><i></i></summary><div class="more"><ul>${c[l][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div><p>${esc(c.price||W[l].price)}</p><button class="btn" type="button" data-c="${i+1}">${W[l].ask}</button></div></div></details>`).join('');
   const a=$('course').value||0,b=$('how').value||0;
-  $('course').innerHTML=SITE.courses.map((c,i)=>`<option value="${i}">${esc(c[l][0])}</option>`).join('');$('course').value=a;
+  $('tracks').innerHTML=SITE.tracks.map((t,i)=>`<section><h3>${esc(t[l])}</h3><ul>${t.titles.map((x,j)=>`<li><button type="button" data-c="t${i}-${j}">${esc(x[l==='ar'?1:0])}</button></li>`).join('')}</ul></section>`).join('');
+  $('course').innerHTML=`<optgroup label="${W[l].main}">${SITE.courses.map((c,i)=>`<option value="${i}">${esc(c[l][0])}</option>`).join('')}</optgroup>`+SITE.tracks.map((t,i)=>`<optgroup label="${esc(t[l])}">${t.titles.map((x,j)=>`<option value="t${i}-${j}">${esc(x[l==='ar'?1:0])}</option>`).join('')}</optgroup>`).join('');$('course').value=a;
   $('how').innerHTML=SITE.how[l].map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('how').value=b;
   $('go').textContent=SITE.whatsapp?W[l].wa:W[l].li;$('say').textContent='';msg();
 };
