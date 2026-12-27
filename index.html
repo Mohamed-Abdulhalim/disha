@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mostafa Mahmoud courses</title>
-<meta name="claude:search" content="Course website for Mostafa Mahmoud, a learning and development specialist. Visitors browse courses in workplace skills, training, instructional design and content creation, open each outline, and prepare an enrolment message. English and Arabic. Opens on a 3D theatre stage in oxblood velvet and powder blue: curtains part, a stage microphone stands in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
+<meta name="claude:search" content="Course website for Mostafa Mahmoud, a learning and development specialist. Visitors browse courses in workplace skills, training, instructional design and content creation, see prices, try a sample lesson, and message him on WhatsApp. English and Arabic. Opens on a 3D theatre stage in oxblood velvet and powder blue: curtains part, a stage microphone stands in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
 <meta name="description" content="Training courses for any job, for trainers and for team leads, by Mostafa Mahmoud.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mostafa Mahmoud | Training courses">
+<meta property="og:description" content="The classroom is the rehearsal. The job is the show.">
+<meta property="og:url" content="https://disha-kappa-ten.vercel.app/">
+<meta property="og:image" content="https://disha-kappa-ten.vercel.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14050a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +35,15 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .btn:hover{background:#d8e9f5}
 .btn.line{background:none;border-color:currentColor;color:inherit}
 .btn.line:hover{background:#ffffff1f}
+.btn{position:relative;overflow:hidden;gap:10px;transition:transform .18s cubic-bezier(.2,.8,.3,1),background .25s}
+.btn:active{transform:scale(.96)}
+.btn>*{position:relative}
+.btn svg{width:22px;height:22px;flex:none}
+.btn::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),#ffffffb8,#ffffff00)}
+.btn:hover::before{opacity:1}.btn.line::before{background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),#ffffff40,#ffffff00)}
+#sweep{position:fixed;inset:0;z-index:20;visibility:hidden;pointer-events:none;overflow:hidden}
+#sweep i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(#14050a66,#14050a00 40%,#14050a99),repeating-linear-gradient(90deg,#3a0a15 0,#6b1729 13px,#8f2a40 22px,#7a1d32 31px,#4a0e1b 44px,#5e1424 53px,#7d2035 61px,#3a0a15 74px)}
+#sweep i:first-child{left:0;transform:translateX(-102%)}#sweep i:last-child{right:0;transform:translateX(102%)}
 :focus-visible{outline:3px solid #4d8fc0;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -47,11 +64,21 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .top a:hover{color:var(--sky)}
 .top .me svg{flex:none;width:34px;height:34px;fill:currentColor}
+.top .me rect{transform-box:fill-box;transform-origin:center;animation:speak 1.1s cubic-bezier(.3,.7,.3,1) both}
+.top .me rect:nth-child(2){animation-delay:.08s}.top .me rect:nth-child(3){animation-delay:.16s}.top .me rect:nth-child(4){animation-delay:.24s}.top .me rect:nth-child(5){animation-delay:.32s}
+.top .me:hover rect{animation-name:speak2}
+@keyframes speak{0%{transform:scaleY(.25)}35%{transform:scaleY(1.15)}60%{transform:scaleY(.7)}100%{transform:none}}
+@keyframes speak2{0%{transform:none}30%{transform:scaleY(.4)}60%{transform:scaleY(1.12)}100%{transform:none}}
+.ln{display:block;overflow:hidden;padding-block:.08em .16em;margin-block:-.08em -.16em}
+.ln>span{display:block;animation:rise 1s cubic-bezier(.16,.8,.24,1) both}
+.ln:nth-child(2)>span{animation-delay:.22s}
+@keyframes rise{from{transform:translateY(112%)}}
 .top .me{gap:12px;font-weight:800;font-size:18px;margin-inline-end:auto}
 .top button{min-height:44px;padding:0 14px;background:none;border:1px solid #ffe3cf59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif;cursor:pointer}
 .top nav{display:flex;gap:clamp(12px,2.6vw,32px)}
 @media(max-width:640px){.top nav{display:none}}
 </style>
+<div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#bdd7ea"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
 <nav><a href="#courses" data-ar="الكورسات">Courses</a><a href="#act" data-ar="طريقة التدريب">How he trains</a><a href="#about" data-ar="عن مصطفى">About</a></nav>
@@ -163,45 +190,83 @@ The job is the show.</h1>
 .lead ol{list-style:none;padding:0}
 .lead li{padding:15px 0;border-top:1px solid #ffe3cf4d;font-weight:700;font-size:18px}
 .lead li:last-child{border-bottom:1px solid #ffe3cf4d}
-#tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(32px,5vw,72px);margin-top:72px}
-#tracks h3{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.25;margin-bottom:20px}
-#tracks ul{list-style:none;padding:0;border-bottom:1px solid var(--line)}
-#tracks li{border-top:1px solid var(--line)}
-#tracks button{display:block;width:100%;min-height:50px;padding:12px 0;border:0;background:none;color:var(--ink);font:500 17px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer}
-#tracks button:hover{color:var(--link)}
-#tracks section:first-child{grid-column:1/-1}
-#tracks section:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);border:0}
-#tracks section:first-child li:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
-@media(max-width:720px){#tracks,#tracks section:first-child ul{grid-template-columns:minmax(0,1fr)}#tracks section:first-child li:nth-last-child(2){border-bottom:0}}
-.sub{font-size:22px;font-weight:700;margin:56px 0 12px}
-details{border-top:1px solid var(--line)}
-#list details:last-child{border-bottom:1px solid var(--line)}
-summary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px;gap:6px 32px;align-items:center;padding:22px 0;cursor:pointer;list-style:none}
+details{position:relative;border-top:1px solid var(--line);margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
+#courses{--pad:clamp(12px,2vw,26px)}
+#list{margin-top:44px}
+#list details:last-child,#tracks details:last-child{border-bottom:1px solid var(--line)}
+details::before{content:"";position:absolute;inset:0;background:var(--velvet);opacity:0;transition:opacity .5s}
+#list details.on::before{opacity:1}
+details>*{position:relative}
+summary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px 22px;gap:4px 32px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary b{font-size:clamp(19px,2.2vw,24px);line-height:1.35}
+summary b{font-size:clamp(20px,2.4vw,27px);line-height:1.35;transition:color .25s}
 summary:hover b{color:var(--link)}
-summary span{color:var(--soft)}
-summary i{width:18px;height:18px;justify-self:end;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
-details[open] summary i{background-size:100% 3px,0 0}
-.more{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px;gap:20px 32px;padding-bottom:30px;align-items:end}
-.more ul{padding-inline-start:20px}.more li{padding:3px 0}.more li::marker{color:var(--link)}
-.more p{margin-bottom:12px;color:var(--soft)}
-@media(max-width:720px){.lead,.more{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:minmax(0,1fr) 24px}summary span{grid-row:2}}
+summary span{color:var(--soft);transition:color .4s}
+summary strong{text-align:end;font-size:clamp(19px,2.1vw,24px);white-space:nowrap}
+summary i{position:relative;width:18px;height:18px;justify-self:end}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:7.5px;width:18px;height:3px;background:currentColor;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+summary i::after{transform:rotate(90deg)}
+.on summary i::after{transform:rotate(180deg)}.on summary i::before{transform:rotate(180deg)}
+#list .on summary span{color:#f0d9cf}
+.body{overflow:hidden}
+.more{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:24px 32px;padding-bottom:32px;align-items:end}
+.more ul{list-style:none;padding:0}
+.more li{padding:11px 0;border-top:1px solid #ffe3cf33;font-weight:500;font-size:17px}
+.lead .cost{display:block;font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1.1;margin:0 0 22px}
+.lead{position:relative;overflow:hidden}
+.lead::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(340px circle at var(--mx,20%) var(--my,0%),#ffd9c040,#ffd9c000)}
+.lead:hover::before{opacity:1}.lead>*{position:relative}
+.other{margin:84px 0 24px}
+.other h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.3}
+.other p{color:var(--soft);margin-top:8px;max-width:40em}
+#tracks summary{grid-template-columns:minmax(0,1fr) auto 22px;padding:18px 0}
+#tracks summary b{font-size:20px}
+#tracks ul{list-style:none;padding:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
+#tracks li a{display:block;min-height:46px;padding:10px 0;color:var(--soft);text-decoration:none;transition:color .2s}
+#tracks li a:hover{color:var(--link)}
+@media(max-width:720px){.lead,.more,#tracks ul{grid-template-columns:minmax(0,1fr)}#list summary{grid-template-columns:minmax(0,1fr) auto 22px;gap:4px 16px}#list summary span{grid-area:2/1/3/4}.more .btn{justify-self:start}}
 </style>
 <section class="band" id="courses"><div class="in">
 <div class="head"><h2 data-ar="الكورسات">Courses</h2>
-<p data-ar="قائمة مبدئية. المحتوى والمواعيد والأسعار هتتأكد قبل فتح التسجيل.">This is a first draft of the list. Content, dates and prices will be confirmed before enrolment opens.</p></div>
-<div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><button class="btn" type="button" data-c="0" data-ar="عايز أسجل">Ask for a place</button></div><ol id="lo"></ol></div>
-<h3 class="sub" data-ar="كورسات تانية">More courses</h3>
+<p data-ar="الأسعار بالجنيه المصري. دوس على أي كورس تشوف بيشمل إيه.">Prices are in Egyptian pounds. Tap any course to see what it covers.</p></div>
+<div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><strong class="cost" id="lc"></strong><a class="btn" id="lw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اسأل على واتساب">Ask on WhatsApp</span></a></div><ol id="lo"></ol></div>
 <div id="list"></div>
+<div class="other"><h3 data-ar="محتاج موضوع تاني؟">Need another topic?</h3><p data-ar="المواضيع دي لسه ملهاش سعر ولا ميعاد. دوس على اللي محتاجه واسأل مصطفى عنه.">These have no price or schedule yet. Tap the one you need and ask Mostafa about it.</p></div>
 <div id="tracks"></div>
+</div></section>
+
+<style>
+.try{background:#5e1424;background:radial-gradient(60% 120% at 82% 0,#8a2c3e 0,#5e1424 46%,#430d1a 100%);color:#fff6ef}
+.try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(32px,6vw,88px);align-items:center}
+.try p{color:#f0d9cf;margin-top:18px;max-width:34em}
+.try .btn{margin-top:26px}
+.quiz{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(22px,3.4vw,38px);box-shadow:0 40px 80px -30px #000}
+.quiz h3{font-size:22px;line-height:1.45;margin-bottom:20px}
+.quiz button{display:block;width:100%;min-height:56px;margin-top:10px;padding:14px 18px;border:1px solid #ffe3cf4d;border-radius:6px;background:none;color:inherit;font:500 16px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer;transition:background .3s,border-color .3s,opacity .3s,transform .18s}
+.quiz button:hover{border-color:var(--sky)}.quiz button:active{transform:scale(.985)}
+.quiz .yes{background:var(--sky);border-color:var(--sky);color:#2b0a13}
+.quiz .no{border-color:#d9808f;background:#5e142466;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.quiz output{display:block;min-height:3.2em;margin-top:16px;font-weight:500}
+@media(max-width:720px){.try .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band try" id="sample"><div class="in">
+<div><h2 data-ar="جرّب سؤال من شغله">Try a question from his work</h2>
+<p data-ar="مصطفى صمم كورس تفاعلي قصير بالعربي والإنجليزي اسمه «اتأكد الأول، وبعدين اتكلم». ده مشروع تدريبي بشركة خيالية، وبيوضح طريقته في التصميم.">Mostafa designed a short interactive course in Arabic and English called “Verify first, then talk”. It is a practice project with an invented company, and it shows how he designs.</p>
+<a class="btn line" href="https://sites.google.com/view/imostafamahmoud/project-page" target="_blank" rel="noopener"><span data-ar="افتح الكورس كامل">Open the full course</span></a></div>
+<div class="quiz"><h3 data-ar="العميل بيقول: «أنا مستعجل. أكدلي العنوان وخلاص.» هترد تقول إيه؟">A customer says: “I’m in a hurry. Just confirm the address.” What do you reply?</h3>
+<button type="button" data-ar="أقراله العنوان">Read the address</button>
+<button type="button" data-ar="«مش هقدر أساعدك.»">“I can’t help you.”</button>
+<button type="button" data-ok data-ar="«هساعدك حالاً. بس الأول محتاج معلومتين عشان أحمي حسابك.»">“I’ll help right away. First I need two details to protect your account.”</button>
+<output id="ans"></output></div>
 </div></section>
 
 <style>
 .about{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);--edge:to right}
 [dir=rtl] .about{--edge:to left}
 .about .in>div{position:relative;width:49%;margin-inline-start:auto}
-.about img{position:absolute;inset-block:0;inset-inline-start:0;width:54%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);mask-composite:intersect}
+@supports(animation-timeline:view()){.about img{animation:near linear both;animation-timeline:view()}@keyframes near{from{scale:1.09}to{scale:1}}}
+.about img{transform-origin:40% 30%;position:absolute;inset-block:0;inset-inline-start:0;width:54%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(var(--edge),#000 58%,#0000 97%),linear-gradient(#0000,#000 14%,#000 72%,#0000);mask-composite:intersect}
 .about p{margin-top:20px;max-width:36em}
 .about a{color:var(--link);font-weight:700}
 .about dl{margin:32px 0 0}
@@ -232,68 +297,48 @@ footer a{color:var(--ink)}
 
 <section class="band end"><div class="in">
 <h2 data-ar="جاهز تبدأ؟">Ready to start?</h2>
-<p data-ar="اختار الكورس وابعت لمصطفى رسالة. هيأكد معاك الميعاد والسعر الأول، ومفيش أي دفع على الموقع ده.">Pick a course and message Mostafa. He confirms the date and price with you first, and you pay nothing on this site.</p>
-<button class="btn" type="button" data-c="0" data-ar="عايز أسجل">Ask for a place</button>
+<p data-ar="ابعت لمصطفى على واتساب. هيساعدك تختار الكورس المناسب ويأكد معاك ميعاد البداية.">Message Mostafa on WhatsApp. He will help you pick the right course and confirm when it starts.</p>
+<a class="btn" id="ew" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="كلّم مصطفى على واتساب">Message Mostafa on WhatsApp</span></a>
 </div></section>
 </main>
-<footer><div class="in"><span data-ar="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</span><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/imostafamahmoud</a></div></footer>
-
-<style>
-dialog{width:min(540px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:0;border-radius:10px;padding:clamp(20px,4vw,34px);background:var(--raised);box-shadow:inset 0 1px #ffd9c02e,0 40px 90px #000;color:var(--ink)}
-dialog::backdrop{background:#170509c9}
-dialog h2{font-size:28px}
-dialog label{display:block;margin-top:16px;font-weight:500}
-dialog input,dialog select,dialog textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #ffe3cf4d;border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px/1.5 Alexandria,sans-serif}
-dialog textarea{min-height:128px;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-#say{margin-top:12px;min-height:1.6em;color:var(--soft)}
-</style>
-<dialog id="dlg" aria-labelledby="dh">
-<h2 id="dh" data-ar="اطلب مكانك">Ask for a place</h2>
-<label for="course"><span data-ar="الكورس">Course</span><select id="course"></select></label>
-<label for="how"><span data-ar="تحب تتعلم إزاي">How you want to learn</span><select id="how"></select></label>
-<label for="who"><span data-ar="اسمك">Your name</span><input id="who" autocomplete="name"></label>
-<label for="msg"><span data-ar="رسالتك لمصطفى">Your message to Mostafa</span><textarea id="msg" readonly></textarea></label>
-<div class="row"><button class="btn" id="copy" type="button" data-ar="انسخ الرسالة">Copy message</button><a class="btn line" id="go" target="_blank" rel="noopener"></a><button class="btn line" id="shut" type="button" data-ar="إغلاق">Close</button></div>
-<p id="say" role="status"></p>
-</dialog>
+<footer><div class="in"><span data-ar="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</span><a href="https://wa.me/201557287432" target="_blank" rel="noopener" dir="ltr">+20 155 728 7432</a><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/imostafamahmoud</a></div></footer>
 
 <script>
 {
 const SITE={
-  whatsapp:'',
-  linkedin:'https://www.linkedin.com/in/imostafamahmoud',
+  whatsapp:'201557287432',
   courses:[
-    {price:'',en:['From zero to your first job','For anyone starting a career, or starting again in a new field.',['Your CV and applying','The interview','Your first weeks at work','Growing and getting promoted']],
-     ar:['من الصفر لأول وظيفة','لأي حد بيبدأ شغل لأول مرة، أو بيبدأ من جديد في مجال تاني.',['الـ CV والتقديم','الإنترفيو','أول أسابيع في الشغل','التطور والترقية']]},
-    {price:'',en:['Train the trainer','For new trainers and team leads who teach',['Planning a session people can follow','Running the room','Writing a trainer guide','Bringing a new trainer on board']],
-     ar:['تدريب المدربين','للمدربين الجداد والتيم ليدرز اللي بيدربوا',['تخطيط سيشن الناس تقدر تتابعها','إدارة القاعة','كتابة دليل المدرب','تجهيز مدرب جديد']]},
-    {price:'',en:['From the training room to the real job','For leads who support new hires',['Preparing the first real day','Supporting without taking over','Daily check-ins','Knowing when someone is ready']],
-     ar:['من قاعة التدريب للشغل الحقيقي','للي بيدعموا الموظفين الجداد',['التجهيز لأول يوم شغل حقيقي','تساعد من غير ما تعمل الشغل بدالهم','متابعة يومية','تعرف إمتى الموظف جاهز']]},
-    {price:'',en:['Performance coaching','For team leads and managers',['Finding the real gap','The coaching conversation','Targeted plans for low performers','Following up until it changes']],
-     ar:['كوتشينج الأداء','للتيم ليدرز والمديرين',['تحديد المشكلة الحقيقية','محادثة الكوتشينج','خطط موجهة لأصحاب الأداء الضعيف','المتابعة لحد ما يتحسن']]},
-    {price:'',en:['Instructional design in practice','For trainers who build their own material',['Starting from the business goal','Building the agenda','Practice that matches the job','Testing what people learned']],
-     ar:['التصميم التعليمي عملي','للمدربين اللي بيعملوا المحتوى بنفسهم',['البداية من هدف الشغل','بناء الأجندة','تمارين شبه الشغل الحقيقي','اختبار اللي الناس اتعلمته']]},
-    {price:'',en:['Scorecards people understand','For anyone who reports on training results',['Choosing what to measure','Building a simple scorecard','Checks at one, three and six months','Presenting results to managers']],
-     ar:['سكور كارد الناس تفهمه','لأي حد بيقدم تقارير عن نتايج التدريب',['تختار تقيس إيه','تعمل سكور كارد بسيط','مراجعة بعد شهر و٣ و٦ شهور','عرض النتايج على المديرين']]},
-    {price:'',en:['Customer service from the ground up','For anyone who deals with customers',['The English level you need','Listening and asking the right questions','Handling difficult customers','Your first weeks on the job']],
-     ar:['خدمة العملاء من الأساس','لأي حد بيتعامل مع عملاء',['مستوى الإنجليزي المطلوب','تسمع وتسأل الأسئلة الصح','التعامل مع العميل الصعب','أول أسابيع في الشغل']]}
+    {price:500,en:["Communication Skills", "For anyone who works with people, in any job.", ["Listening and asking clear questions", "Saying what you mean, simply", "Emails and messages people answer", "Handling difficult conversations"]],
+     ar:["مهارات التواصل", "لأي حد بيتعامل مع ناس، في أي شغل.", ["تسمع كويس وتسأل أسئلة واضحة", "توصل اللي تقصده ببساطة", "إيميلات ورسايل الناس بترد عليها", "إدارة المحادثات الصعبة"]]},
+    {price:1500,en:["Training Needs Analysis", "For trainers, HR and managers", ["Finding the real problem", "Who needs training, and in what", "Collecting the right information", "Turning the results into a plan"]],
+     ar:["تحليل الاحتياجات التدريبية", "للمدربين والـ HR والمديرين", ["تحديد المشكلة الحقيقية", "مين محتاج تدريب، وفي إيه", "جمع المعلومات الصح", "تحويل النتايج لخطة"]]},
+    {price:2500,en:["Learning Associate Level", "For people starting a career in training", ["What a learning associate does", "Delivering your first session", "Supporting new hires", "Tracking attendance and progress"]],
+     ar:["مستوى Learning Associate", "للي بيبدأ شغل في مجال التدريب", ["شغل الـ Learning Associate بالظبط", "تقديم أول سيشن ليك", "دعم الموظفين الجداد", "متابعة الحضور والتقدم"]]},
+    {price:4000,en:["Performance Management", "For team leads and managers", ["Setting clear goals", "Measuring what matters", "Feedback and coaching conversations", "Improvement plans and follow-up"]],
+     ar:["إدارة الأداء", "للتيم ليدرز والمديرين", ["تحديد أهداف واضحة", "تقيس الحاجات المهمة", "محادثات الفيدباك والكوتشينج", "خطط التحسين والمتابعة"]]},
+    {price:10000,en:["Instructional Design", "For people who want to build courses", ["Defining the problem", "Setting a measurable objective", "Planning the screens in a storyboard", "Building a scenario and a quiz", "Reviewing and testing"]],
+     ar:["التصميم التعليمي", "للي عايز يصمم كورسات بنفسه", ["تحديد المشكلة", "وضع هدف يتقاس", "تخطيط الشاشات في ستوري بورد", "بناء سيناريو واختبار", "المراجعة والتجربة"]]}
   ],
   tracks:[
+    {en:"Careers and training",ar:"الشغل والتدريب",titles:[
+      ["From zero to your first job", "من الصفر لأول وظيفة"],
+      ["Train the trainer", "تدريب المدربين"],
+      ["From the training room to the real job", "من قاعة التدريب للشغل الحقيقي"],
+      ["Performance coaching", "كوتشينج الأداء"],
+      ["Scorecards people understand", "سكور كارد الناس تفهمه"],
+      ["Customer service from the ground up", "خدمة العملاء من الأساس"]
+    ]},
     {en:"Skills for any job",ar:"مهارات لأي شغل",titles:[
-      ["Communication at work", "التواصل في الشغل"],
       ["Presenting with confidence", "تقديم العروض بثقة"],
       ["Time and priority management", "إدارة الوقت والأولويات"],
       ["Giving and receiving feedback", "تقديم الفيدباك واستقباله"],
       ["Problem solving and decisions", "حل المشكلات واتخاذ القرار"],
       ["Working well in a team", "الشغل ضمن فريق"],
-      ["First steps as a team lead", "أول خطواتك كتيم ليدر"],
-      ["Handling difficult conversations", "إدارة المحادثات الصعبة"]
+      ["First steps as a team lead", "أول خطواتك كتيم ليدر"]
     ]},
     {en:"Instructional design",ar:"التصميم التعليمي",titles:[
       ["Foundations of instructional design", "أساسيات التصميم التعليمي"],
       ["How adults learn", "إزاي الكبار بيتعلموا"],
-      ["Training needs analysis", "تحليل الاحتياجات التدريبية"],
       ["The ADDIE model", "نموذج ADDIE"],
       ["SAM and agile course design", "نموذج SAM والتصميم المرن"],
       ["Learning objectives with Bloom's taxonomy", "كتابة الأهداف التعليمية بتصنيف بلوم"],
@@ -322,40 +367,77 @@ const SITE={
       ["Accessible learning content", "محتوى تعليمي مناسب للجميع"],
       ["AI tools for training content", "أدوات الذكاء الاصطناعي في المحتوى التدريبي"]
     ]}
-  ],
-  how:{en:['Live online','In person','No preference'],ar:['أونلاين لايف','حضوري','مفيش فرق']}
+  ]
 };
-const W={en:{main:'Main courses',ask:'Ask for a place',price:'Price to be announced',other:'العربية',done:'Message copied. Now open the link and paste it to Mostafa.',fail:'Copying was blocked. Select the message above and copy it yourself.',li:'Open LinkedIn',wa:'Open WhatsApp',m:(c,h,n)=>`Hi Mostafa, I would like a place on "${c}".\nHow I want to learn: ${h}.\nPlease send me the date and price.${n?'\n'+n:''}`},
- ar:{main:'الكورسات الأساسية',ask:'عايز أسجل',price:'السعر هيتحدد قريب',other:'English',done:'الرسالة اتنسخت. افتح اللينك وابعتها لمصطفى.',fail:'النسخ اتمنع. حدد الرسالة اللي فوق وانسخها بنفسك.',li:'افتح لينكدإن',wa:'افتح واتساب',m:(c,h,n)=>`أهلاً مصطفى، حابب أحجز مكان في كورس "${c}".\nطريقة التعلم: ${h}.\nممكن تبعتلي الميعاد والسعر؟${n?'\n'+n:''}`}};
-const $=i=>document.getElementById(i),T=[...document.querySelectorAll('[data-ar]')];
+const W={
+  en:{other:'العربية',ask:'Ask on WhatsApp',money:n=>`${n.toLocaleString('en-US')} EGP`,topics:n=>`${n} topics`,yes:'Right. Verify first, then talk.',no:'Not this one. Try again: how do you help him and protect the account?',hi:'Hi Mostafa, I would like to know more about your courses.',m:(c,p)=>`Hi Mostafa, I am interested in "${c}"${p?` (${p})`:''}. When does it start?`},
+  ar:{other:'English',ask:'اسأل على واتساب',money:n=>`${n.toLocaleString('ar-EG')} جنيه`,topics:n=>`${n.toLocaleString('ar-EG')} ${n>10?'موضوع':'مواضيع'}`,yes:'صح. اتأكد الأول، وبعدين اتكلم.',no:'مش دي. جرّب تاني: إزاي تساعده وتحمي الحساب في نفس الوقت؟',hi:'أهلاً مصطفى، ممكن أعرف تفاصيل أكتر عن الكورسات؟',m:(c,p)=>`أهلاً مصطفى، ممكن أعرف تفاصيل كورس "${c}"${p?` (${p})`:''}؟ وهيبدأ إمتى؟`}
+};
+const $=i=>document.getElementById(i),T=[...document.querySelectorAll('[data-ar]')],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
 T.forEach(e=>e.dataset.en=e.textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const root=document.documentElement;
-let L='en';
-const nameOf=(v,l)=>{const m=/^t(\d+)-(\d+)$/.exec(v);return m?SITE.tracks[m[1]].titles[m[2]][l==='ar'?1:0]:SITE.courses[+v||0][l][0]};
-const msg=()=>{$('msg').value=W[L].m(nameOf($('course').value,L),SITE.how[L][+$('how').value||0],$('who').value.trim());$('go').href=SITE.whatsapp?`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent($('msg').value)}`:SITE.linkedin};
+const wa=t=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
+const icon=$('lw').querySelector('svg').outerHTML;
+let L='en',said=null;
+const say=()=>{$('ans').textContent=said===null?'':W[L][said?'yes':'no']};
 const show=l=>{
-  L=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  const w=W[l],k=l==='ar'?1:0;
+  L=l;root.lang=l;root.dir=k?'rtl':'ltr';
   T.forEach(e=>e.textContent=e.dataset[l]);
-  $('lang').textContent=W[l].other;$('lang').lang=l==='ar'?'en':'ar';
-  const f=SITE.courses[0][l];$('lt').textContent=f[0];$('ld').textContent=f[1];$('lo').innerHTML=f[2].map(x=>`<li>${esc(x)}</li>`).join('');
-  const open=[...$('list').children].map(d=>d.open);
-  $('list').innerHTML=SITE.courses.slice(1).map((c,i)=>`<details${(open[i]??i===0)?' open':''}><summary><b>${esc(c[l][0])}</b><span>${esc(c[l][1])}</span><i></i></summary><div class="more"><ul>${c[l][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div><p>${esc(c.price||W[l].price)}</p><button class="btn" type="button" data-c="${i+1}">${W[l].ask}</button></div></div></details>`).join('');
-  const a=$('course').value||0,b=$('how').value||0;
-  $('tracks').innerHTML=SITE.tracks.map((t,i)=>`<section><h3>${esc(t[l])}</h3><ul>${t.titles.map((x,j)=>`<li><button type="button" data-c="t${i}-${j}">${esc(x[l==='ar'?1:0])}</button></li>`).join('')}</ul></section>`).join('');
-  $('course').innerHTML=`<optgroup label="${W[l].main}">${SITE.courses.map((c,i)=>`<option value="${i}">${esc(c[l][0])}</option>`).join('')}</optgroup>`+SITE.tracks.map((t,i)=>`<optgroup label="${esc(t[l])}">${t.titles.map((x,j)=>`<option value="t${i}-${j}">${esc(x[l==='ar'?1:0])}</option>`).join('')}</optgroup>`).join('');$('course').value=a;
-  $('how').innerHTML=SITE.how[l].map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('how').value=b;
-  $('go').textContent=SITE.whatsapp?W[l].wa:W[l].li;$('say').textContent='';msg();
+  const h=document.querySelector('.say h1');h.innerHTML=h.textContent.split('\n').map(x=>`<span class="ln"><span>${esc(x)}</span></span>`).join('');
+  $('lang').textContent=w.other;$('lang').lang=k?'en':'ar';
+  const c0=SITE.courses[0],f=c0[l];$('lt').textContent=f[0];$('ld').textContent=f[1];$('lc').textContent=w.money(c0.price);$('lw').href=wa(w.m(f[0],w.money(c0.price)));$('ew').href=wa(w.hi);
+  $('lo').innerHTML=f[2].map(x=>`<li>${esc(x)}</li>`).join('');
+  const was=q=>[...$(q).children].map(d=>d.open),a=was('list'),b=was('tracks'),o=v=>v?' open class="on"':'';
+  $('list').innerHTML=SITE.courses.slice(1).map((c,i)=>`<details${o(a[i])}><summary><b>${esc(c[l][0])}</b><span>${esc(c[l][1])}</span><strong>${w.money(c.price)}</strong><i></i></summary><div class="body"><div class="more"><ul>${c[l][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" target="_blank" rel="noopener" href="${esc(wa(w.m(c[l][0],w.money(c.price))))}">${icon}<span>${w.ask}</span></a></div></div></details>`).join('');
+  $('tracks').innerHTML=SITE.tracks.map((t,i)=>`<details${o(b[i])}><summary><b>${esc(t[l])}</b><span>${w.topics(t.titles.length)}</span><i></i></summary><div class="body"><ul>${t.titles.map(x=>`<li><a target="_blank" rel="noopener" href="${esc(wa(w.m(x[k])))}">${esc(x[k])}</a></li>`).join('')}</ul></div></details>`).join('');
+  say();
 };
-$('lang').addEventListener('click',()=>{const l=L==='en'?'ar':'en';show(l);try{localStorage.setItem('mm-lang',l)}catch{}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){$('course').value=b.dataset.c;$('say').textContent='';msg();$('dlg').showModal()}});
-$('shut').addEventListener('click',()=>$('dlg').close());
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-for(const i of['course','how','who'])$(i).addEventListener('input',msg);
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('say').textContent=W[L].done}catch{$('msg').select();$('say').textContent=W[L].fail}});
-const start=d=>{let l=d?.l;if(!l)try{l=localStorage.getItem('mm-lang')}catch{}show(l==='ar'?'ar':'en');if(d?.open){$('course').value=d.c;$('how').value=d.h;$('who').value=d.n;msg();$('dlg').showModal()}};
+const fold=(d,to)=>{
+  const b=d.querySelector('.body'),from=d.open?b.offsetHeight:0;
+  b.getAnimations().forEach(x=>x.cancel());
+  d.classList.toggle('on',to);
+  if(to)d.open=true;
+  if(calm.matches){d.open=to;return}
+  const end=to?b.offsetHeight:0,m=b.animate({height:[from+'px',end+'px'],opacity:[to?.2:1,to?1:0]},{duration:to?520:360,easing:'cubic-bezier(.25,.8,.25,1)'});
+  m.onfinish=()=>{if(!to)d.open=false};
+};
+document.addEventListener('click',e=>{
+  const q=e.target.closest('summary');
+  if(q){
+    e.preventDefault();
+    const d=q.parentElement,to=!d.classList.contains('on');
+    if(to)for(const x of d.parentElement.children)if(x!==d&&x.classList.contains('on'))fold(x,false);
+    fold(d,to);
+  }
+  const b=e.target.closest('.quiz button');
+  if(b){
+    const ok='ok' in b.dataset;
+    document.querySelectorAll('.quiz button').forEach(x=>x.classList.remove('yes','no'));
+    void b.offsetWidth;b.classList.add(ok?'yes':'no');said=ok;say();
+  }
+});
+document.addEventListener('pointermove',e=>{
+  const b=e.target.closest?.('.btn,.lead');
+  if(!b||e.pointerType!=='mouse')return;
+  for(const x of[b,b.closest('.lead')])if(x){const c=x.getBoundingClientRect();x.style.setProperty('--mx',e.clientX-c.left+'px');x.style.setProperty('--my',e.clientY-c.top+'px')}
+},{passive:true});
+let busy=false;
+$('lang').addEventListener('click',async()=>{
+  if(busy)return;
+  const l=L==='en'?'ar':'en';
+  try{localStorage.setItem('mm-lang',l)}catch{}
+  if(calm.matches)return show(l);
+  busy=true;
+  const s=$('sweep'),p=[...s.children],move=(a,b,d,ease)=>Promise.all(p.map((x,i)=>x.animate({transform:[`translateX(${(i?1:-1)*a}%)`,`translateX(${(i?1:-1)*b}%)`]},{duration:d,easing:ease,fill:'forwards'}).finished));
+  s.style.visibility='visible';
+  try{await move(102,0,420,'cubic-bezier(.5,0,.3,1)');show(l);await new Promise(f=>setTimeout(f,90));await move(0,102,700,'cubic-bezier(.6,0,.2,1)')}
+  finally{s.style.visibility='';p.forEach(x=>x.getAnimations().forEach(y=>y.cancel()));if(L!==l)show(l);busy=false}
+});
+const start=d=>{let l=d?.l;if(!l)try{l=localStorage.getItem('mm-lang')}catch{}show(l==='ar'?'ar':'en')};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({l:L,open:$('dlg').open,c:$('course').value,h:$('how').value,n:$('who').value}));
+hot?.snapshot?.(()=>({l:L}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
@@ -387,7 +469,7 @@ if(root.classList.contains('live')){
   const wake=()=>{if(!raf&&stage&&seen&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
   const size=()=>stage?.size(pin.clientWidth,pin.clientHeight);
   text();
-  addEventListener('scroll',()=>{if(!stage){p=goal();text()}},{passive:true});
+  addEventListener('scroll',()=>{if(!stage&&root.classList.contains('live')){p=goal();text()}},{passive:true});
   try{
     const late=new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),12000));
     const lite=matchMedia('(pointer:coarse)').matches||innerWidth<760;
