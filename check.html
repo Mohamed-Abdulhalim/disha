@@ -93,7 +93,7 @@ const draw=()=>{
   const row=(k,v,c)=>{const x=el('div',null,c);x.append(el('dt',k),el('dd',v));dl.append(x);return x};
   const name=el('h2',r.n);name.dir='auto';name.style.textAlign='start';
   row(w.course,COURSES[r.c]?.[L==='ar'?1:0]??r.c,'wide');row(w.date,day);row(w.hours,w.h(r.h));row(w.format,w[r.f]);
-  const code=row(w.id,'').lastChild,s=el('span',state.code);s.dir='ltr';code.append(s);
+  const code=row(w.id,'').lastChild,s=el('span',state.code);s.dir='ltr';code.append(s);code.parentElement.className='wide id';
   d.append(el('p',w[r.k]),name,dl);card.append(d);out.append(card);
 };
 const check=async raw=>{
