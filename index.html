@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mostafa Mahmoud training solutions</title>
-<meta name="claude:search" content="Training solutions website for Mostafa Mahmoud, a learning and development specialist who trains organizations, teams and individuals. Visitors browse courses in workplace skills, training, instructional design and content creation, see prices, try a sample lesson, and message him on WhatsApp. English and Arabic. Opens on a 3D theatre stage in deep teal with warm apricot buttons: curtains part, a stage microphone stands in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
-<meta name="description" content="Training designed around your goals, for one professional, a team or a whole organization. In Arabic and English, by Mostafa Mahmoud.">
+<title>Mostafa Mahmoud | Corporate training</title>
+<meta name="claude:search" content="Corporate training website for Mostafa Mahmoud, a learning and development specialist. Companies find training sessions, content creation, SOP writing and learning and delivery solutions, then request a proposal on WhatsApp. Teams find focused sessions, and individuals browse courses, see prices and try a sample lesson. Everyone can ask for something that is not listed. English and Arabic. Opens on a 3D theatre stage in deep teal with warm apricot buttons: curtains part, a stage microphone stands in the spotlight, and scrolling moves the camera backstage and a portrait of the trainer. Also: training academy landing page, online course storefront.">
+<meta name="description" content="Corporate training in Arabic and English, built around your business: training sessions, content, SOPs and learning solutions. Also for teams and individuals. By Mostafa Mahmoud.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mostafa Mahmoud | Training solutions">
+<meta property="og:title" content="Mostafa Mahmoud | Corporate training">
 <meta property="og:description" content="The classroom is the rehearsal. The job is the show.">
 <meta property="og:url" content="https://imostafamahmoud.vercel.app/">
 <meta property="og:image" content="https://imostafamahmoud.vercel.app/share.jpg">
@@ -76,20 +76,23 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 @keyframes rise{from{transform:translateY(112%)}}
 .top .me{gap:12px;font-weight:800;font-size:18px;margin-inline-end:auto}
 .top button{min-height:44px;padding:0 14px;background:none;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif;cursor:pointer}
-.top nav{display:flex;gap:clamp(12px,2.6vw,32px)}
-@media(max-width:640px){.top nav{display:none}}
+.top nav{display:flex;gap:clamp(12px,2.2vw,28px)}
+.top a.ask{min-height:44px;padding:8px 18px;font-size:15px;color:#0a2a2c}.top a.ask:hover{color:#0a2a2c}
+@media(max-width:1120px){.top a.ask{display:none}}
+@media(max-width:760px){.top nav{display:none}}
 </style>
 <div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
-<nav><a href="#solutions" data-ar="الحلول">Solutions</a><a href="#courses" data-ar="الكورسات">Courses</a><a href="#act" data-ar="طريقتي في التدريب">How I train</a><a href="#about" data-ar="عني">About me</a></nav>
+<nav><a href="#companies" data-ar="للشركات">Companies</a><a href="#teams" data-ar="للفرق">Teams</a><a href="#courses" data-ar="للأفراد">Individuals</a><a href="#about" data-ar="عني">About me</a><a href="portfolio.html" data-ar="أعمالي">Portfolio</a></nav>
 <button id="lang" type="button" lang="ar">العربية</button>
+<a class="btn ask" data-wa="org" target="_blank" rel="noopener"><span data-ar="اطلب عرض">Request a proposal</span></a>
 </div></header>
 
 <style>
 .show{position:relative;background:var(--night)}
 .pin>canvas{display:none}
-.live .show{height:480svh}
+.live .show{height:360svh}
 .live .pin{position:sticky;top:68px;height:calc(100svh - 68px);min-height:520px;overflow:hidden;background:#05161a;color:#fff}
 .live .pin>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .live.lit .pin>canvas{opacity:1}
@@ -119,9 +122,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .reel i{flex:1;height:4px;background:#ffffff38}
 .reel b{display:block;height:100%;background:var(--sky);transform:scaleX(0);transform-origin:left}
 [dir=rtl] .reel b{transform-origin:right}
-@media(max-width:760px){.live .stage h1{font-size:clamp(27px,min(7.2vw,6.2svh),52px)}.live:lang(ar) .stage h1{font-size:clamp(31px,min(9.4vw,6.2svh),54px)}.live .stage p{text-wrap:balance;inset-inline:22px;width:auto;bottom:92px;text-align:center;font-size:16px;margin-inline:auto;max-width:25em}.live .cta{inset-inline:18px;bottom:24px;flex-flow:row nowrap;justify-content:center}.live .cta .btn{padding-inline:16px;font-size:15px;flex:0 1 190px}.live .stage::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#05161a00,#05161acc 60%)}.live .veil,.live[dir=rtl] .veil{transform:none;background:linear-gradient(#05161a00 58%,#05161ac0 74%,#05161af0)}.live .method li{bottom:clamp(56px,9svh,90px)}.live .method p{font-size:16px}}
-.mark{display:none}
-.live .mark{display:block;position:absolute;top:calc(380svh / 3 + 20px)}
+@media(max-width:760px){.live .stage h1{font-size:clamp(27px,min(7.2vw,6.2svh),52px)}.live:lang(ar) .stage h1{font-size:clamp(31px,min(9.4vw,6.2svh),54px)}.live .stage p{text-wrap:balance;inset-inline:22px;width:auto;bottom:96px;text-align:center;font-size:16px;margin-inline:auto;max-width:25em}.live .cta{inset-inline:18px;bottom:24px;flex-flow:row nowrap;justify-content:center}.live .cta .btn{padding-inline:8px;font-size:15px;flex:0 1 190px}.live .stage::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#05161a00,#05161acc 60%)}.live .veil,.live[dir=rtl] .veil{transform:none;background:linear-gradient(#05161a00 58%,#05161ac0 74%,#05161af0)}.live .method li{bottom:clamp(56px,9svh,90px)}.live .method p{font-size:16px}}
 .stage{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) 0 0}
 .beam{position:absolute;inset:0;background:linear-gradient(#e1edec4d,#e1edec12);clip-path:polygon(43% 0,57% 0,84% 100%,16% 100%)}
 .cur{position:absolute;top:0;bottom:0;width:clamp(30px,17vw,300px);background:linear-gradient(#05141799,#05141700 34%,#05141700 62%,#051417cc),repeating-linear-gradient(90deg,#0a383c 0,#145d63 13px,#267d84 22px,#1a6a71 31px,#0e474c 44px,#125257 53px,#1d6d74 61px,#0a383c 74px);animation:open 1.3s cubic-bezier(.2,.7,.2,1) both}
@@ -137,16 +138,16 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .set{position:relative;display:block;width:min(470px,78%);margin:22px auto 0}
 </style>
 <main>
-<div class="show" id="home"><i class="mark" id="act"></i><div class="pin"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
+<div class="show" id="home"><div class="pin"><canvas id="cv" aria-hidden="true"></canvas><div class="veil"></div>
 <section class="stage">
 <div class="beam"></div><div class="floor"></div>
 <div class="cur l"></div><div class="cur r"></div>
 <div class="say">
-<h1 data-ar="قاعة التدريب بروفة.
-والشغل هو العرض.">The classroom is the rehearsal.
-The job is the show.</h1>
-<p data-ar="أنا مصطفى محمود. بصمم وبقدم تدريب الناس بتستخدمه في الشغل، من شخص واحد لحد مؤسسة كاملة.">I’m Mostafa Mahmoud. I design and deliver training that people use at work, from one professional to a whole organization.</p>
-<div class="cta"><a class="btn" href="#solutions" data-ar="ابدأ من هدفك">Start with your goal</a><a class="btn line" href="#courses" data-ar="شوف الكورسات">See the courses</a></div>
+<h1 data-ar="تدريب ومحتوى وSOPs
+مبنية على شغل شركتك.">Training, content and SOPs
+built for your company.</h1>
+<p data-ar="أنا مصطفى محمود. بقدم السيشنز، وبعمل المحتوى التدريبي، وبكتب إجراءات العمل، وببني حلول التعلم والتدريب للشركات.">I’m Mostafa Mahmoud. I deliver sessions, create training content, write SOPs and build learning and delivery solutions for companies.</p>
+<div class="cta"><a class="btn" data-wa="org" target="_blank" rel="noopener"><span data-ar="اطلب عرض">Request a proposal</span></a><a class="btn line" href="#companies"><span data-ar="بقدم إيه لشركتك">What I offer</span></a></div>
 </div>
 <svg class="set" viewBox="0 0 470 350" role="img" aria-label="A stage microphone on a stand in the spotlight">
 <ellipse cx="235" cy="322" rx="228" ry="25" fill="#dbe8e7"/><ellipse cx="235" cy="323" rx="92" ry="10" fill="#759ea2"/>
@@ -171,9 +172,9 @@ The job is the show.</h1>
 <section class="band method" id="method"><div class="in">
 <h2 data-ar="تدريب بيتستخدم في الشغل">Training that gets used</h2>
 <ol>
-<li><h3 data-ar="نتدرب">Rehearse</h3><p data-ar="تتمرن على المواقف نفسها اللي هتقابلها، وتغلط في المكان اللي الغلط فيه مش بيكلفك حاجة.">Practise the situations you will really face, and make your mistakes where they cost you nothing.</p></li>
-<li><h3 data-ar="نطلع المسرح">Go live</h3><p data-ar="تاخد اللي اتعلمته لشغلك الحقيقي، ومعاك كوتشينج على الحاجات اللي محتاجة تتحسن.">Take it to your real job, with coaching on the parts that need work.</p></li>
-<li><h3 data-ar="نراجع">Check back</h3><p data-ar="نشوف إيه اللي ثبت بعد شهر، وبعد ٣ شهور، وبعد ٦ شهور. تدريب أقل ومتابعة أكتر.">See what stuck after one month, three months and six. Train less, check more.</p></li>
+<li><h3 data-ar="نتدرب">Rehearse</h3><p data-ar="موظفينك بيتمرنوا على المواقف نفسها اللي هتقابلهم، ويغلطوا في المكان اللي الغلط فيه مش بيكلفك حاجة.">Your people practise the situations they will really face, and make their mistakes where they cost you nothing.</p></li>
+<li><h3 data-ar="نطلع المسرح">Go live</h3><p data-ar="ياخدوا اللي اتعلموه لشغلهم الحقيقي، ومعاهم كوتشينج على الحاجات اللي محتاجة تتحسن.">They take it to the real job, with coaching on the parts that need work.</p></li>
+<li><h3 data-ar="نراجع">Check back</h3><p data-ar="نشوف إيه اللي ثبت بعد شهر، وبعد ٣ شهور، وبعد ٦ شهور. تدريب أقل ومتابعة أكتر.">We look at what stuck after one month, three months and six. Train less, check more.</p></li>
 </ol>
 </div></section>
 <div class="reel" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -193,27 +194,36 @@ The job is the show.</h1>
 .lead li:last-child{border-bottom:1px solid #e1edec4d}
 details{position:relative;border-top:1px solid var(--line);margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
 #courses{--pad:clamp(12px,2vw,26px)}
-#list{margin-top:44px}
+.group:first-child{margin-top:clamp(40px,5vw,60px)}
+.group+.group{margin-top:clamp(48px,6vw,76px)}
+.group>h3{font-size:clamp(22px,2.3vw,29px);font-weight:700;line-height:1.3}
+.group>p{color:var(--soft);margin-top:8px;max-width:44em}
+.group>div{margin-top:22px}
+.lvl{width:27px;height:22px;margin-inline-end:14px;fill:#0a2a2f2e}
+.lvl .in1{fill:#0d4a50}.lvl .now{fill:#e58a4a}
+[dir=rtl] .lvl{transform:scaleX(-1)}
+summary strong.ask{font-size:16px;font-weight:500;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.two{display:flex;flex-wrap:wrap;gap:12px}
 #list details:last-child,#tracks details:last-child{border-bottom:1px solid var(--line)}
 details{transition:border-color .5s}#list details.on{border-top-color:#0f7a80}
 details::before{content:"";position:absolute;inset:0;background:#fff;box-shadow:0 24px 50px -34px #0a343acc;opacity:0;transition:opacity .5s}
 #list details.on::before{opacity:1}
 details>*{position:relative}
-summary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px 22px;gap:4px 32px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
+summary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 160px 22px;gap:4px 32px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary b{font-size:clamp(20px,2.4vw,27px);line-height:1.35;transition:color .25s}
+summary b{font-size:clamp(19px,1.9vw,23px);line-height:1.35;transition:color .25s}
 summary:hover b{color:var(--link)}
 summary span{color:var(--soft);transition:color .4s}
-summary strong{text-align:end;font-size:clamp(19px,2.1vw,24px);white-space:nowrap}
+summary strong{text-align:end;font-size:clamp(18px,1.8vw,22px);white-space:nowrap}
 summary i{position:relative;width:18px;height:18px;justify-self:end}
 summary i::before,summary i::after{content:"";position:absolute;left:0;top:7.5px;width:18px;height:3px;background:currentColor;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 summary i::after{transform:rotate(90deg)}
 .on summary i::after{transform:rotate(180deg)}.on summary i::before{transform:rotate(180deg)}
 .body{overflow:hidden}
-.more{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:24px 32px;padding-bottom:32px;align-items:end}
+.more{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 32px;padding-bottom:32px;align-items:end}
 .more ul{list-style:none;padding:0}
 .more li{padding:11px 0;border-top:1px solid var(--line);font-weight:500;font-size:17px}
-.lead .cost{display:block;font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1.1;margin:0 0 22px}
 .lead{position:relative;overflow:hidden}
 .lead::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(340px circle at var(--mx,20%) var(--my,0%),#d8e7e640,#d8e7e600)}
 .lead:hover::before{opacity:1}.lead>*{position:relative}
@@ -231,24 +241,50 @@ summary i::after{transform:rotate(90deg)}
 #tracks ul{list-style:none;padding:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
 #tracks li a{display:block;min-height:46px;padding:10px 0;color:var(--soft);text-decoration:none;transition:color .2s}
 #tracks li a:hover{color:var(--link)}
-@media(max-width:720px){.lead,.more,#tracks ul{grid-template-columns:minmax(0,1fr)}#list summary{grid-template-columns:minmax(0,1fr) auto 22px;gap:4px 16px}#list summary span{grid-area:2/1/3/4}.more .btn{justify-self:start}}
+@media(max-width:720px){.lead,.more,#tracks ul{grid-template-columns:minmax(0,1fr)}#list summary{grid-template-columns:minmax(0,1fr) 22px;gap:4px 16px}#list summary i{grid-area:1/2}#list summary span{grid-area:2/1/3/3}#list summary strong{grid-area:3/1/4/3;text-align:start;margin-top:4px}.more .go{justify-self:start}}
 </style>
 <style>
 .sol{--ink:#0a2a2f;--soft:#4a676b;--line:#0a2a2f2b;background:#fff;color:var(--ink)}
-.sol .head p{color:var(--soft);max-width:33em}
-.fit{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0 clamp(28px,4vw,60px)}
-.fit article{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;border-top:3px solid #0d4a50;padding-top:28px}
-.fit svg{width:100%;max-width:300px;height:auto;fill:#0d4a50}
-[dir=rtl] .fit svg{transform:scaleX(-1)}
-.fit .hot{fill:#e58a4a}
-.seen .fit rect{transform-box:fill-box;transform-origin:bottom;animation:stand .7s cubic-bezier(.2,.9,.3,1.15) both}
+.sol .lead{box-shadow:0 34px 60px -30px #0a343a8c,inset 0 1px #d8e7e63d}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,4vw,60px);margin:0 0 clamp(48px,6vw,72px);padding-top:32px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts dd{margin:0;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.35}
+.facts dt{color:var(--soft);margin-top:4px}
+.needs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(40px,7vw,104px);align-items:start}
+.needs .why{position:sticky;top:108px}
+.why p{color:var(--soft);margin-top:18px;max-width:30em}
+.size{display:block;width:100%;max-width:300px;height:auto;fill:#0d4a50;margin-top:38px}
+[dir=rtl] .size{transform:scaleX(-1)}
+.size .hot{fill:#e58a4a}
+.seen .size rect{transform-box:fill-box;transform-origin:bottom;animation:stand .7s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes stand{from{transform:scaleY(0)}}
-.fit h3{font-size:clamp(23px,2.3vw,30px);font-weight:700;line-height:1.25;margin-top:26px}
-.fit p{color:var(--soft);margin-top:10px}
-.fit ul{list-style:none;padding:0;margin:20px 0 26px}
-.fit li{padding:10px 0;border-top:1px solid var(--line);font-weight:500}
-.fit .btn{justify-self:start;align-self:end}
-.path{list-style:none;padding:0;margin-top:clamp(56px,7vw,92px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.needs ul{list-style:none;padding:0}
+.needs li{padding:28px 0;border-top:1px solid var(--line)}
+.needs li:first-child{border-top:3px solid #0d4a50}
+.needs h3{font-size:clamp(21px,2.1vw,27px);font-weight:700;line-height:1.35}
+.needs li p{color:var(--soft);margin-top:8px;max-width:36em}
+.links{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:#0a6c73;font-weight:700;font-size:15px;text-underline-offset:5px;text-decoration-thickness:1px}
+.links a:hover{color:#0a2a2f}
+.sol .lead{grid-template-columns:minmax(0,1fr) auto}
+.sol .lead p{margin-bottom:0}
+.team{background:#125257;color:#fff}
+.team .head{align-items:start}
+.team .head p,.team .kinds p{color:#d8e7e6}
+.team .size{fill:#8fbcbb;margin-top:30px}
+.kinds{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3vw,44px)}
+.kinds li{display:flex;flex-direction:column;border-top:1px solid #e1edec59;padding-top:22px}
+.kinds h3{font-size:21px;line-height:1.35}
+.kinds p{margin-top:8px}
+.kinds .links{margin-top:auto;padding-top:12px;gap:0 20px}
+.kinds .links a{color:#f5b98f}.kinds .links a:hover{color:#fff}
+.else{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;margin-top:clamp(44px,5vw,64px);padding-top:28px;border-top:1px solid #e1edec59}
+.else h3{font-size:clamp(21px,2.1vw,27px);line-height:1.35}
+.else p{margin-top:6px;color:var(--soft);max-width:36em}
+.team .else p{color:#d8e7e6}
+#courses .else{border:0;margin-top:20px}
+#courses .size{margin-top:26px}
+.path{list-style:none;padding:0;margin-top:clamp(56px,7vw,92px);margin-bottom:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .path li{position:relative;padding:34px 28px 0 0;padding-inline:0 28px}
 .path li::before{content:"";position:absolute;top:7px;inset-inline:0;height:2px;background:#0d4a5047}
 .path li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:#0d4a50}
@@ -256,33 +292,59 @@ summary i::after{transform:rotate(90deg)}
 .path li:last-child::before{display:none}
 .path h3{font-size:21px;line-height:1.35}
 .path p{color:var(--soft);margin-top:6px}
-@media(max-width:860px){.fit{grid-template-columns:minmax(0,1fr);gap:52px}.fit article{display:block}.fit svg{max-width:240px}.fit article+article svg{margin-top:-56px}.path{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 30px;padding-inline-start:38px}.path li::before,.path li:last-child::before{display:block;top:8px;bottom:-8px;height:auto;width:2px;inset-inline:7px auto}.path li:last-child::before{display:none}.path li::after{top:6px}}
+.path p+p{color:var(--ink);font-weight:700;margin-top:14px}
+@media(max-width:1000px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kinds{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:860px){.sol .lead{grid-template-columns:minmax(0,1fr)}.needs{grid-template-columns:minmax(0,1fr)}.needs .why{position:static}.size{max-width:240px;margin-top:28px}.facts{grid-template-columns:minmax(0,1fr);gap:18px}.path{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 30px;padding-inline-start:38px}.path li::before,.path li:last-child::before{display:block;top:8px;bottom:-8px;height:auto;width:2px;inset-inline:7px auto}.path li:last-child::before{display:none}.path li::after{top:6px}}
 </style>
-<section class="band sol" id="solutions"><div class="in">
-<div class="head"><h2 data-ar="تدريب مبني على هدفك">Training built around your goal</h2>
-<p data-ar="كل شغل ليه تحدياته. ببدأ من اللي محتاج يتغير في الشغل، وبعدها أصمم التدريب اللي يوصلك له.">Every workplace has its own challenges. I start with what needs to change at work, then design the training that gets you there.</p></div>
-<div class="fit">
-<article><svg viewBox="0 0 300 112" role="img" aria-label="Many people"><rect x="0" y="0" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="0" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="0" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="0" width="14" height="32" rx="7" style="animation-delay:84ms"/><rect x="88" y="0" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="0" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="0" width="14" height="32" rx="7" style="animation-delay:168ms"/><rect x="154" y="0" width="14" height="32" rx="7" style="animation-delay:196ms"/><rect x="176" y="0" width="14" height="32" rx="7" style="animation-delay:224ms"/><rect x="198" y="0" width="14" height="32" rx="7" style="animation-delay:252ms"/><rect x="220" y="0" width="14" height="32" rx="7" style="animation-delay:280ms"/><rect x="242" y="0" width="14" height="32" rx="7" style="animation-delay:308ms"/><rect x="264" y="0" width="14" height="32" rx="7" style="animation-delay:336ms"/><rect x="286" y="0" width="14" height="32" rx="7" style="animation-delay:364ms"/><rect x="0" y="40" width="14" height="32" rx="7" style="animation-delay:60ms"/><rect x="22" y="40" width="14" height="32" rx="7" style="animation-delay:88ms"/><rect x="44" y="40" width="14" height="32" rx="7" style="animation-delay:116ms"/><rect x="66" y="40" width="14" height="32" rx="7" style="animation-delay:144ms"/><rect x="88" y="40" width="14" height="32" rx="7" style="animation-delay:172ms"/><rect x="110" y="40" width="14" height="32" rx="7" style="animation-delay:200ms"/><rect x="132" y="40" width="14" height="32" rx="7" class=hot style="animation-delay:228ms"/><rect x="154" y="40" width="14" height="32" rx="7" style="animation-delay:256ms"/><rect x="176" y="40" width="14" height="32" rx="7" style="animation-delay:284ms"/><rect x="198" y="40" width="14" height="32" rx="7" style="animation-delay:312ms"/><rect x="220" y="40" width="14" height="32" rx="7" style="animation-delay:340ms"/><rect x="242" y="40" width="14" height="32" rx="7" style="animation-delay:368ms"/><rect x="264" y="40" width="14" height="32" rx="7" style="animation-delay:396ms"/><rect x="286" y="40" width="14" height="32" rx="7" style="animation-delay:424ms"/><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:120ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:148ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:176ms"/><rect x="66" y="80" width="14" height="32" rx="7" style="animation-delay:204ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:232ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:260ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:288ms"/><rect x="154" y="80" width="14" height="32" rx="7" style="animation-delay:316ms"/><rect x="176" y="80" width="14" height="32" rx="7" style="animation-delay:344ms"/><rect x="198" y="80" width="14" height="32" rx="7" style="animation-delay:372ms"/><rect x="220" y="80" width="14" height="32" rx="7" style="animation-delay:400ms"/><rect x="242" y="80" width="14" height="32" rx="7" style="animation-delay:428ms"/><rect x="264" y="80" width="14" height="32" rx="7" style="animation-delay:456ms"/><rect x="286" y="80" width="14" height="32" rx="7" style="animation-delay:484ms"/></svg><h3 data-ar="على مستوى مؤسستك">Across your organization</h3><p data-ar="برنامج كامل مبني على أهدافك وناسك وأمثلة من شغلكم.">A full program built on your goals, your people and examples from your own work.</p><ul><li data-ar="تحليل الاحتياجات قبل أي تدريب">Needs analysis before any training</li><li data-ar="محتوى مخصص بالعربي والإنجليزي">Custom content in Arabic and English</li><li data-ar="تجهيز مدربين من فريقك">Preparing trainers from your own team</li><li data-ar="متابعة النتايج مع المديرين">Results followed up with your managers</li></ul><a class="btn deep" id="so" target="_blank" rel="noopener" data-ar="اطلب عرض تدريب">Request a proposal</a></article>
-<article><svg viewBox="0 0 300 112" role="img" aria-label="A small team"><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="80" width="14" height="32" rx="7" class=hot style="animation-delay:84ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:168ms"/></svg><h3 data-ar="مع فريقك">With your team</h3><p data-ar="سيشنز مركزة على المهارة اللي فريقك محتاجها دلوقتي.">Focused sessions on the skill your team needs now.</p><ul><li data-ar="التواصل وإدارة الأداء">Communication and performance</li><li data-ar="تمرين على مواقف من شغلكم">Practice on situations from your work</li><li data-ar="كوتشينج للتيم ليدرز">Coaching for team leads</li></ul><a class="btn deep" id="st" target="_blank" rel="noopener" data-ar="خطط لسيشن">Plan a session</a></article>
-<article><svg viewBox="0 0 300 112" role="img" aria-label="One person"><rect class="hot" x="0" y="80" width="14" height="32" rx="7" style="animation-delay:0ms"/></svg><h3 data-ar="لمستقبلك المهني">For your own career</h3><p data-ar="كورسات جاهزة تقدر تنضم لها بنفسك.">Ready courses you can join on your own.</p><ul><li data-ar="خمس كورسات بأسعار واضحة">Five courses with clear prices</li><li data-ar="ممارسة أكتر من النظري">More practice than theory</li><li data-ar="كلام مباشر معايا">Direct contact with me</li></ul><a class="btn deep" href="#courses" data-ar="اختار كورس">Choose a course</a></article>
+<section class="band sol" id="companies"><div class="in">
+<div class="needs">
+<div class="why"><h2 data-ar="اللي أقدر أعمله لشركتك">What I can do for your company</h2>
+<p data-ar="قولي إيه اللي محتاج يتغير في الشغل. الحل بيبدأ من هنا، مش من كورس جاهز.">Tell me what needs to change at work. The solution starts there, not from a ready-made course.</p>
+<svg class="size" viewBox="0 0 300 112" role="img" aria-label="Many people"><rect x="0" y="0" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="0" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="0" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="0" width="14" height="32" rx="7" style="animation-delay:84ms"/><rect x="88" y="0" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="0" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="0" width="14" height="32" rx="7" style="animation-delay:168ms"/><rect x="154" y="0" width="14" height="32" rx="7" style="animation-delay:196ms"/><rect x="176" y="0" width="14" height="32" rx="7" style="animation-delay:224ms"/><rect x="198" y="0" width="14" height="32" rx="7" style="animation-delay:252ms"/><rect x="220" y="0" width="14" height="32" rx="7" style="animation-delay:280ms"/><rect x="242" y="0" width="14" height="32" rx="7" style="animation-delay:308ms"/><rect x="264" y="0" width="14" height="32" rx="7" style="animation-delay:336ms"/><rect x="286" y="0" width="14" height="32" rx="7" style="animation-delay:364ms"/><rect x="0" y="40" width="14" height="32" rx="7" style="animation-delay:60ms"/><rect x="22" y="40" width="14" height="32" rx="7" style="animation-delay:88ms"/><rect x="44" y="40" width="14" height="32" rx="7" style="animation-delay:116ms"/><rect x="66" y="40" width="14" height="32" rx="7" style="animation-delay:144ms"/><rect x="88" y="40" width="14" height="32" rx="7" style="animation-delay:172ms"/><rect x="110" y="40" width="14" height="32" rx="7" style="animation-delay:200ms"/><rect x="132" y="40" width="14" height="32" rx="7" class=hot style="animation-delay:228ms"/><rect x="154" y="40" width="14" height="32" rx="7" style="animation-delay:256ms"/><rect x="176" y="40" width="14" height="32" rx="7" style="animation-delay:284ms"/><rect x="198" y="40" width="14" height="32" rx="7" style="animation-delay:312ms"/><rect x="220" y="40" width="14" height="32" rx="7" style="animation-delay:340ms"/><rect x="242" y="40" width="14" height="32" rx="7" style="animation-delay:368ms"/><rect x="264" y="40" width="14" height="32" rx="7" style="animation-delay:396ms"/><rect x="286" y="40" width="14" height="32" rx="7" style="animation-delay:424ms"/><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:120ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:148ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:176ms"/><rect x="66" y="80" width="14" height="32" rx="7" style="animation-delay:204ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:232ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:260ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:288ms"/><rect x="154" y="80" width="14" height="32" rx="7" style="animation-delay:316ms"/><rect x="176" y="80" width="14" height="32" rx="7" style="animation-delay:344ms"/><rect x="198" y="80" width="14" height="32" rx="7" style="animation-delay:372ms"/><rect x="220" y="80" width="14" height="32" rx="7" style="animation-delay:400ms"/><rect x="242" y="80" width="14" height="32" rx="7" style="animation-delay:428ms"/><rect x="264" y="80" width="14" height="32" rx="7" style="animation-delay:456ms"/><rect x="286" y="80" width="14" height="32" rx="7" style="animation-delay:484ms"/></svg></div>
+<ul>
+<li><h3 data-ar="سيشنز تدريب">Training sessions</h3><p data-ar="للموظفين الجداد والتيم ليدرز والأقسام كلها. بالعربي أو الإنجليزي، والممارسة هي الأساس.">For new hires, team leads and whole departments, in Arabic or English, with practice at the center.</p><div class="links"><a href="#courses" data-ar="شوف الكورسات">See the courses</a></div></li>
+<li><h3 data-ar="محتوى تدريبي">Training content</h3><p data-ar="عروض ودليل للمدرب وكتيبات وأدلة سريعة وكورسات إلكترونية، مبنية على مواقف من شغلكم.">Slides, facilitator guides, workbooks, job aids and e-learning, built on situations from your own work.</p></li>
+<li><h3 data-ar="إجراءات العمل (SOPs)">SOPs</h3><p data-ar="خطوات واضحة بكتبها مع اللي بيعملوا الشغل بنفسهم، عشان الكل يشتغل بنفس الطريقة.">Clear step-by-step procedures, written with the people who do the work, so everyone does it the same way.</p></li>
+<li><h3 data-ar="حلول التعلم والتدريب">Learning and delivery solutions</h3><p data-ar="تحليل الاحتياجات، وخطط تهيئة الموظفين الجداد، ومسارات التعلم، وتجهيز مدربين من فريقك.">Needs analysis, onboarding plans, learning paths and trainers prepared from your own team.</p></li>
+</ul>
 </div>
 <ol class="path">
-<li><h3 data-ar="أفهم">Assess</h3><p data-ar="أعرف إيه اللي معطل الناس فعلاً، وهل التدريب هو الحل.">I find what is really holding people back, and whether training is the answer.</p></li>
-<li><h3 data-ar="أصمم">Design</h3><p data-ar="أبني المحتوى على هدفك وعلى مواقف من شغلك.">I build the content on your goal and on situations from your work.</p></li>
-<li><h3 data-ar="أدرّب">Deliver</h3><p data-ar="أدرّب بالعربي أو الإنجليزي، والممارسة هي الأساس.">I train in Arabic or English, with practice at the center.</p></li>
-<li><h3 data-ar="أقيس">Measure</h3><p data-ar="أراجع إيه اللي بيتستخدم في الشغل بعد شهر و٣ و٦ شهور.">I check what people use at work after one, three and six months.</p></li>
+<li><h3 data-ar="أفهم">Assess</h3><p data-ar="بقعد مع المديرين وأشوف الشغل، عشان أعرف إيه اللي معطل الناس، وهل التدريب هو الحل.">I meet your managers and look at the work to find what is holding people back, and whether training is the answer.</p><p data-ar="بتستلم ملخص قصير بالاحتياج.">You get a short summary of the need.</p></li>
+<li><h3 data-ar="أصمم">Design</h3><p data-ar="ببني السيشنز أو المحتوى أو الإجراءات على أهدافك ومواقف من شغلكم.">I build the sessions, content or procedures on your goals and situations from your work.</p><p data-ar="بتوافق عليها قبل ما نبدأ.">You approve it before we start.</p></li>
+<li><h3 data-ar="أدرّب">Deliver</h3><p data-ar="بدرّب موظفينك في مجموعات، بالعربي أو الإنجليزي، والممارسة هي الأساس.">I train your people in groups, in Arabic or English, with practice at the center.</p><p data-ar="بتستلم حضور ونتايج كل مجموعة.">You get attendance and results for each group.</p></li>
+<li><h3 data-ar="أقيس">Measure</h3><p data-ar="براجع إيه اللي بيتستخدم في الشغل بعد شهر و٣ و٦ شهور.">I check what people use at work after one, three and six months.</p><p data-ar="بتستلم تقرير متابعة للمديرين.">You get a follow-up report for your managers.</p></li>
 </ol>
+<dl class="facts">
+<div><dt data-ar="في التدريب وخدمة العملاء">in training and customer service</dt><dd data-ar="أكتر من ١٠ سنين">Over a decade</dd></div>
+<div><dt data-ar="حسابات اشتغلت عليها">accounts I have worked on</dt><dd data-ar="Vodafone UK، TUI UK، Microsoft">Vodafone UK, TUI UK, Microsoft</dd></div>
+<div><dt data-ar="للسيشنز والمحتوى">for sessions and content</dt><dd data-ar="العربي والإنجليزي">Arabic and English</dd></div>
+</dl>
+<div class="lead"><div><h3 data-ar="محتاج حاجة مش موجودة هنا؟">Need something you don’t see here?</h3><p data-ar="احكيلي المشكلة، وأنا أقولك أقدر أساعد إزاي.">Describe the problem and I will tell you how I can help.</p></div>
+<div class="two"><a class="btn" data-wa="org" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اطلب عرض">Request a proposal</span></a><a class="btn line" data-wa="orgx" target="_blank" rel="noopener"><span data-ar="اطلب حل تاني">Ask for another solution</span></a></div></div>
+</div></section>
+<section class="band team" id="teams"><div class="in">
+<div class="head"><div><h2 data-ar="حلول لفريقك">Solutions for your team</h2><svg class="size" viewBox="0 80 300 32" role="img" aria-label="A small team"><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="80" width="14" height="32" rx="7" class=hot style="animation-delay:84ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:168ms"/></svg></div>
+<p data-ar="سيشن واحدة أو برنامج قصير، على المهارة اللي فريقك محتاجها دلوقتي.">One session or a short program, on the skill your team needs now.</p></div>
+<ul class="kinds">
+<li><h3 data-ar="الموظفين الجداد">New hires</h3><p data-ar="من قاعة التدريب للشغل الفعلي، مع كوتشينج في أول الأسابيع.">From the classroom to live work, with coaching in the first weeks.</p><div class="links"><a href="#course-CS" data-course="CS" data-ar="مهارات التواصل">Communication Skills</a></div></li>
+<li><h3 data-ar="التيم ليدرز والمديرين">Team leads and managers</h3><p data-ar="أهداف واضحة، وقياس عادل، ومحادثات فيدباك يعملوها بثقة.">Clear goals, fair measurement and feedback they can give with confidence.</p><div class="links"><a href="#course-PM" data-course="PM" data-ar="إدارة الأداء">Performance Management</a></div></li>
+<li><h3 data-ar="المدربين">Trainers</h3><p data-ar="الخبراء يتعلموا يوصلوا اللي يعرفوه، والمدربين يتعلموا يجهزوا اللي بعدهم.">Experts learn to teach what they know, and trainers learn to prepare the next ones.</p><div class="links"><a href="#course-TTT" data-course="TTT" data-ar="TTT">TTT</a><a href="#course-TOT" data-course="TOT" data-ar="TOT">TOT</a></div></li>
+<li><h3 data-ar="فريق التعلم والتطوير">Learning and development</h3><p data-ar="مسار من Associate لحد Specialist 3، ومعاه التحليل والتصميم.">A path from Associate to Specialist 3, plus analysis and design.</p><div class="links"><a href="#course-LA" data-course="LA" data-ar="المستويات">Levels</a><a href="#course-TNA" data-course="TNA" data-ar="التحليل">Analysis</a><a href="#course-ID" data-course="ID" data-ar="التصميم">Design</a></div></li>
+</ul>
+<div class="else"><div><h3 data-ar="فريقك محتاج موضوع تاني؟">Does your team need another topic?</h3><p data-ar="قولي عليه، حتى لو مش موجود على الموقع.">Tell me, even if it is not on the website.</p></div>
+<div class="two"><a class="btn" data-wa="team" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="خطط لسيشن">Plan a team session</span></a><a class="btn line" data-wa="teamx" target="_blank" rel="noopener"><span data-ar="اطلب موضوع تاني">Ask for another topic</span></a></div></div>
 </div></section>
 <section class="band" id="courses"><div class="in">
-<div class="head"><h2 data-ar="الكورسات">Courses</h2>
-<p data-ar="الأسعار بالجنيه المصري. وأي كورس ممكن يتفصّل على فريقك أو شركتك، اطلب عرض.">Prices are in Egyptian pounds. Any course can also be tailored to your team or company. Just ask for a proposal.</p></div>
-<div class="lead"><div><h3 id="lt"></h3><p id="ld"></p><strong class="cost" id="lc"></strong><a class="btn" id="lw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اسأل على واتساب">Ask on WhatsApp</span></a></div><ol id="lo"></ol></div>
+<div class="head"><div><h2 data-ar="كورسات ليك">Courses for individuals</h2><svg class="size" viewBox="0 80 300 32" role="img" aria-label="One person"><rect class="hot" x="0" y="80" width="14" height="32" rx="7" style="animation-delay:0ms"/></svg></div>
+<p data-ar="انضم لأي كورس لوحدك، أو اطلبه لفريقك أو شركتك. الأسعار بالجنيه المصري، ولمجموعات الشركات اطلب عرض.">Join any course on your own, or ask for it for your team or company. Prices are in Egyptian pounds. For company groups, ask for a proposal.</p></div>
 <div id="list"></div>
 <div class="cert"><div><img class="e" src="certificate-en.webp" width="1797" height="1270" alt="Sample certificate of achievement for Communication Skills, with an apricot stage curtain and teal lettering" loading="lazy"><img class="a" src="certificate-ar.webp" width="1797" height="1270" alt="نموذج شهادة إنجاز لكورس مهارات التواصل" loading="lazy"></div>
-<div><h3 data-ar="شهادة بتوضح إنت بتعرف تعمل إيه">A certificate that shows what you can do</h3><p data-ar="بتاخدها لما تكمل الجلسات وتنجح في التقييم العملي. مكتوب فيها المهارات اللي اتقيّمت عليها، وأي حد يقدر يتأكد منها أونلاين.">You get it when you finish the sessions and pass the practical assessment. It lists the skills you were assessed on, and anyone can check it online.</p>
+<div><h3 data-ar="شهادة شركتك تقدر تتأكد منها">A certificate your company can check</h3><p data-ar="المتدرب بياخدها لما يكمل الجلسات وينجح في التقييم العملي. مكتوب فيها المهارات اللي اتقيّم عليها، وأي حد يقدر يتأكد منها أونلاين.">People earn it when they finish the sessions and pass the practical assessment. It lists the skills they were assessed on, and anyone can check it online.</p>
 <a class="btn deep" href="check.html"><span data-ar="اتأكد من شهادة">Check a certificate</span></a></div></div>
-<div class="other"><h3 data-ar="محتاج موضوع تاني؟">Need another topic?</h3><p data-ar="المواضيع دي لسه ملهاش سعر ولا ميعاد. دوس على اللي محتاجه واسألني عنه.">These have no price or schedule yet. Tap the one you need and ask me about it.</p></div>
+<div class="other"><h3 data-ar="مواضيع تانية بدرّبها">More topics I can cover</h3><p data-ar="المواضيع دي لسه ملهاش سعر ولا ميعاد. دوس على اللي محتاجه واسألني عنه.">These have no price or schedule yet. Tap the one you need and ask me about it.</p></div>
 <div id="tracks"></div>
+<div class="else"><div><h3 data-ar="مش لاقي الكورس اللي عايزه؟">Can’t find the course you want?</h3><p data-ar="ابعتلي الموضوع وعايز توصل لإيه.">Send me the topic and what you want to be able to do.</p></div><a class="btn deep" data-wa="mex" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اطلب كورس">Ask for a course</span></a></div>
 </div></section>
 
 <style>
@@ -326,6 +388,7 @@ summary i::after{transform:rotate(90deg)}
 .about dd{margin:2px 0 0;font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.45}
 @media(max-width:720px){.about{padding-top:0}.about img{position:static;display:block;width:100vw;margin-inline:calc(50% - 50vw);height:auto;aspect-ratio:895/960;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}.about .in>div{width:auto;margin-top:-56px}}
 .end{background:radial-gradient(60% 130% at 50% -20%,#206b71 0,#0f474c 42%,#082123 100%);color:#f5f9f9;text-align:center}
+.end .two{justify-content:center}
 .end p{margin:16px auto 26px;max-width:34em;color:#d8e7e6}
 footer{background:#030d0e;color:var(--soft);padding:22px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
@@ -336,19 +399,18 @@ footer a{color:var(--ink)}
 <div><h2 data-ar="أنا مصطفى محمود">I’m Mostafa Mahmoud</h2>
 <p data-ar="بدأت شغلي مع العملاء، وبعدها انتقلت للتدريب جوه فرق شغل في شركات. النهارده بصمم التدريب وبقدمه، وبهتم باللي بيحصل بعده: هل الناس بتستخدمه فعلاً في الشغل؟">I started out working with customers, then moved into training inside corporate teams. Today I design training, deliver it, and care most about what happens next: whether people use it at work.</p>
 <p><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-ar="تابعني على لينكدإن">Find me on LinkedIn</a></p>
+<p><a href="portfolio.html" data-ar="شوف مشواري المهني">See my career portfolio</a></p>
 <dl>
 <div><dt data-ar="دوري الحالي">My current role</dt><dd data-ar="أخصائي أول تعلم وتطوير للشركات وقائد مرحلة النستنج">Corporate Senior L&amp;D Specialist and Nesting Lead</dd></div>
-<div><dt data-ar="خبرتي">My experience</dt><dd data-ar="أكتر من ١٠ سنين في التدريب وخدمة العملاء">Over a decade in training and customer service</dd></div>
-<div><dt data-ar="اشتغلت على حسابات">Accounts I have worked on</dt><dd data-ar="Vodafone UK وTUI UK وMicrosoft">Vodafone UK, TUI UK and Microsoft</dd></div>
 <div><dt data-ar="بعمل إيه">What I do</dt><dd data-ar="تدريب وتصميم تعليمي وصناعة محتوى تدريبي">Training delivery, instructional design and content creation</dd></div>
 <div><dt data-ar="شهاداتي">My certifications</dt><dd data-ar="تدريب المدربين (TTT) وCOPC">Train the trainer (TTT) and COPC</dd></div>
 </dl></div>
 </div></section>
 
 <section class="band end"><div class="in">
-<h2 data-ar="خلينا نخطط لتدريبك">Let’s plan your training</h2>
-<p data-ar="قولي هدفك إيه، ومين هيتدرب، وإمتى. وأنا هقترح عليك أنسب خطوة تبدأ بيها.">Tell me your goal, who needs the training and when. I will suggest the right place to start.</p>
-<a class="btn" id="ew" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="قولي محتاج إيه">Tell me what you need</span></a>
+<h2 data-ar="قاعة التدريب بروفة. والشغل هو العرض.">The classroom is the rehearsal. The job is the show.</h2>
+<p data-ar="قولي إيه اللي محتاج يتغير، وعددكم كام، وإمتى. عايز تدريب لنفسك؟ ابعتلي برضه.">Tell me what needs to change, how many people and when. Want training for yourself? Write to me too.</p>
+<div class="two"><a class="btn" data-wa="org" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.300-4.200A8.200 8.200 0 1 1 8.400 18.800z"/><path fill="currentColor" d="M9.200 7.800c.5-.4 1-.2 1.200.3l.5 1.200c.1.400 0 .7-.6 1.300.6 1.200 1.500 2 2.700 2.600.6-.7.900-.8 1.300-.6l1.200.6c.5.3.6.7.3 1.200-.6 1-1.700 1.400-3 .9-2.200-.8-3.800-2.400-4.500-4.500-.3-1.200 0-2.300.9-3z"/></svg><span data-ar="اطلب عرض">Request a proposal</span></a><a class="btn line" data-wa="hi" target="_blank" rel="noopener"><span data-ar="قولي محتاج إيه">Tell me what you need</span></a></div>
 </div></section>
 </main>
 <footer><div class="in"><span data-ar="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</span><a href="https://wa.me/201557287432" target="_blank" rel="noopener" dir="ltr">+20 155 728 7432</a><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/imostafamahmoud</a></div></footer>
@@ -357,22 +419,39 @@ footer a{color:var(--ink)}
 {
 const SITE={
   whatsapp:'201557287432',
-  courses:[
-    {price:500,en:["Communication Skills", "For anyone who works with people, in any job.", ["Listening and asking clear questions", "Saying what you mean, simply", "Emails and messages people answer", "Handling difficult conversations"]],
-     ar:["مهارات التواصل", "لأي حد بيتعامل مع ناس، في أي شغل.", ["تسمع كويس وتسأل أسئلة واضحة", "توصل اللي تقصده ببساطة", "إيميلات ورسايل الناس بترد عليها", "إدارة المحادثات الصعبة"]]},
-    {price:1500,en:["Training Needs Analysis", "For trainers, HR and managers", ["Finding the real problem", "Who needs training, and in what", "Collecting the right information", "Turning the results into a plan"]],
-     ar:["تحليل الاحتياجات التدريبية", "للمدربين والـ HR والمديرين", ["تحديد المشكلة الحقيقية", "مين محتاج تدريب، وفي إيه", "جمع المعلومات الصح", "تحويل النتايج لخطة"]]},
-    {price:2500,en:["Learning Associate Level", "For people starting a career in training", ["What a learning associate does", "Delivering your first session", "Supporting new hires", "Tracking attendance and progress"]],
-     ar:["مستوى Learning Associate", "للي بيبدأ شغل في مجال التدريب", ["شغل الـ Learning Associate بالظبط", "تقديم أول سيشن ليك", "دعم الموظفين الجداد", "متابعة الحضور والتقدم"]]},
-    {price:4000,en:["Performance Management", "For team leads and managers", ["Setting clear goals", "Measuring what matters", "Feedback and coaching conversations", "Improvement plans and follow-up"]],
-     ar:["إدارة الأداء", "للتيم ليدرز والمديرين", ["تحديد أهداف واضحة", "تقيس الحاجات المهمة", "محادثات الفيدباك والكوتشينج", "خطط التحسين والمتابعة"]]},
-    {price:10000,en:["Instructional Design", "For people who want to build courses", ["Defining the problem", "Setting a measurable objective", "Planning the screens in a storyboard", "Building a scenario and a quiz", "Reviewing and testing"]],
-     ar:["التصميم التعليمي", "للي عايز يصمم كورسات بنفسه", ["تحديد المشكلة", "وضع هدف يتقاس", "تخطيط الشاشات في ستوري بورد", "بناء سيناريو واختبار", "المراجعة والتجربة"]]}
+  groups:[
+    {en:["For working with people and leading them", ""],ar:["للتعامل مع الناس وقيادتهم", ""],courses:[
+      {code:'CS',price:500,en:["Communication Skills", "For anyone who works with people, in any job", ["Listening and asking clear questions", "Saying what you mean, simply", "Emails and messages people answer", "Handling difficult conversations"]],
+       ar:["مهارات التواصل", "لأي حد بيتعامل مع ناس، في أي شغل", ["تسمع كويس وتسأل أسئلة واضحة", "توصل اللي تقصده ببساطة", "إيميلات ورسايل الناس بترد عليها", "إدارة المحادثات الصعبة"]]},
+      {code:'PM',price:4000,en:["Performance Management", "For team leads and managers", ["Setting clear goals", "Measuring what matters", "Feedback and coaching conversations", "Improvement plans and follow-up"]],
+       ar:["إدارة الأداء", "للتيم ليدرز والمديرين", ["تحديد أهداف واضحة", "تقيس الحاجات المهمة", "محادثات الفيدباك والكوتشينج", "خطط التحسين والمتابعة"]]}
+    ]},
+    {en:["For people who train others", "Choose TTT for someone starting to teach colleagues. Choose TOT for an experienced trainer who will prepare other trainers."],ar:["للي بيدربوا غيرهم", "اختار TTT للي لسه بيبدأ يعلم زمايله، واختار TOT للمدرب صاحب الخبرة اللي هيجهز مدربين غيره."],courses:[
+      {code:'TTT',price:null,en:["Train the Trainer (TTT)", "For experts and supervisors who teach their colleagues", ["Turning what you know into a clear session", "Explaining a task step by step", "Keeping people involved and practising", "Answering questions and objections", "Teaching a short session and getting feedback"]],
+       ar:["تدريب المدربين (TTT)", "للخبراء والمشرفين اللي بيعلموا زمايلهم", ["تحويل خبرتك لسيشن واضحة", "شرح المهمة خطوة بخطوة", "إزاي تخلي الناس تشارك وتتمرن", "الرد على الأسئلة والاعتراضات", "تقديم سيشن قصيرة وفيدباك عليها"]]},
+      {code:'TOT',price:null,en:["Training of Trainers (TOT)", "For experienced trainers who prepare other trainers", ["Planning a program that prepares new trainers", "Observing a trainer and giving useful feedback", "Coaching trainers after their first sessions", "Keeping delivery consistent across trainers and sites", "Deciding when a trainer is ready to lead alone"]],
+       ar:["إعداد مدربي المدربين (TOT)", "للمدربين أصحاب الخبرة اللي بيجهزوا مدربين غيرهم", ["تخطيط برنامج يجهز مدربين جداد", "ملاحظة المدرب وتقديم فيدباك مفيد", "كوتشينج المدرب بعد أول سيشنز ليه", "توحيد مستوى التدريب بين المدربين والفروع", "تحديد إمتى المدرب جاهز يقود لوحده"]]}
+    ]},
+    {en:["For learning and development, level by level", "Each level builds on the one before it."],ar:["للتعلم والتطوير، مستوى بمستوى", "كل مستوى بيكمل على اللي قبله."],courses:[
+      {code:'LA',price:2500,level:1,en:["Learning Associate Level", "For people starting a career in training", ["What a learning associate does", "Delivering your first session", "Supporting new hires", "Tracking attendance and progress"]],
+       ar:["مستوى Learning Associate", "للي بيبدأ شغل في مجال التدريب", ["شغل الـ Learning Associate بالظبط", "تقديم أول سيشن ليك", "دعم الموظفين الجداد", "متابعة الحضور والتقدم"]]},
+      {code:'LS1',price:null,level:2,en:["Learning Specialist 1", "For associates ready to run full programs", ["Running a multi-day program from opening to close", "Managing groups with different levels", "Leading live online sessions", "Checking understanding as you go", "Handling difficult moments in the room"]],
+       ar:["مستوى Learning Specialist 1", "للـ Associates الجاهزين يقدموا برامج كاملة", ["تقديم برنامج على أكتر من يوم من الافتتاح للختام", "إدارة مجموعة مستوياتها مختلفة", "تقديم سيشنز أونلاين مباشرة", "التأكد إن الناس فاهمة أول بأول", "التعامل مع المواقف الصعبة في القاعة"]]},
+      {code:'LS2',price:null,level:3,en:["Learning Specialist 2", "For specialists who take people from class to job", ["Moving a group from the classroom to live work", "Coaching people while they work", "Reading quality and performance data", "Updating content with subject experts", "Running refreshers where results drop"]],
+       ar:["مستوى Learning Specialist 2", "للي بيوصلوا المتدربين من القاعة للشغل", ["نقل المجموعة من القاعة للشغل الفعلي", "كوتشينج الموظف وهو بيشتغل", "قراية أرقام الجودة والأداء", "تحديث المحتوى مع خبراء الشغل", "سيشنز تنشيطية لما النتايج تنزل"]]},
+      {code:'LS3',price:null,level:4,en:["Learning Specialist 3", "For senior specialists who lead programs", ["Agreeing goals with department heads", "Planning the training year and its budget", "Managing several programs and trainers at once", "Measuring impact at work, not only satisfaction", "Presenting results to senior management"]],
+       ar:["مستوى Learning Specialist 3", "للأخصائيين الكبار اللي بيقودوا البرامج", ["الاتفاق على الأهداف مع مديري الأقسام", "تخطيط سنة التدريب وميزانيتها", "إدارة أكتر من برنامج ومدرب في نفس الوقت", "قياس الأثر في الشغل، مش الرضا بس", "عرض النتايج على الإدارة العليا"]]}
+    ]},
+    {en:["For planning and designing training", ""],ar:["لتخطيط التدريب وتصميمه", ""],courses:[
+      {code:'TNA',price:1500,en:["Training Needs Analysis", "For trainers, HR and managers", ["Finding the real problem", "Who needs training, and in what", "Collecting the right information", "Turning the results into a plan"]],
+       ar:["تحليل الاحتياجات التدريبية", "للمدربين والـ HR والمديرين", ["تحديد المشكلة الحقيقية", "مين محتاج تدريب، وفي إيه", "جمع المعلومات الصح", "تحويل النتايج لخطة"]]},
+      {code:'ID',price:10000,en:["Instructional Design", "For people who want to build courses", ["Defining the problem", "Setting a measurable objective", "Planning the screens in a storyboard", "Building a scenario and a quiz", "Reviewing and testing"]],
+       ar:["التصميم التعليمي", "للي عايز يصمم كورسات بنفسه", ["تحديد المشكلة", "وضع هدف يتقاس", "تخطيط الشاشات في ستوري بورد", "بناء سيناريو واختبار", "المراجعة والتجربة"]]}
+    ]}
   ],
   tracks:[
     {en:"Careers and training",ar:"الشغل والتدريب",titles:[
       ["From zero to your first job", "من الصفر لأول وظيفة"],
-      ["Train the trainer", "تدريب المدربين"],
       ["From the training room to the real job", "من قاعة التدريب للشغل الحقيقي"],
       ["Performance coaching", "كوتشينج الأداء"],
       ["Scorecards people understand", "سكور كارد الناس تفهمه"],
@@ -420,15 +499,16 @@ const SITE={
   ]
 };
 const W={
-  en:{other:'العربية',ask:'Ask on WhatsApp',money:n=>`${n.toLocaleString('en-US')} EGP`,topics:n=>`${n} topics`,yes:'Right. Verify first, then talk.',no:'Not this one. Try again: how do you help him and protect the account?',hi:'Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ',org:'Hi Mostafa, I would like a training proposal.\nCompany: \nNumber of people: \nWhat we want to improve: ',team:'Hi Mostafa, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ',m:(c,p)=>`Hi Mostafa, I am interested in "${c}"${p?` (${p})`:''}. When does it start?`},
-  ar:{other:'English',ask:'اسأل على واتساب',money:n=>`${n.toLocaleString('ar-EG')} جنيه`,topics:n=>`${n.toLocaleString('ar-EG')} ${n>10?'موضوع':'مواضيع'}`,yes:'صح. اتأكد الأول، وبعدين اتكلم.',no:'مش دي. جرّب تاني: إزاي تساعده وتحمي الحساب في نفس الوقت؟',hi:'أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: ',org:'أهلاً مصطفى، محتاجين عرض تدريب.\nالشركة: \nعدد المتدربين: \nعايزين نحسن إيه: ',team:'أهلاً مصطفى، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: ',m:(c,p)=>`أهلاً مصطفى، ممكن أعرف تفاصيل كورس "${c}"${p?` (${p})`:''}؟ وهيبدأ إمتى؟`}
+  en:{other:'العربية',mine:'Join on my own',firm:'For my company',money:n=>n?`${n.toLocaleString('en-US')} EGP`:'Price on request',topics:n=>`${n} topics`,yes:'Right. Verify first, then talk.',no:'Not this one. Try again: how do you help him and protect the account?',hi:'Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ',org:'Hi Mostafa, I would like a proposal.\nCompany: \nWhat we need (sessions, content, SOPs or a full solution): \nNumber of people: ',orgx:'Hi Mostafa, our company needs something I did not find on your website.\nCompany: \nThe problem or request: \nNumber of people: ',teamx:'Hi Mostafa, my team needs a topic I did not find on your website.\nThe topic: \nNumber of people: \nWhen: ',mex:'Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ',team:'Hi Mostafa, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ',co:c=>`Hi Mostafa, we are interested in "${c}" for our company.\nCompany: \nNumber of people: \nWhat we want to improve: `,m:(c,p)=>p?`Hi Mostafa, I am interested in "${c}" (${p}). When does it start?`:`Hi Mostafa, I am interested in "${c}". What is the price, and when does it start?`},
+  ar:{other:'English',mine:'أنضم لوحدي',firm:'لشركتي',money:n=>n?`${n.toLocaleString('ar-EG')} جنيه`:'السعر عند الطلب',topics:n=>`${n.toLocaleString('ar-EG')} ${n>10?'موضوع':'مواضيع'}`,yes:'صح. اتأكد الأول، وبعدين اتكلم.',no:'مش دي. جرّب تاني: إزاي تساعده وتحمي الحساب في نفس الوقت؟',hi:'أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: ',org:'أهلاً مصطفى، محتاجين عرض.\nالشركة: \nمحتاجين إيه (سيشنز أو محتوى أو SOPs أو حل كامل): \nعدد الموظفين: ',orgx:'أهلاً مصطفى، شركتنا محتاجة حاجة مش لاقيينها على الموقع.\nالشركة: \nالمشكلة أو الطلب: \nعدد الموظفين: ',teamx:'أهلاً مصطفى، فريقي محتاج موضوع مش لاقيه على الموقع.\nالموضوع: \nعدد الفريق: \nإمتى: ',mex:'أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: ',team:'أهلاً مصطفى، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: ',co:c=>`أهلاً مصطفى، عايزين كورس "${c}" لشركتنا.\nالشركة: \nعدد المتدربين: \nعايزين نحسن إيه: `,m:(c,p)=>p?`أهلاً مصطفى، ممكن أعرف تفاصيل كورس "${c}" (${p})؟ وهيبدأ إمتى؟`:`أهلاً مصطفى، ممكن أعرف تفاصيل كورس "${c}"؟ سعره كام، وهيبدأ إمتى؟`}
 };
 const $=i=>document.getElementById(i),T=[...document.querySelectorAll('[data-ar]')],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 T.forEach(e=>e.dataset.en=e.textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const wa=t=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
-const icon=$('lw').querySelector('svg').outerHTML;
+const icon=document.querySelector('.end .btn svg').outerHTML;
+const bars=n=>n?`<svg class="lvl" viewBox="0 0 27 22" aria-hidden="true">${[1,2,3,4].map(i=>`<rect x="${(i-1)*7}" y="${22-i*5.5}" width="5" height="${i*5.5}" rx="2"${i<n?' class="in1"':i===n?' class="now"':''}/>`).join('')}</svg>`:'';
 let L='en',said=null;
 const say=()=>{$('ans').textContent=said===null?'':W[L][said?'yes':'no']};
 const show=l=>{
@@ -437,10 +517,10 @@ const show=l=>{
   T.forEach(e=>e.textContent=e.dataset[l]);
   const h=document.querySelector('.say h1');h.innerHTML=h.textContent.split('\n').map(x=>`<span class="ln"><span>${esc(x)}</span></span>`).join('');
   $('lang').textContent=w.other;$('lang').lang=k?'en':'ar';
-  const c0=SITE.courses[0],f=c0[l];$('lt').textContent=f[0];$('ld').textContent=f[1];$('lc').textContent=w.money(c0.price);$('lw').href=wa(w.m(f[0],w.money(c0.price)));$('ew').href=wa(w.hi);$('so').href=wa(w.org);$('st').href=wa(w.team);
-  $('lo').innerHTML=f[2].map(x=>`<li>${esc(x)}</li>`).join('');
-  const was=q=>[...$(q).children].map(d=>d.open),a=was('list'),b=was('tracks'),o=v=>v?' open class="on"':'';
-  $('list').innerHTML=SITE.courses.slice(1).map((c,i)=>`<details${o(a[i])}><summary><b>${esc(c[l][0])}</b><span>${esc(c[l][1])}</span><strong>${w.money(c.price)}</strong><i></i></summary><div class="body"><div class="more"><ul>${c[l][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn deep" target="_blank" rel="noopener" href="${esc(wa(w.m(c[l][0],w.money(c.price))))}">${icon}<span>${w.ask}</span></a></div></div></details>`).join('');
+  document.querySelectorAll('[data-wa]').forEach(e=>e.href=wa(w[e.dataset.wa]));
+  const was=q=>[...$(q).querySelectorAll('details')].map(d=>d.open),a=was('list'),b=was('tracks'),o=v=>v?' open class="on"':'';
+  let i=0;
+  $('list').innerHTML=SITE.groups.map(g=>`<div class="group"><h3>${esc(g[l][0])}</h3>${g[l][1]?`<p>${esc(g[l][1])}</p>`:''}<div>${g.courses.map(c=>`<details id="course-${c.code}"${o(a[i++])}><summary><b>${bars(c.level)}${esc(c[l][0]).replace(/ (\d)$/,"&nbsp;$1")}</b><span>${esc(c[l][1])}</span><strong${c.price?'':' class="ask"'}>${w.money(c.price)}</strong><i></i></summary><div class="body"><div class="more"><ul>${c[l][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="go"><a class="btn deep" target="_blank" rel="noopener" href="${esc(wa(w.m(c[l][0],c.price&&w.money(c.price))))}">${icon}<span>${w.mine}</span></a><a class="btn line" target="_blank" rel="noopener" href="${esc(wa(w.co(c[l][0])))}">${icon}<span>${w.firm}</span></a></div></div></div></details>`).join('')}</div></div>`).join('');
   $('tracks').innerHTML=SITE.tracks.map((t,i)=>`<details${o(b[i])}><summary><b>${esc(t[l])}</b><span>${w.topics(t.titles.length)}</span><i></i></summary><div class="body"><ul>${t.titles.map(x=>`<li><a target="_blank" rel="noopener" href="${esc(wa(w.m(x[k])))}">${esc(x[k])}</a></li>`).join('')}</ul></div></details>`).join('');
   say();
 };
@@ -458,8 +538,16 @@ document.addEventListener('click',e=>{
   if(q){
     e.preventDefault();
     const d=q.parentElement,to=!d.classList.contains('on');
-    if(to)for(const x of d.parentElement.children)if(x!==d&&x.classList.contains('on'))fold(x,false);
+    if(to)for(const x of d.closest('#list,#tracks').querySelectorAll('.on'))if(x!==d)fold(x,false);
     fold(d,to);
+  }
+  const j=e.target.closest('a[data-course]');
+  if(j){
+    e.preventDefault();
+    const d=$('course-'+j.dataset.course);
+    for(const x of $('list').querySelectorAll('details')){x.open=x===d;x.classList.toggle('on',x===d)}
+    d.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
+    d.querySelector('summary').focus({preventScroll:true});
   }
   const b=e.target.closest('.quiz button');
   if(b){
@@ -473,7 +561,7 @@ document.addEventListener('pointermove',e=>{
   if(!b||e.pointerType!=='mouse')return;
   for(const x of[b,b.closest('.lead')])if(x){const c=x.getBoundingClientRect();x.style.setProperty('--mx',e.clientX-c.left+'px');x.style.setProperty('--my',e.clientY-c.top+'px')}
 },{passive:true});
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('solutions').classList.add('seen');o.disconnect()}},{threshold:.15}).observe($('solutions'));
+document.querySelectorAll('.size').forEach(x=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){x.parentElement.classList.add('seen');o.disconnect()}},{threshold:.3}).observe(x));
 let busy=false;
 $('lang').addEventListener('click',async()=>{
   if(busy)return;

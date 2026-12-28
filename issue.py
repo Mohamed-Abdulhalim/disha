@@ -17,6 +17,11 @@ COURSES = [
     ("CS", "Communication Skills"),
     ("TNA", "Training Needs Analysis"),
     ("LA", "Learning Associate Level"),
+    ("LS1", "Learning Specialist 1"),
+    ("LS2", "Learning Specialist 2"),
+    ("LS3", "Learning Specialist 3"),
+    ("TTT", "Train the Trainer (TTT)"),
+    ("TOT", "Training of Trainers (TOT)"),
     ("PM", "Performance Management"),
     ("ID", "Instructional Design"),
 ]
