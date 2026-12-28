@@ -85,7 +85,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 @keyframes grow{from{transform:scaleX(0)}}
 .axis{position:absolute;inset:auto 0 0;height:28px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .axis span{position:absolute;top:6px;inset-inline-start:var(--a)}.axis .last{inset-inline:auto 0}
-@media(max-width:600px){.chart li span,.chart .late span{margin-inline:0;text-align:start;white-space:normal}}
+@media(max-width:600px){.chart li span,.chart .late span{margin-inline:0;text-align:start;white-space:normal}.chart small{white-space:nowrap}.axis span:nth-child(4){display:none}}
 
 .roles{margin-top:clamp(56px,7vw,88px)}
 .roles>li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px clamp(24px,4vw,56px);padding:36px 0;border-top:1px solid var(--line)}
