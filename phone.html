@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><body><meta charset="utf-8"><title>Phone check</title><style>body{margin:0;background:#c33;overflow:hidden}iframe{position:absolute;top:0;border:0;width:390px;transform:scale(.52);transform-origin:0 0}</style><script>
+const q=new URLSearchParams(location.search),l=q.get('l'),from=+q.get('f'),s=.52,h=Math.floor(innerHeight/s);
+localStorage.setItem('mm-lang',l);
+for(let i=0;i<5;i++){const f=document.createElement('iframe');f.src='portfolio';f.style.left=i*206+'px';f.style.height=h+'px';document.body.append(f);f.onload=()=>setTimeout(()=>{const d=f.contentDocument;d.documentElement.style.scrollBehavior='auto';d.querySelector('.top').style.position='static';f.contentWindow.scrollTo(0,(from+i)*h);document.title=[d.documentElement.scrollHeight,h,d.documentElement.scrollWidth,Math.max(...[...d.querySelectorAll('body *')].map(e=>e.getBoundingClientRect().right))|0,Math.min(...[...d.querySelectorAll('body *')].map(e=>e.getBoundingClientRect().left))|0].join(' ')},900)}
+</script>
