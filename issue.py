@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 HERE = Path(__file__).resolve().parent
 REGISTRY = HERE / "certificates.json"
 LOG = HERE / "issued.csv"
-SITE = "https://imostafamahmoud.vercel.app/check"
+SITE = json.loads((HERE / "site.json").read_text(encoding="utf-8"))["address"] + "/check"
 ROUNDS = 300000
 LETTERS = "23456789ABCDEFGHJKMNPQRSTVWXYZ"
 COURSES = [

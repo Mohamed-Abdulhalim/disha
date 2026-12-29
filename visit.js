@@ -1,5 +1,5 @@
 (() => {
-  const site = 'imostafamahmoud.vercel.app';
+  const site = new URL(document.querySelector('link[rel=canonical]').href).hostname;
   if (location.hostname !== site) return;
   let ref = 'direct';
   try {
