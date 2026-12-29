@@ -83,6 +83,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
 .top nav{display:flex;gap:clamp(12px,1.7vw,24px)}
 .top a{white-space:nowrap}
+[dir=ltr] .top .arts{display:none}
 .top a.ask{min-height:44px;padding:8px 18px;font-size:15px;color:#0a2a2c}.top a.ask:hover{color:#0a2a2c}
 @media(max-width:1120px){.top a.ask{display:none}}
 @media(max-width:860px){.top nav{display:none}}
@@ -90,7 +91,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 <div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-other="مصطفى محمود">Mostafa Mahmoud</span></a>
-<nav><a href="#companies" data-other="للشركات">Companies</a><a href="#ai" data-other="الـAI للمديرين">AI for managers</a><a href="#teams" data-other="للفرق">Teams</a><a href="#courses" data-other="للأفراد">Individuals</a><a href="/about" data-other="عني" data-other-href="/ar/about">About me</a></nav>
+<nav><a href="#companies" data-other="للشركات">Companies</a><a href="#ai" data-other="الـAI للمديرين">AI for managers</a><a href="#teams" data-other="للفرق">Teams</a><a href="#courses" data-other="للأفراد">Individuals</a><a class="arts" href="/ar/articles" data-other="مقالات">Articles</a><a href="/about" data-other="عني" data-other-href="/ar/about">About me</a></nav>
 <a class="lang" id="lang" href="/ar" data-other-href="/" hreflang="ar" data-other-hreflang="en" lang="ar" data-other-lang="en" data-other="English">العربية</a>
 <a class="btn ask" href="https://wa.me/201557287432?text=Hi%20Mostafa%2C%20I%20would%20like%20a%20proposal.%0ACompany%3A%20%0AWhat%20we%20need%20(sessions%2C%20content%2C%20SOPs%20or%20a%20full%20solution)%3A%20%0ANumber%20of%20people%3A%20" data-other-href="https://wa.me/201557287432?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%8A%D9%86%20%D8%B9%D8%B1%D8%B6.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%8A%D9%86%20%D8%A5%D9%8A%D9%87%20(%D8%B3%D9%8A%D8%B4%D9%86%D8%B2%20%D8%A3%D9%88%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A3%D9%88%20SOPs%20%D8%A3%D9%88%20%D8%AD%D9%84%20%D9%83%D8%A7%D9%85%D9%84)%3A%20%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%3A%20" target="_blank" rel="noopener"><span data-other="اطلب عرض">Request a proposal</span></a>
 </div></header>
@@ -511,6 +512,7 @@ footer .copy{margin:14px 0 0;font-size:14px;color:#8fa5a3}
 <li><a href="/#ai" data-other="الـAI للمديرين" data-other-href="/ar#ai">AI for managers</a></li>
 <li><a href="/#teams" data-other="سيشنز للفرق" data-other-href="/ar#teams">Team sessions</a></li>
 <li><a href="/#courses" data-other="كورسات للأفراد" data-other-href="/ar#courses">Courses for individuals</a></li>
+<li><a href="/ar/articles" data-other="مقالات">Articles in Arabic</a></li>
 </ul></div>
 <div><h2 data-other="تلاقيني كمان">Elsewhere</h2><ul>
 <li><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-other="لينكدإن">LinkedIn</a></li>
@@ -570,6 +572,8 @@ document.addEventListener('pointermove',e=>{
 },{passive:true});
 document.querySelectorAll('.size').forEach(x=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){x.parentElement.classList.add('seen');o.disconnect()}},{threshold:.3}).observe(x));
 document.addEventListener('mm-language',say);
+const wanted=location.hash.startsWith('#course-')&&$(location.hash.slice(1));
+if(wanted){wanted.open=true;wanted.classList.add('on')}
 }
 </script>
 <script type="module">

@@ -2,20 +2,45 @@ import html
 import json
 import re
 import sys
+import tempfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
+PREVIEW = sys.argv[1:] == ["preview"]
 ADDRESS = json.loads((HERE / "site.json").read_text(encoding="utf-8"))["address"].rstrip("/")
 TEXT = json.loads((SRC / "text.json").read_text(encoding="utf-8"))
 PAGES = {"home": "/", "about": "/about", "check": "/check"}
 IN_SEARCH = ["home", "about"]
+ARTICLES = "/ar/articles"
+MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(/?)>""")
 ATTR = re.compile(r"""([^\s=>"'/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""")
 CODE = re.compile(r"<(script|style)\b.*?</\1>", re.S)
 esc = lambda s: html.escape(str(s), quote=True)
 digits = str.maketrans("0123456789,", "٠١٢٣٤٥٦٧٨٩٬")
+
+
+def read_article(path):
+    head, body = path.read_text(encoding="utf-8").split("\n---\n", 1)
+    article = dict(re.split(r":\s*", line, maxsplit=1) for line in head.splitlines() if line.strip())
+    missing = [x for x in ("title", "description", "published", "draft", "course", "course_text", "course_link") if not article.get(x)]
+    if missing or article["draft"] not in ("yes", "no"):
+        sys.exit(f"{path.name} needs: {', '.join(missing) or 'draft: yes or draft: no'}")
+    return article | {"path": f"{ARTICLES}/{path.stem}", "body": body}
+
+
+def load_articles():
+    found = [read_article(x) for x in sorted((SRC / "articles").glob("*.md"))]
+    shown = [x for x in found if PREVIEW or x["draft"] == "no"]
+    shown.sort(key=lambda x: int(x.get("order", 99)))
+    return sorted(shown, key=lambda x: x["published"], reverse=True)
+
+
+SHOWN = load_articles()
 
 
 def ar_path(path):
@@ -86,6 +111,92 @@ def tracks():
     return "\n".join(blocks)
 
 
+def inline(text):
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(text, quote=False))
+
+    def link(m):
+        out = ' target="_blank" rel="noopener"' if m.group(2).startswith("http") else ""
+        return f'<a href="{esc(html.unescape(m.group(2)))}"{out}>{m.group(1)}</a>'
+
+    return re.sub(r"\[([^\]]+)\]\((\S+?)\)", link, text)
+
+
+def article_body(text):
+    blocks = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [x.strip() for x in block.splitlines()]
+        if lines[0].startswith("[story]"):
+            if PREVIEW:
+                blocks.append(f'<p class="story">مكان حكاية مصطفى: {inline(lines[0][7:].strip())}</p>')
+        elif lines[0].startswith("## "):
+            blocks.append(f"<h2>{inline(lines[0][3:])}</h2>")
+        elif all(x.startswith("- ") for x in lines):
+            blocks.append("<ul>" + "".join(f"<li>{inline(x[2:])}</li>" for x in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", x) for x in lines):
+            blocks.append("<ol>" + "".join(f"<li>{inline(x.split('. ', 1)[1])}</li>" for x in lines) + "</ol>")
+        else:
+            blocks.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(blocks)
+
+
+def day(value):
+    year, month, number = value.split("-")
+    shown = f"{int(number)} {MONTHS[int(month) - 1]} {year}".translate(digits)
+    return f'<time datetime="{value}">{shown}</time>'
+
+
+def article_list(articles, tag):
+    row = '<li><{0}><a href="{1}">{2}</a></{0}><p>{3}</p><small>{4}</small></li>'
+    return "\n".join(row.format(tag, x["path"], esc(x["title"]), esc(x["description"]), day(x["published"])) for x in articles)
+
+
+def article_page(template, title, description, path, kind, data="", **parts):
+    url = ADDRESS + path
+    footer = (SRC / "footer.html").read_text(encoding="utf-8").strip()
+    parts = {
+        "title": esc(title), "description": esc(description), "url": url, "site": ADDRESS, "kind": kind, "data": data,
+        "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
+        "current": "page" if path == ARTICLES else "true", "footer": footer, "articles_footer": articles_footer(), **parts,
+    }
+    page = (SRC / template).read_text(encoding="utf-8")
+    for name in ("head", "header"):
+        page = page.replace("{{" + name + "}}", (SRC / f"article-{name}.html").read_text(encoding="utf-8").strip())
+    page = page.replace("{{footer}}", footer)
+    page = re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], page)
+    return re.sub(r'\sdata-other(-[\w-]+)?="[^"]*"', "", translate(page, True))
+
+
+def article_data(article):
+    zone = "T09:00:00+02:00"
+    data = {
+        "@context": "https://schema.org", "@type": "BlogPosting", "headline": article["title"], "description": article["description"],
+        "inLanguage": "ar", "mainEntityOfPage": ADDRESS + article["path"], "datePublished": article["published"] + zone,
+        "dateModified": article.get("updated", article["published"]) + zone,
+        "author": {"@type": "Person", "name": "مصطفى محمود", "url": f"{ADDRESS}/ar/about"},
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+
+def write_article(article):
+    others = [x for x in SHOWN if x is not article][:3]
+    more = f'<section class="band more"><div class="in"><h2>مقالات تانية</h2><ul class="list">\n{article_list(others, "h3")}\n</ul></div></section>' if others else ""
+    dates = f'<span>{day(article["published"])}</span>' + (f'<span>آخر تعديل: {day(article["updated"])}</span>' if article.get("updated") else "")
+    title = (article["title"], article["title"])
+    return article_page(
+        "article.html", article["title"], article["description"], article["path"], "article", article_data(article), dates=dates,
+        body=article_body(article["body"]), course=esc(article["course"]), course_text=esc(article["course_text"]),
+        course_link=esc(article["course_link"]), ask=whatsapp("article", title), more=more,
+    )
+
+
+def articles_nav():
+    return f'<a class="arts" href="{ARTICLES}" data-ar="مقالات">Articles</a>' if SHOWN else ""
+
+
+def articles_footer():
+    return f'<li><a href="{ARTICLES}" data-ar="مقالات">Articles in Arabic</a></li>\n' if SHOWN else ""
+
+
 def qr():
     path = SRC / "qr.svg"
     svg = path.read_text(encoding="utf-8").strip()
@@ -126,12 +237,15 @@ def fill(name):
         "footer": lambda: (SRC / "footer.html").read_text(encoding="utf-8").strip(),
         "courses": lambda: courses(icon.group()),
         "tracks": tracks,
+        "articles_nav": articles_nav,
+        "articles_footer": articles_footer,
         "qr": qr,
         "host": lambda: urlparse(ADDRESS).netloc,
         "address": lambda: address_tags(path),
         "share": lambda: share_tags(path),
         "switch": lambda: f'<a class="lang" id="lang" href="{ar_path(path)}" data-ar-href="{path}" hreflang="ar" data-ar-hreflang="en" lang="ar" data-ar-lang="en" data-ar="English">العربية</a>',
     }
+    page = page.replace("{{footer}}", parts["footer"]())
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)](), page)
 
 
@@ -191,19 +305,62 @@ def translate(page, arabic):
     return "".join(out) + page[at:]
 
 
-def build():
-    (HERE / "ar").mkdir(exist_ok=True)
+def write(out, target, text):
+    path = out / target
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def build(out):
+    for old in [out / "ar/articles.html", *(out / "ar/articles").glob("*.html")]:
+        old.unlink(missing_ok=True)
     files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "check": ("check.html", "ar/check.html")}
     for name, targets in files.items():
         page = resolve_whatsapp(fill(name))
         for arabic, target in enumerate(targets):
-            (HERE / target).write_text(translate(page, bool(arabic)), encoding="utf-8", newline="\n")
-    urls = [ADDRESS + x for name in IN_SEARCH for x in (PAGES[name], ar_path(PAGES[name]))]
-    rows = "".join(f"  <url><loc>{x}</loc></url>\n" for x in urls)
-    sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
-    (HERE / "sitemap.xml").write_text(sitemap, encoding="utf-8", newline="\n")
-    (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ADDRESS}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    print("Built for", ADDRESS)
+            write(out, target, translate(page, bool(arabic)))
+    rows = [(ADDRESS + x, "") for name in IN_SEARCH for x in (PAGES[name], ar_path(PAGES[name]))]
+    if SHOWN:
+        latest = max(x.get("updated", x["published"]) for x in SHOWN)
+        words = TEXT["articles"]
+        write(out, "ar/articles.html", article_page("articles.html", words["title"], words["description"], ARTICLES, "website", list=article_list(SHOWN, "h2")))
+        rows.append((ADDRESS + ARTICLES, latest))
+    for article in SHOWN:
+        write(out, article["path"].removeprefix("/") + ".html", write_article(article))
+        rows.append((ADDRESS + article["path"], article.get("updated", article["published"])))
+    rows = "".join(f"  <url><loc>{x}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for x, d in rows)
+    write(out, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
+    write(out, "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADDRESS}/sitemap.xml\n")
+    print(f"Built for {ADDRESS} with {len(SHOWN)} articles")
 
 
-build()
+class Preview(SimpleHTTPRequestHandler):
+    def __init__(self, *args, out, **kwargs):
+        self.out = out
+        super().__init__(*args, **kwargs)
+
+    def translate_path(self, path):
+        name = urlparse(path).path.strip("/") or "index"
+        for base in (self.out, HERE):
+            for option in (base / name, base / f"{name}.html"):
+                if option.is_file() and base in option.resolve().parents:
+                    return str(option)
+        return str(self.out / "missing")
+
+    def log_message(self, *args):
+        pass
+
+
+if PREVIEW:
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder).resolve()
+        build(folder)
+        print(f"Open http://localhost:8000{ARTICLES} and press Ctrl+C to stop.")
+        try:
+            ThreadingHTTPServer(("127.0.0.1", 8000), partial(Preview, out=folder)).serve_forever()
+        except KeyboardInterrupt:
+            pass
+elif len(sys.argv) == 1:
+    build(HERE)
+else:
+    sys.exit("Use:  py build.py   or   py build.py preview")

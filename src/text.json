@@ -1,4 +1,8 @@
 {
+  "articles": {
+    "title": "مقالات عن التدريب والشغل",
+    "description": "أفكار عملية عن تدريب الفرق، وخدمة العملاء، واستخدام الـAI في الشغل، تقدر تجربها من بكرة."
+  },
   "whatsapp": "201557287432",
   "messages": {
     "hi": ["Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ", "أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: "],
@@ -11,7 +15,8 @@
     "mex": ["Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "],
     "firm": ["Hi Mostafa, we are interested in \"{course}\" for our company.\nCompany: \nNumber of people: \nWhat we want to improve: ", "أهلاً مصطفى، عايزين كورس \"{course}\" لشركتنا.\nالشركة: \nعدد المتدربين: \nعايزين نحسن إيه: "],
     "join": ["Hi Mostafa, I am interested in \"{course}\" ({price}). When does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\" ({price})؟ وهيبدأ إمتى؟"],
-    "ask": ["Hi Mostafa, I am interested in \"{course}\". What is the price, and when does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\"؟ سعره كام، وهيبدأ إمتى؟"]
+    "ask": ["Hi Mostafa, I am interested in \"{course}\". What is the price, and when does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\"؟ سعره كام، وهيبدأ إمتى؟"],
+    "article": ["Hi Mostafa, I read your article \"{course}\" and I have a question: ", "أهلاً مصطفى، قريت مقالك \"{course}\" وعندي سؤال: "]
   },
   "labels": {
     "mine": ["Join on my own", "أنضم لوحدي"],
