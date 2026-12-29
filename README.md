@@ -13,6 +13,10 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 
 `src/about.html` is written by `build_page.py`, which is kept outside this repo.
 
+## Visitor emails
+
+`visit.js` reports each page view to n8n, which emails Mostafa. To stop the emails for your own visits, open any page once with `?me=1` in each browser you use. `?me=0` turns them back on.
+
 ## Moving to a new address
 
 1. Change `address` in `site.json` and run `py build.py`. This updates the canonical, language and share tags, the address and QR code on the About page, `sitemap.xml`, `robots.txt`, the certificate links from `issue.py` and the check in `visit.js`. A new QR code needs `py -m pip install segno` once.
