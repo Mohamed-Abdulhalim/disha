@@ -9,6 +9,7 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 - `src/home.html`, `src/about.html`, `src/check.html`: the pages. English is the text, and Arabic sits beside it in `data-ar`.
 - `src/footer.html`: the footer of every page.
 - `src/text.json`: courses, prices, topics and WhatsApp messages, always as `[English, Arabic]`. A price of `null` shows "Price on request".
+- `src/articles`: the articles, one file each. See Articles below.
 - `site.json`: the site's address.
 
 `src/about.html` is written by `build_page.py`, which is kept outside this repo.
@@ -16,6 +17,18 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 ## Visitor emails
 
 `visit.js` reports each page view to n8n, which emails Mostafa. To stop the emails for your own visits, open any page once with `?me=1` in each browser you use. `?me=0` turns them back on.
+
+## Articles
+
+The articles are in Arabic only, at `/ar/articles`. Each one is a file in `src/articles`, and the file's name is its address.
+
+- **Edit:** change the text and run `py build.py`. Add `updated: YYYY-MM-DD` under `published` to show the new date.
+- **Add Mostafa's story:** the line that starts with `[story]` says what fits there. Replace it with his words. It never shows on the site until then.
+- **Hide or publish:** set `draft: yes` or `draft: no` at the top. A draft gets no page, no place in the list and no line in the sitemap. When every article is a draft, the list and its menu links go too.
+- **Add one:** copy a file, give it a short English name with hyphens, and change the lines at the top. `course_link` is where the button goes, such as `/ar#course-CS`. `order` sorts articles with the same date.
+- **See it first:** `py build.py preview` shows everything on your computer, with drafts and story places included.
+
+The text takes `## heading`, `- list`, `1. list`, `**bold**` and `[words](link)`, with an empty line between blocks.
 
 ## Moving to a new address
 

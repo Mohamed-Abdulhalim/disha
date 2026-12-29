@@ -76,6 +76,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
 .top nav{display:flex;gap:clamp(12px,1.7vw,24px)}
 .top a{white-space:nowrap}
+[dir=ltr] .top .arts{display:none}
 .top a.ask{min-height:44px;padding:8px 18px;font-size:15px;color:#0a2a2c}.top a.ask:hover{color:#0a2a2c}
 @media(max-width:1120px){.top a.ask{display:none}}
 @media(max-width:860px){.top nav{display:none}}
@@ -83,7 +84,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 <div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
-<nav><a href="#companies" data-ar="للشركات">Companies</a><a href="#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="#teams" data-ar="للفرق">Teams</a><a href="#courses" data-ar="للأفراد">Individuals</a><a href="/about" data-ar="عني">About me</a></nav>
+<nav><a href="#companies" data-ar="للشركات">Companies</a><a href="#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="#teams" data-ar="للفرق">Teams</a><a href="#courses" data-ar="للأفراد">Individuals</a>{{articles_nav}}<a href="/about" data-ar="عني">About me</a></nav>
 {{switch}}
 <a class="btn ask" data-wa="org" target="_blank" rel="noopener"><span data-ar="اطلب عرض">Request a proposal</span></a>
 </div></header>
@@ -509,6 +510,8 @@ document.addEventListener('pointermove',e=>{
 },{passive:true});
 document.querySelectorAll('.size').forEach(x=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){x.parentElement.classList.add('seen');o.disconnect()}},{threshold:.3}).observe(x));
 document.addEventListener('mm-language',say);
+const wanted=location.hash.startsWith('#course-')&&$(location.hash.slice(1));
+if(wanted){wanted.open=true;wanted.classList.add('on')}
 }
 </script>
 <script type="module">

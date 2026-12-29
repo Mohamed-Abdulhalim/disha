@@ -44,7 +44,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .top .me{gap:12px;font-weight:800;font-size:18px;margin-inline-end:auto}
 .top .me svg{width:34px;height:34px;flex:none;fill:currentColor}
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
-.top nav{display:flex;gap:clamp(12px,1.7vw,24px)}.top a{white-space:nowrap}.top [aria-current]{color:var(--sky)}
+.top nav{display:flex;gap:clamp(12px,1.7vw,24px)}.top a{white-space:nowrap}[dir=ltr] .top .arts{display:none}.top [aria-current]{color:var(--sky)}
 @media(max-width:860px){.top nav{display:none}}
 
 .hero{position:relative;overflow:hidden;--edge:to left;display:grid;align-items:end;min-height:min(820px,calc(100svh - 68px))}
@@ -156,7 +156,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 <body>
 <header class="top"><div class="in">
 <a class="me" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
-<nav><a href="/#companies" data-ar="للشركات">Companies</a><a href="/#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="/#teams" data-ar="للفرق">Teams</a><a href="/#courses" data-ar="للأفراد">Individuals</a><a href="/about" aria-current="page" data-ar="عني">About me</a></nav>
+<nav><a href="/#companies" data-ar="للشركات">Companies</a><a href="/#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="/#teams" data-ar="للفرق">Teams</a><a href="/#courses" data-ar="للأفراد">Individuals</a>{{articles_nav}}<a href="/about" aria-current="page" data-ar="عني">About me</a></nav>
 {{switch}}
 </div></header>
 <main>
