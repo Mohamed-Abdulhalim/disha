@@ -1,10 +1,10 @@
 # Mostafa Mahmoud's website
 
-Static pages in English and Arabic. Each language has its own address: `/` and `/ar`, `/about` and `/ar/about`, `/check` and `/ar/check`.
+Static pages in English and Arabic. Each language has its own address: `/` and `/ar`, `/about` and `/ar/about`, `/articles` and `/ar/articles`, `/check` and `/ar/check`.
 
 ## Changing the site
 
-Edit the files in `src`, then run `py build.py`. It writes both languages, `sitemap.xml` and `robots.txt`. Don't edit `index.html`, `about.html`, `check.html`, `ar.html` or the `ar` folder by hand, because the next build replaces them.
+Edit the files in `src`, then run `py build.py`. It writes both languages, `sitemap.xml` and `robots.txt`. Don't edit `index.html`, `about.html`, `check.html`, `articles.html`, `ar.html` or the `articles` and `ar` folders by hand, because the next build replaces them.
 
 - `src/home.html`, `src/about.html`, `src/check.html`: the pages. English is the text, and Arabic sits beside it in `data-ar`.
 - `src/footer.html`: the footer of every page.
@@ -20,12 +20,16 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 
 ## Articles
 
-The articles are in Arabic only, at `/ar/articles`. Each one is a file in `src/articles`, and the file's name is its address.
+The articles are at `/articles` in English and `/ar/articles` in Arabic. Each one is a file in `src/articles` that holds both languages, and the file's name is its address.
 
-- **Edit:** change the text and run `py build.py`. Add `updated: YYYY-MM-DD` under `published` to show the new date.
-- **Add Mostafa's story:** the line that starts with `[story]` says what fits there. Replace it with his words. It never shows on the site until then.
-- **Hide or publish:** set `draft: yes` or `draft: no` at the top. A draft gets no page, no place in the list and no line in the sitemap. When every article is a draft, the list and its menu links go too.
-- **Add one:** copy a file, give it a short English name with hyphens, and change the lines at the top. `course_link` is where the button goes, such as `/ar#course-CS`. `order` sorts articles with the same date.
+The top of the file is shared by both. `--- en ---` and `--- ar ---` start each language, with its title and other lines first, then an empty line, then the text.
+
+- **Edit:** change the text in both languages and run `py build.py`. Add `updated: YYYY-MM-DD` under `published` to show the new date.
+- **Add Mostafa's story:** the line that starts with `[story]` says what fits there. Replace it with his words, in each language. It never shows on the site until then.
+- **Hide or publish:** set `draft: yes` or `draft: no` at the top. A draft gets no page, no place in the lists and no line in the sitemap. When every article is a draft, the lists, the home page section and the menu links go too.
+- **Add one:** copy a file, give it a short English name with hyphens, and change its lines. `course_link` is where the button goes, such as `/#course-CS`. `order` sorts articles with the same date.
+- **One language only:** leave the other part out. That article shows in one list only, and the language button goes to the other list.
+- **Home page:** the section shows the first three articles that have both languages.
 - **See it first:** `py build.py preview` shows everything on your computer, with drafts and story places included.
 
 The text takes `## heading`, `- list`, `1. list`, `**bold**` and `[words](link)`, with an empty line between blocks.

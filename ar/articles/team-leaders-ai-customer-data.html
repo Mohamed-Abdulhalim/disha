@@ -6,6 +6,9 @@
 <title>إزاي التيم ليدر يستخدم الـAI من غير ما يعرّض بيانات العملاء للخطر؟ | مصطفى محمود</title>
 <meta name="description" content="الـAI بيوفر وقت التيم ليدر، بس نسخة واحدة غلط ممكن تطلع بيانات عميل برة الشركة. إيه اللي تحطه، وإيه اللي متحطوش، وتراجع إيه.">
 <link rel="canonical" href="https://imostafamahmoud.vercel.app/ar/articles/team-leaders-ai-customer-data">
+<link rel="alternate" hreflang="en" href="https://imostafamahmoud.vercel.app/articles/team-leaders-ai-customer-data">
+<link rel="alternate" hreflang="ar" href="https://imostafamahmoud.vercel.app/ar/articles/team-leaders-ai-customer-data">
+<link rel="alternate" hreflang="x-default" href="https://imostafamahmoud.vercel.app/articles/team-leaders-ai-customer-data">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
@@ -41,7 +44,9 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 .top .me svg{width:34px;height:34px;flex:none;fill:currentColor}
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
 .top nav{display:flex;gap:clamp(12px,1.7vw,24px)}
-@media(max-width:860px){.top nav{display:none}}
+@media(min-width:1201px){.top .in{gap:24px;padding-inline:0}.top nav{gap:18px}}
+@media(max-width:860px){.top nav a:not(.arts){display:none}}
+@media(max-width:980px){.top .me span{width:min-content;white-space:normal;font-size:15px;line-height:1.15}:lang(ar) .top .me span{line-height:1.35}}
 .head{background:var(--velvet);color:#f5f9f9}
 .head .col{max-width:860px}
 .head h1{font-size:clamp(32px,5vw,58px);font-weight:800}
@@ -56,7 +61,7 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 .text ul,.text ol{padding-inline-start:26px}
 .text li+li{margin-top:10px}
 .text li::marker{color:#a8541a;font-weight:700}
-.text ol{list-style-type:arabic-indic}
+:lang(en) .text{line-height:1.8}:lang(ar) .text ol{list-style-type:arabic-indic}
 .text a{color:#0d6a72;font-weight:500;text-underline-offset:4px}.text a:hover{color:#a8541a}
 .story{padding:16px 20px;border:2px dashed #e58a4a;border-radius:8px;background:#fff6ef}
 .next{background:#e9f2f1}
@@ -81,8 +86,8 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 <body>
 <header class="top"><div class="in">
 <a class="me" href="/ar"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span>مصطفى محمود</span></a>
-<nav><a href="/ar#companies">للشركات</a><a href="/ar#ai">الـAI للمديرين</a><a href="/ar#teams">للفرق</a><a href="/ar#courses">للأفراد</a><a href="/ar/articles" aria-current="true">مقالات</a><a href="/ar/about">عني</a></nav>
-<a class="lang" id="lang" href="/" hreflang="en" lang="en">English</a>
+<nav><a href="/ar#companies">للشركات</a><a href="/ar#ai">الـAI للمديرين</a><a href="/ar#teams">للفرق</a><a href="/ar#courses">للأفراد</a><a class="arts" href="/ar/articles" aria-current="true">مقالات</a><a href="/ar/about">عني</a></nav>
+<a class="lang" id="lang" href="/articles/team-leaders-ai-customer-data" hreflang="en" lang="en">English</a>
 </div></header>
 <main>
 <article>

@@ -44,8 +44,10 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .top .me{gap:12px;font-weight:800;font-size:18px;margin-inline-end:auto}
 .top .me svg{width:34px;height:34px;flex:none;fill:currentColor}
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
-.top nav{display:flex;gap:clamp(12px,1.7vw,24px)}.top a{white-space:nowrap}[dir=ltr] .top .arts{display:none}.top [aria-current]{color:var(--sky)}
-@media(max-width:860px){.top nav{display:none}}
+.top nav{display:flex;gap:clamp(12px,1.7vw,24px)}.top a{white-space:nowrap}.top [aria-current]{color:var(--sky)}
+@media(min-width:1201px){.top .in{gap:24px;padding-inline:0}.top nav{gap:18px}}
+@media(max-width:860px){.top nav a:not(.arts){display:none}}
+@media(max-width:980px){.top .me span{width:min-content;white-space:normal;font-size:15px;line-height:1.15}:lang(ar) .top .me span{line-height:1.35}}
 
 .hero{position:relative;overflow:hidden;--edge:to left;display:grid;align-items:end;min-height:min(820px,calc(100svh - 68px))}
 [dir=rtl] .hero{--edge:to right}
