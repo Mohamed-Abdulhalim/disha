@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Check a certificate</title>
+<title data-other="اتأكد من شهادة">Check a certificate</title>
 <meta name="claude:search" content="Certificate check page for Mostafa Mahmoud's training courses. A person enters the ID printed on a certificate and sees the name, course, date and hours it was issued for. English and Arabic, in deep teal with apricot.">
-<meta name="description" content="Enter a certificate ID to see who earned it, for which course and when.">
+<meta name="description" content="Enter a certificate ID to see who earned it, for which course and when." data-other-content="اكتب رقم الشهادة وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05161a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://imostafamahmoud.vercel.app/check" data-other-href="https://imostafamahmoud.vercel.app/ar/check">
+<link rel="alternate" hreflang="en" href="https://imostafamahmoud.vercel.app/check">
+<link rel="alternate" hreflang="ar" href="https://imostafamahmoud.vercel.app/ar/check">
+<link rel="alternate" hreflang="x-default" href="https://imostafamahmoud.vercel.app/check">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
@@ -24,7 +28,7 @@ header div{max-width:1160px;min-height:68px;margin:auto;padding-inline:18px;disp
 header a{display:flex;align-items:center;gap:12px;min-height:44px;color:#ebf3f2;text-decoration:none;font-weight:800;font-size:18px}
 header a:hover{color:#f5b98f}
 header svg{width:34px;height:34px;fill:currentColor}
-header button{min-height:44px;padding:0 14px;background:none;border:1px solid #e1edec59;border-radius:6px;color:#ebf3f2;font:500 15px Alexandria,sans-serif;cursor:pointer}
+header a.lang,header a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:#ebf3f2;font:500 15px Alexandria,sans-serif}
 :focus-visible{outline:3px solid #e58a4a;outline-offset:3px}
 main{flex:1;width:100%;max-width:680px;margin:auto;padding:clamp(40px,8vw,88px) 18px}
 h1{font-size:clamp(30px,5.4vw,46px);font-weight:700;line-height:1.15;letter-spacing:-.015em}
@@ -52,11 +56,11 @@ form button:hover{background:#ffd0ad}
 </style>
 </head>
 <body>
-<header><div><a href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-t="name"></span></a><button id="lang" type="button"></button></div></header>
+<header><div><a href="/" data-other-href="/ar"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-other="مصطفى محمود">Mostafa Mahmoud</span></a><a class="lang" id="lang" href="/ar/check" data-other-href="/check" hreflang="ar" data-other-hreflang="en" lang="ar" data-other-lang="en" data-other="English">العربية</a></div></header>
 <main>
-<h1 data-t="title">Check a certificate</h1>
-<p data-t="intro"></p>
-<form id="form"><label for="code"><span data-t="label"></span><input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MM-CS-0000-0000" maxlength="24"></label><button data-t="go"></button></form>
+<h1 data-other="اتأكد من شهادة">Check a certificate</h1>
+<p data-other="كل شهادة بديها ليها رقم خاص بيها. اكتبه وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.">Every certificate I give has its own ID. Enter it to see who earned it, for which course and when.</p>
+<form id="form"><label for="code"><span data-other="رقم الشهادة">Certificate ID</span><input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MM-CS-0000-0000" maxlength="24"></label><button data-other="اتأكد">Check</button></form>
 <div id="out" aria-live="polite"></div>
 </main>
 <style>
@@ -77,32 +81,32 @@ footer .copy{margin:14px 0 0;font-size:14px;color:#8fa5a3}
 @media(max-width:680px){footer .in{grid-template-columns:repeat(2,auto)}footer .write{grid-column:1/-1}}
 </style>
 <footer><div class="in">
-<div class="brand"><a class="mark" href="./"><svg viewBox="5 10 90 80" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
-<p data-ar="تدريب بالعربي والإنجليزي، من مصر.">Training in Arabic and English, from Egypt.</p></div>
-<div><h2 data-ar="بعمل إيه">What I do</h2><ul>
-<li><a href="./#companies" data-ar="حلول للشركات">Company solutions</a></li>
-<li><a href="./#ai" data-ar="الـAI للمديرين">AI for managers</a></li>
-<li><a href="./#teams" data-ar="سيشنز للفرق">Team sessions</a></li>
-<li><a href="./#courses" data-ar="كورسات للأفراد">Courses for individuals</a></li>
+<div class="brand"><a class="mark" href="/" data-other-href="/ar"><svg viewBox="5 10 90 80" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-other="مصطفى محمود">Mostafa Mahmoud</span></a>
+<p data-other="تدريب بالعربي والإنجليزي، من مصر.">Training in Arabic and English, from Egypt.</p></div>
+<div><h2 data-other="بعمل إيه">What I do</h2><ul>
+<li><a href="/#companies" data-other="حلول للشركات" data-other-href="/ar#companies">Company solutions</a></li>
+<li><a href="/#ai" data-other="الـAI للمديرين" data-other-href="/ar#ai">AI for managers</a></li>
+<li><a href="/#teams" data-other="سيشنز للفرق" data-other-href="/ar#teams">Team sessions</a></li>
+<li><a href="/#courses" data-other="كورسات للأفراد" data-other-href="/ar#courses">Courses for individuals</a></li>
 </ul></div>
-<div><h2 data-ar="تلاقيني كمان">Elsewhere</h2><ul>
-<li><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-ar="لينكدإن">LinkedIn</a></li>
-<li><a href="https://sites.google.com/view/imostafamahmoud/project-page" target="_blank" rel="noopener" data-ar="كورس تجريبي">Sample course</a></li>
+<div><h2 data-other="تلاقيني كمان">Elsewhere</h2><ul>
+<li><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-other="لينكدإن">LinkedIn</a></li>
+<li><a href="https://sites.google.com/view/imostafamahmoud/project-page" target="_blank" rel="noopener" data-other="كورس تجريبي">Sample course</a></li>
 </ul></div>
-<div class="write"><h2 data-ar="ابعتلي">Write to me</h2><ul>
+<div class="write"><h2 data-other="ابعتلي">Write to me</h2><ul>
 <li><a href="mailto:imostafamahmoud@hotmail.com" dir="ltr">imostafamahmoud@hotmail.com</a></li>
-<li><a href="https://wa.me/201557287432" target="_blank" rel="noopener"><span data-ar="واتساب">WhatsApp</span>&nbsp;<bdi dir="ltr">+20 155 728 7432</bdi></a></li>
-</ul><p class="copy" data-ar="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</p></div>
+<li><a href="https://wa.me/201557287432" target="_blank" rel="noopener"><span data-other="واتساب">WhatsApp</span>&nbsp;<bdi dir="ltr">+20 155 728 7432</bdi></a></li>
+</ul><p class="copy" data-other="© ٢٠٢٦ مصطفى محمود">© 2026 Mostafa Mahmoud</p></div>
 </div></footer>
 <script>
 {
 const T={
-  en:{other:'العربية',name:'Mostafa Mahmoud',title:'Check a certificate',intro:'Every certificate I give has its own ID. Enter it to see who earned it, for which course and when.',label:'Certificate ID',go:'Check',wait:'Checking…',empty:'Enter the ID printed on the certificate.',none:'No certificate has this ID. Check the letters and numbers, or ',ask:'ask me on WhatsApp',fail:'The check could not load. Check your connection and try again.',achievement:'Valid certificate of achievement',attendance:'Valid certificate of attendance',course:'Course',date:'Completed',hours:'Training time',h:n=>n===1?'1 hour':n+' hours',format:'Format',online:'Online',person:'In person',both:'Online and in person',id:'Certificate ID',hi:'Hi Mostafa, I would like to check a certificate. ID: '},
-  ar:{other:'English',name:'مصطفى محمود',title:'اتأكد من شهادة',intro:'كل شهادة بديها ليها رقم خاص بيها. اكتبه وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.',label:'رقم الشهادة',go:'اتأكد',wait:'بنتأكد…',empty:'اكتب الرقم المطبوع على الشهادة.',none:'مفيش شهادة بالرقم ده. راجع الحروف والأرقام، أو ',ask:'اسألني على واتساب',fail:'الصفحة مقدرتش تتأكد دلوقتي. راجع الإنترنت وجرب تاني.',achievement:'شهادة إنجاز صحيحة',attendance:'شهادة حضور صحيحة',course:'الكورس',date:'تاريخ الإتمام',hours:'مدة التدريب',h:n=>n===1?'ساعة واحدة':n===2?'ساعتين':n+(n>2&&n<11?' ساعات':' ساعة'),format:'طريقة التدريب',online:'أونلاين',person:'حضوري',both:'أونلاين وحضوري',id:'رقم الشهادة',hi:'أهلاً مصطفى، عايز أتأكد من شهادة. رقمها: '}
+  en:{wait:'Checking…',empty:'Enter the ID printed on the certificate.',none:'No certificate has this ID. Check the letters and numbers, or ',ask:'ask me on WhatsApp',fail:'The check could not load. Check your connection and try again.',achievement:'Valid certificate of achievement',attendance:'Valid certificate of attendance',course:'Course',date:'Completed',hours:'Training time',h:n=>n===1?'1 hour':n+' hours',format:'Format',online:'Online',person:'In person',both:'Online and in person',id:'Certificate ID',hi:'Hi Mostafa, I would like to check a certificate. ID: '},
+  ar:{wait:'بنتأكد…',empty:'اكتب الرقم المطبوع على الشهادة.',none:'مفيش شهادة بالرقم ده. راجع الحروف والأرقام، أو ',ask:'اسألني على واتساب',fail:'الصفحة مقدرتش تتأكد دلوقتي. راجع الإنترنت وجرب تاني.',achievement:'شهادة إنجاز صحيحة',attendance:'شهادة حضور صحيحة',course:'الكورس',date:'تاريخ الإتمام',hours:'مدة التدريب',h:n=>n===1?'ساعة واحدة':n===2?'ساعتين':n+(n>2&&n<11?' ساعات':' ساعة'),format:'طريقة التدريب',online:'أونلاين',person:'حضوري',both:'أونلاين وحضوري',id:'رقم الشهادة',hi:'أهلاً مصطفى، عايز أتأكد من شهادة. رقمها: '}
 };
 const COURSES={CS:['Communication Skills','مهارات التواصل'],TNA:['Training Needs Analysis','تحليل الاحتياجات التدريبية'],LA:['Learning Associate Level','مستوى Learning Associate'],LS1:['Learning Specialist 1','مستوى Learning Specialist 1'],LS2:['Learning Specialist 2','مستوى Learning Specialist 2'],LS3:['Learning Specialist 3','مستوى Learning Specialist 3'],TTT:['Train the Trainer (TTT)','تدريب المدربين (TTT)'],TOT:['Training of Trainers (TOT)','إعداد مدربي المدربين (TOT)'],PM:['Performance Management','إدارة الأداء'],ID:['Instructional Design','التصميم التعليمي']};
 const $=i=>document.getElementById(i),enc=new TextEncoder(),out=$('out'),box=$('code');
-let L='en',state=null,run=0;
+let state=null,run=0;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
@@ -117,7 +121,7 @@ const unscramble=async(data,key)=>{
   return JSON.parse(new TextDecoder().decode(o));
 };
 const draw=()=>{
-  const w=T[L];out.replaceChildren();
+  const L=document.documentElement.lang,w=T[L];out.replaceChildren();
   if(!state)return;
   if(state.kind==='none'){
     const p=el('p',w.none),a=el('a',w.ask);a.href='https://wa.me/201557287432?text='+encodeURIComponent(w.hi+state.code);a.target='_blank';a.rel='noopener';p.append(a,'.');out.append(p);return;
@@ -137,26 +141,19 @@ const check=async raw=>{
   if(!code){box.focus();return set({kind:'empty'})}
   set({kind:'wait'});
   try{
-    const r=await fetch('certificates.json',{cache:'no-store'});if(!r.ok)throw 0;
+    const r=await fetch('/certificates.json',{cache:'no-store'});if(!r.ok)throw 0;
     const list=await r.json(),hit=list[hex(await derive(code,'find'))];
     if(!hit)return set({kind:'none',code});
     set({kind:'found',code,record:await unscramble(bytes(hit),await derive(code,'read'))});
   }catch{set({kind:'fail'})}
 };
-const show=l=>{
-  L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T[l].title;
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
-  document.querySelectorAll('[data-ar]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=e.dataset[l]});
-  $('lang').textContent=T[l].other;$('lang').lang=l==='ar'?'en':'ar';draw();
-};
-$('lang').addEventListener('click',()=>{const l=L==='en'?'ar':'en';try{localStorage.setItem('mm-lang',l)}catch{}show(l)});
+document.addEventListener('mm-language',draw);
 $('form').addEventListener('submit',e=>{e.preventDefault();check(box.value)});
-let l;try{l=localStorage.getItem('mm-lang')}catch{}
-show(l==='ar'?'ar':'en');
 const id=new URLSearchParams(location.search).get('id');
 if(id){box.value=id;check(id)}
 }
 </script>
+<script src="/lang.js"></script>
 <script src="/visit.js" defer></script>
 </body>
 </html>

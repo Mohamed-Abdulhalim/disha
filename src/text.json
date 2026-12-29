@@ -1,0 +1,238 @@
+{
+  "whatsapp": "201557287432",
+  "messages": {
+    "hi": ["Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ", "أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: "],
+    "org": ["Hi Mostafa, I would like a proposal.\nCompany: \nWhat we need (sessions, content, SOPs or a full solution): \nNumber of people: ", "أهلاً مصطفى، محتاجين عرض.\nالشركة: \nمحتاجين إيه (سيشنز أو محتوى أو SOPs أو حل كامل): \nعدد الموظفين: "],
+    "orgx": ["Hi Mostafa, our company needs something I did not find on your website.\nCompany: \nThe problem or request: \nNumber of people: ", "أهلاً مصطفى، شركتنا محتاجة حاجة مش لاقيينها على الموقع.\nالشركة: \nالمشكلة أو الطلب: \nعدد الموظفين: "],
+    "ai": ["Hi Mostafa, I would like AI training for our managers and supervisors.\nCompany: \nNumber of managers: \nThe work that takes most of their time: ", "أهلاً مصطفى، عايزين تدريب على الـAI للمديرين والمشرفين عندنا.\nالشركة: \nعدد المديرين: \nأكتر شغل بياخد وقتهم: "],
+    "aix": ["Hi Mostafa, we need an AI topic I did not find on your website.\nCompany: \nThe topic: \nWho needs it: ", "أهلاً مصطفى، محتاجين موضوع عن الـAI مش لاقيينه على الموقع.\nالشركة: \nالموضوع: \nمين محتاجه: "],
+    "team": ["Hi Mostafa, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ", "أهلاً مصطفى، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: "],
+    "teamx": ["Hi Mostafa, my team needs a topic I did not find on your website.\nThe topic: \nNumber of people: \nWhen: ", "أهلاً مصطفى، فريقي محتاج موضوع مش لاقيه على الموقع.\nالموضوع: \nعدد الفريق: \nإمتى: "],
+    "mex": ["Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "],
+    "firm": ["Hi Mostafa, we are interested in \"{course}\" for our company.\nCompany: \nNumber of people: \nWhat we want to improve: ", "أهلاً مصطفى، عايزين كورس \"{course}\" لشركتنا.\nالشركة: \nعدد المتدربين: \nعايزين نحسن إيه: "],
+    "join": ["Hi Mostafa, I am interested in \"{course}\" ({price}). When does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\" ({price})؟ وهيبدأ إمتى؟"],
+    "ask": ["Hi Mostafa, I am interested in \"{course}\". What is the price, and when does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\"؟ سعره كام، وهيبدأ إمتى؟"]
+  },
+  "labels": {
+    "mine": ["Join on my own", "أنضم لوحدي"],
+    "firm": ["For my company", "لشركتي"],
+    "price": ["{n} EGP", "{n} جنيه"],
+    "unpriced": ["Price on request", "السعر عند الطلب"]
+  },
+  "groups": [
+    {
+      "title": ["For working with people and leading them", "للتعامل مع الناس وقيادتهم"],
+      "note": null,
+      "courses": [
+        {
+          "code": "CS",
+          "price": 500,
+          "name": ["Communication Skills", "مهارات التواصل"],
+          "who": ["For anyone who works with people, in any job", "لأي حد بيتعامل مع ناس، في أي شغل"],
+          "topics": [
+            ["Listening and asking clear questions", "تسمع كويس وتسأل أسئلة واضحة"],
+            ["Saying what you mean, simply", "توصل اللي تقصده ببساطة"],
+            ["Emails and messages people answer", "إيميلات ورسايل الناس بترد عليها"],
+            ["Handling difficult conversations", "إدارة المحادثات الصعبة"]
+          ]
+        },
+        {
+          "code": "PM",
+          "price": 4000,
+          "name": ["Performance Management", "إدارة الأداء"],
+          "who": ["For team leads and managers", "للتيم ليدرز والمديرين"],
+          "topics": [
+            ["Setting clear goals", "تحديد أهداف واضحة"],
+            ["Measuring what matters", "تقيس الحاجات المهمة"],
+            ["Feedback and coaching conversations", "محادثات الفيدباك والكوتشينج"],
+            ["Improvement plans and follow-up", "خطط التحسين والمتابعة"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["For people who train others", "للي بيدربوا غيرهم"],
+      "note": ["Choose TTT for someone starting to teach colleagues. Choose TOT for an experienced trainer who will prepare other trainers.", "اختار TTT للي لسه بيبدأ يعلم زمايله، واختار TOT للمدرب صاحب الخبرة اللي هيجهز مدربين غيره."],
+      "courses": [
+        {
+          "code": "TTT",
+          "price": null,
+          "name": ["Train the Trainer (TTT)", "تدريب المدربين (TTT)"],
+          "who": ["For experts and supervisors who teach their colleagues", "للخبراء والمشرفين اللي بيعلموا زمايلهم"],
+          "topics": [
+            ["Turning what you know into a clear session", "تحويل خبرتك لسيشن واضحة"],
+            ["Explaining a task step by step", "شرح المهمة خطوة بخطوة"],
+            ["Keeping people involved and practising", "إزاي تخلي الناس تشارك وتتمرن"],
+            ["Answering questions and objections", "الرد على الأسئلة والاعتراضات"],
+            ["Teaching a short session and getting feedback", "تقديم سيشن قصيرة وفيدباك عليها"]
+          ]
+        },
+        {
+          "code": "TOT",
+          "price": null,
+          "name": ["Training of Trainers (TOT)", "إعداد مدربي المدربين (TOT)"],
+          "who": ["For experienced trainers who prepare other trainers", "للمدربين أصحاب الخبرة اللي بيجهزوا مدربين غيرهم"],
+          "topics": [
+            ["Planning a program that prepares new trainers", "تخطيط برنامج يجهز مدربين جداد"],
+            ["Observing a trainer and giving useful feedback", "ملاحظة المدرب وتقديم فيدباك مفيد"],
+            ["Coaching trainers after their first sessions", "كوتشينج المدرب بعد أول سيشنز ليه"],
+            ["Keeping delivery consistent across trainers and sites", "توحيد مستوى التدريب بين المدربين والفروع"],
+            ["Deciding when a trainer is ready to lead alone", "تحديد إمتى المدرب جاهز يقود لوحده"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["For learning and development, level by level", "للتعلم والتطوير، مستوى بمستوى"],
+      "note": ["Each level builds on the one before it.", "كل مستوى بيكمل على اللي قبله."],
+      "courses": [
+        {
+          "code": "LA",
+          "price": 2500,
+          "level": 1,
+          "name": ["Learning Associate Level", "مستوى Learning Associate"],
+          "who": ["For people starting a career in training", "للي بيبدأ شغل في مجال التدريب"],
+          "topics": [
+            ["What a learning associate does", "شغل الـ Learning Associate بالظبط"],
+            ["Delivering your first session", "تقديم أول سيشن ليك"],
+            ["Supporting new hires", "دعم الموظفين الجداد"],
+            ["Tracking attendance and progress", "متابعة الحضور والتقدم"]
+          ]
+        },
+        {
+          "code": "LS1",
+          "price": null,
+          "level": 2,
+          "name": ["Learning Specialist 1", "مستوى Learning Specialist 1"],
+          "who": ["For associates ready to run full programs", "للـ Associates الجاهزين يقدموا برامج كاملة"],
+          "topics": [
+            ["Running a multi-day program from opening to close", "تقديم برنامج على أكتر من يوم من الافتتاح للختام"],
+            ["Managing groups with different levels", "إدارة مجموعة مستوياتها مختلفة"],
+            ["Leading live online sessions", "تقديم سيشنز أونلاين مباشرة"],
+            ["Checking understanding as you go", "التأكد إن الناس فاهمة أول بأول"],
+            ["Handling difficult moments in the room", "التعامل مع المواقف الصعبة في القاعة"]
+          ]
+        },
+        {
+          "code": "LS2",
+          "price": null,
+          "level": 3,
+          "name": ["Learning Specialist 2", "مستوى Learning Specialist 2"],
+          "who": ["For specialists who take people from class to job", "للي بيوصلوا المتدربين من القاعة للشغل"],
+          "topics": [
+            ["Moving a group from the classroom to live work", "نقل المجموعة من القاعة للشغل الفعلي"],
+            ["Coaching people while they work", "كوتشينج الموظف وهو بيشتغل"],
+            ["Reading quality and performance data", "قراية أرقام الجودة والأداء"],
+            ["Updating content with subject experts", "تحديث المحتوى مع خبراء الشغل"],
+            ["Running refreshers where results drop", "سيشنز تنشيطية لما النتايج تنزل"]
+          ]
+        },
+        {
+          "code": "LS3",
+          "price": null,
+          "level": 4,
+          "name": ["Learning Specialist 3", "مستوى Learning Specialist 3"],
+          "who": ["For senior specialists who lead programs", "للأخصائيين الكبار اللي بيقودوا البرامج"],
+          "topics": [
+            ["Agreeing goals with department heads", "الاتفاق على الأهداف مع مديري الأقسام"],
+            ["Planning the training year and its budget", "تخطيط سنة التدريب وميزانيتها"],
+            ["Managing several programs and trainers at once", "إدارة أكتر من برنامج ومدرب في نفس الوقت"],
+            ["Measuring impact at work, not only satisfaction", "قياس الأثر في الشغل، مش الرضا بس"],
+            ["Presenting results to senior management", "عرض النتايج على الإدارة العليا"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["For planning and designing training", "لتخطيط التدريب وتصميمه"],
+      "note": null,
+      "courses": [
+        {
+          "code": "TNA",
+          "price": 1500,
+          "name": ["Training Needs Analysis", "تحليل الاحتياجات التدريبية"],
+          "who": ["For trainers, HR and managers", "للمدربين والـ HR والمديرين"],
+          "topics": [
+            ["Finding the real problem", "تحديد المشكلة الحقيقية"],
+            ["Who needs training, and in what", "مين محتاج تدريب، وفي إيه"],
+            ["Collecting the right information", "جمع المعلومات الصح"],
+            ["Turning the results into a plan", "تحويل النتايج لخطة"]
+          ]
+        },
+        {
+          "code": "ID",
+          "price": 10000,
+          "name": ["Instructional Design", "التصميم التعليمي"],
+          "who": ["For people who want to build courses", "للي عايز يصمم كورسات بنفسه"],
+          "topics": [
+            ["Defining the problem", "تحديد المشكلة"],
+            ["Setting a measurable objective", "وضع هدف يتقاس"],
+            ["Planning the screens in a storyboard", "تخطيط الشاشات في ستوري بورد"],
+            ["Building a scenario and a quiz", "بناء سيناريو واختبار"],
+            ["Reviewing and testing", "المراجعة والتجربة"]
+          ]
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "title": ["Careers and training", "الشغل والتدريب"],
+      "topics": [
+        ["From zero to your first job", "من الصفر لأول وظيفة"],
+        ["From the training room to the real job", "من قاعة التدريب للشغل الحقيقي"],
+        ["Performance coaching", "كوتشينج الأداء"],
+        ["Scorecards people understand", "سكور كارد الناس تفهمه"],
+        ["Customer service from the ground up", "خدمة العملاء من الأساس"]
+      ]
+    },
+    {
+      "title": ["Skills for any job", "مهارات لأي شغل"],
+      "topics": [
+        ["Presenting with confidence", "تقديم العروض بثقة"],
+        ["Time and priority management", "إدارة الوقت والأولويات"],
+        ["Giving and receiving feedback", "تقديم الفيدباك واستقباله"],
+        ["Problem solving and decisions", "حل المشكلات واتخاذ القرار"],
+        ["Working well in a team", "الشغل ضمن فريق"],
+        ["First steps as a team lead", "أول خطواتك كتيم ليدر"]
+      ]
+    },
+    {
+      "title": ["Instructional design", "التصميم التعليمي"],
+      "topics": [
+        ["Foundations of instructional design", "أساسيات التصميم التعليمي"],
+        ["How adults learn", "إزاي الكبار بيتعلموا"],
+        ["The ADDIE model", "نموذج ADDIE"],
+        ["SAM and agile course design", "نموذج SAM والتصميم المرن"],
+        ["Learning objectives with Bloom's taxonomy", "كتابة الأهداف التعليمية بتصنيف بلوم"],
+        ["Curriculum and learning path design", "تصميم المناهج ومسارات التعلم"],
+        ["Storyboarding a course", "كتابة الستوري بورد للكورس"],
+        ["Scenario-based learning", "التعلم بالسيناريوهات"],
+        ["Blended learning design", "تصميم التعلم المدمج"],
+        ["Gamification in training", "التلعيب في التدريب"],
+        ["Assessment and quiz design", "تصميم الاختبارات والتقييم"],
+        ["Measuring training with the Kirkpatrick model", "قياس أثر التدريب بنموذج كيركباتريك"],
+        ["Setting up courses in an LMS", "تجهيز الكورسات على نظام LMS"]
+      ]
+    },
+    {
+      "title": ["Content creation", "صناعة المحتوى التدريبي"],
+      "topics": [
+        ["Writing training content people understand", "كتابة محتوى تدريبي الناس تفهمه"],
+        ["Facilitator guides and participant workbooks", "دليل المدرب وكتيب المتدرب"],
+        ["Presentation design for training", "تصميم العروض التدريبية"],
+        ["Job aids and quick guides", "الأدلة السريعة وأدوات المساعدة في الشغل"],
+        ["Infographics for learning", "الإنفوجرافيك التعليمي"],
+        ["E-learning with Articulate Storyline", "عمل كورسات إلكترونية بـ Articulate Storyline"],
+        ["E-learning with Articulate Rise", "عمل كورسات إلكترونية بـ Articulate Rise"],
+        ["Interactive content with H5P", "محتوى تفاعلي بـ H5P"],
+        ["Training videos from script to edit", "فيديوهات التدريب من السكريبت للمونتاج"],
+        ["Screen recording and software tutorials", "تسجيل الشاشة وشرح البرامج"],
+        ["Voice-over for e-learning", "التعليق الصوتي للكورسات"],
+        ["Microlearning content", "محتوى التعلم المصغر"],
+        ["Accessible learning content", "محتوى تعليمي مناسب للجميع"],
+        ["AI tools for training content", "أدوات الذكاء الاصطناعي في المحتوى التدريبي"]
+      ]
+    }
+  ]
+}
