@@ -8,7 +8,7 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 
 - `src/home.html`, `src/about.html`, `src/check.html`: the pages. English is the text, and Arabic sits beside it in `data-ar`.
 - `src/footer.html`: the footer of every page.
-- `src/text.json`: courses, prices, topics and WhatsApp messages, always as `[English, Arabic]`. A price of `null` shows "Price on request".
+- `src/text.json`: courses, topics and WhatsApp messages, always as `[English, Arabic]`.
 - `src/articles`: the articles, one file each. See Articles below.
 - `site.json`: the site's address.
 
