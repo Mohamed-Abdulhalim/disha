@@ -1,12 +1,74 @@
-title: إزاي التيم ليدر يستخدم الـAI من غير ما يعرّض بيانات العملاء للخطر؟
-description: الـAI بيوفر وقت التيم ليدر، بس نسخة واحدة غلط ممكن تطلع بيانات عميل برة الشركة. إيه اللي تحطه، وإيه اللي متحطوش، وتراجع إيه.
 published: 2026-12-30
 draft: no
 order: 4
+course_link: /#ai
+
+--- en ---
+title: How can team leads use AI without exposing customer data?
+description: AI saves team leads time, but one careless paste can send a customer’s details outside the company. What to put in, what to keep out, and what to check.
+course: AI for managers
+course_text: Sessions for managers on their real work, with clear rules for using AI safely.
+
+It’s the end of the week. You have twenty coaching notes and a report to finish. The easiest thing is to paste it all into an AI tool and type “summarize this”. The trouble is that somewhere in that text there is a customer’s name, a phone number and account details. Once you paste them into a tool outside the company, you no longer know where they’re stored or who can see them.
+
+## Rule one: approved tools only
+
+Ask IT or your manager one question: “Which AI tool are we allowed to use for work, and what are we allowed to put in it?” If you don’t get an answer, treat any information about a customer or an employee as off limits until you do. Your personal account on any tool is not a work tool.
+
+This is more than company policy. Egypt has [a law that protects personal data](https://www.loc.gov/item/global-legal-monitor/2020-10-29/egypt-countrys-first-law-on-protection-of-personal-data-enters-into-force/), number 151 of 2020, and it carries penalties. If you serve customers in another country, its laws may apply too. Leave the details to your company’s legal team. For you as a team lead, it comes down to this: a customer’s data isn’t yours to share.
+
+## What never goes in
+
+- A customer’s name, phone number, email or address.
+- An account, order or ID number.
+- A call recording or transcript as it is.
+- Anything about a customer’s health or money.
+- Employees’ names next to their ratings or problems.
+- Passwords, or screenshots of your systems.
+
+## How to clean text before you paste it
+
+1. **Copy only the part you need,** not the whole conversation.
+2. **Replace details with a description:** the name becomes “the customer”, and the employee becomes “Agent A”.
+3. **Remove anything that points to one person,** even without a name, like a rare job or an exact date.
+4. **Read what is left** and ask yourself: if someone outside the company saw this, could they tell who it is? If yes, keep cleaning.
+
+For example, instead of the customer’s name and order number, write: “A customer called three times about a late delivery. Agent A apologized but gave no date. Write three coaching points.”
+
+## What to use it for
+
+- **Coaching points** from a cleaned note.
+- **Role plays** for the team: “Act as a customer who is upset about a wrong bill.”
+- **Rewriting** an email to the team so it’s shorter and clearer.
+- **An agenda** for a meeting or a one-to-one.
+- **Short questions** to review a general procedure that holds no internal information.
+
+Notice that none of these needs real customer data.
+
+[story] Something Mostafa does with AI at work, and the time it saved him.
+
+## Check before you use it
+
+AI sounds confident even when it’s wrong. Before you send anything, check:
+
+- **Numbers:** compare each one with the source.
+- **Names and policies:** it may invent a policy you don’t have.
+- **Judgments about people:** rating an employee is your decision, not the tool’s.
+
+## Agree on three lines with your team
+
+1. We only use the approved tool.
+2. No customer or colleague data goes into it.
+3. Someone checks whatever comes out before it’s sent.
+
+Post them in the team chat today. And if someone slips and pastes something they shouldn’t have, make it safe for them to tell you right away. The sooner you know, the easier it is to deal with.
+
+--- ar ---
+title: إزاي التيم ليدر يستخدم الـAI من غير ما يعرّض بيانات العملاء للخطر؟
+description: الـAI بيوفر وقت التيم ليدر، بس نسخة واحدة غلط ممكن تطلع بيانات عميل برة الشركة. إيه اللي تحطه، وإيه اللي متحطوش، وتراجع إيه.
 course: الـAI للمديرين والمشرفين
 course_text: سيشنز للمديرين على شغلهم الحقيقي، وفيها قواعد واضحة لاستخدام الـAI بأمان.
-course_link: /ar#ai
----
+
 آخر الأسبوع، وعندك عشرين ملاحظة كوتشينج وتقرير لازم يخلص. أسهل حاجة إنك تنسخ كل ده في أداة AI وتقولها «لخصي». المشكلة إن وسط الكلام ده فيه اسم عميل، ورقم موبايله، وتفاصيل حسابه. ولما بتلصقهم في أداة برة الشركة، مبتبقاش عارف بيتخزنوا فين ولا مين يقدر يشوفهم.
 
 ## القاعدة الأولى: الأداة الموافق عليها بس

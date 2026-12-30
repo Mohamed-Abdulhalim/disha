@@ -83,15 +83,16 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
 .top nav{display:flex;gap:clamp(12px,1.7vw,24px)}
 .top a{white-space:nowrap}
-[dir=ltr] .top .arts{display:none}
 .top a.ask{min-height:44px;padding:8px 18px;font-size:15px;color:#0a2a2c}.top a.ask:hover{color:#0a2a2c}
-@media(max-width:1120px){.top a.ask{display:none}}
-@media(max-width:860px){.top nav{display:none}}
+@media(max-width:1200px){.top a.ask{display:none}}
+@media(min-width:1201px){.top .in{gap:24px;padding-inline:0}.top nav{gap:18px}}
+@media(max-width:860px){.top nav a:not(.arts){display:none}}
+@media(max-width:980px){.top .me span{width:min-content;white-space:normal;font-size:15px;line-height:1.15}:lang(ar) .top .me span{line-height:1.35}}
 </style>
 <div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-other="Mostafa Mahmoud">مصطفى محمود</span></a>
-<nav><a href="#companies" data-other="Companies">للشركات</a><a href="#ai" data-other="AI for managers">الـAI للمديرين</a><a href="#teams" data-other="Teams">للفرق</a><a href="#courses" data-other="Individuals">للأفراد</a><a class="arts" href="/ar/articles" data-other="Articles">مقالات</a><a href="/ar/about" data-other="About me" data-other-href="/about">عني</a></nav>
+<nav><a href="#companies" data-other="Companies">للشركات</a><a href="#ai" data-other="AI for managers">الـAI للمديرين</a><a href="#teams" data-other="Teams">للفرق</a><a href="#courses" data-other="Individuals">للأفراد</a><a class="arts" href="/ar/articles" data-other-href="/articles" data-other="Articles">مقالات</a><a href="/ar/about" data-other="About me" data-other-href="/about">عني</a></nav>
 <a class="lang" id="lang" href="/" data-other-href="/ar" hreflang="en" data-other-hreflang="ar" lang="en" data-other-lang="ar" data-other="العربية">English</a>
 <a class="btn ask" href="https://wa.me/201557287432?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%8A%D9%86%20%D8%B9%D8%B1%D8%B6.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%8A%D9%86%20%D8%A5%D9%8A%D9%87%20(%D8%B3%D9%8A%D8%B4%D9%86%D8%B2%20%D8%A3%D9%88%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A3%D9%88%20SOPs%20%D8%A3%D9%88%20%D8%AD%D9%84%20%D9%83%D8%A7%D9%85%D9%84)%3A%20%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%3A%20" data-other-href="https://wa.me/201557287432?text=Hi%20Mostafa%2C%20I%20would%20like%20a%20proposal.%0ACompany%3A%20%0AWhat%20we%20need%20(sessions%2C%20content%2C%20SOPs%20or%20a%20full%20solution)%3A%20%0ANumber%20of%20people%3A%20" target="_blank" rel="noopener"><span data-other="Request a proposal">اطلب عرض</span></a>
 </div></header>
@@ -425,6 +426,26 @@ summary i::after{transform:rotate(90deg)}
 </div></section>
 
 <style>
+.reads{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,56px)}
+.reads li{position:relative;padding-top:24px;border-top:3px solid #0d4a50}
+.reads h3{text-wrap:balance;font-size:clamp(20px,2vw,25px);line-height:1.4}
+.reads a{color:inherit;text-decoration:none;transition:color .2s}.reads a::after{content:"";position:absolute;inset:0}
+.reads li:hover a{color:#a8541a}
+.reads p{margin-top:12px;color:var(--soft)}
+#articles .btn{margin-top:40px}
+@media(max-width:860px){.reads{grid-template-columns:minmax(0,1fr);gap:30px}}
+</style>
+<section class="band sol" id="articles"><div class="in">
+<div class="head"><h2 data-other="Articles on training and work">مقالات عن التدريب والشغل</h2><p data-other="Practical ideas on training teams, customer service and using AI at work. You can try them tomorrow.">أفكار عملية عن تدريب الفرق، وخدمة العملاء، واستخدام الـAI في الشغل، تقدر تجربها من بكرة.</p></div>
+<ul class="reads">
+<li><h3><a href="/ar/articles/measure-training-results" data-other-href="/articles/measure-training-results" data-other="How do you know if training worked?">إزاي تعرف إن التدريب جاب نتيجة؟</a></h3><p data-other="An end-of-day survey tells you whether people liked it. To know whether it worked, pick one number before you start and go back to it a month later.">تقييم آخر اليوم بيقولك الناس اتبسطت ولا لأ. عشان تعرف التدريب نجح، اختار رقم واحد قبل ما تبدأ وارجعله بعد شهر.</p></li>
+<li><h3><a href="/ar/articles/training-needs-analysis" data-other-href="/articles/training-needs-analysis" data-other="How do you find out what training your team needs?">إزاي تعرف فريقك محتاج تدريب في إيه؟</a></h3><p data-other="Training doesn’t fix every performance problem. One question separates a skill problem from a system problem, and five steps lead you to the right training.">مش كل مشكلة في الأداء حلها تدريب. سؤال واحد يفرق بين مشكلة المهارة ومشكلة السيستم، وخمس خطوات توصلك للتدريب الصح.</p></li>
+<li><h3><a href="/ar/articles/why-people-forget-training" data-other-href="/articles/why-people-forget-training" data-other="Why do people forget training after a week?">ليه الناس بتنسى التدريب بعد أسبوع؟</a></h3><p data-other="Forgetting is normal, and it doesn’t mean your trainees don’t care. See why it happens, and how to design training that stays with people at work.">النسيان طبيعي، ومش معناه إن المتدربين مش مهتمين. اعرف ليه بيحصل، وإزاي تصمم تدريب يفضل مع الناس في الشغل.</p></li>
+</ul>
+<a class="btn deep" href="/ar/articles" data-other-href="/articles"><span data-other="All articles">كل المقالات</span></a>
+</div></section>
+
+<style>
 .try{background:radial-gradient(70% 130% at 82% 0,#17626a 0,#0f4c52 46%,#0a343a 100%);color:#f2f8f7}
 .try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(32px,6vw,88px);align-items:center}
 .try p{color:#cfe4e2;margin-top:18px;max-width:34em}
@@ -512,7 +533,7 @@ footer .copy{margin:14px 0 0;font-size:14px;color:#8fa5a3}
 <li><a href="/ar#ai" data-other="AI for managers" data-other-href="/#ai">الـAI للمديرين</a></li>
 <li><a href="/ar#teams" data-other="Team sessions" data-other-href="/#teams">سيشنز للفرق</a></li>
 <li><a href="/ar#courses" data-other="Courses for individuals" data-other-href="/#courses">كورسات للأفراد</a></li>
-<li><a href="/ar/articles" data-other="Articles in Arabic">مقالات</a></li>
+<li><a href="/ar/articles" data-other-href="/articles" data-other="Articles">مقالات</a></li>
 </ul></div>
 <div><h2 data-other="Elsewhere">تلاقيني كمان</h2><ul>
 <li><a href="https://www.linkedin.com/in/imostafamahmoud" target="_blank" rel="noopener" data-other="LinkedIn">لينكدإن</a></li>

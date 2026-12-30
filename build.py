@@ -15,8 +15,11 @@ ADDRESS = json.loads((HERE / "site.json").read_text(encoding="utf-8"))["address"
 TEXT = json.loads((SRC / "text.json").read_text(encoding="utf-8"))
 PAGES = {"home": "/", "about": "/about", "check": "/check"}
 IN_SEARCH = ["home", "about"]
-ARTICLES = "/ar/articles"
-MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
+ARTICLES = "/articles"
+LANGUAGES = ["en", "ar"]
+NAME = ["Mostafa Mahmoud", "مصطفى محمود"]
+MONTHS = "January February March April May June July August September October November December".split()
+AR_MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(/?)>""")
 ATTR = re.compile(r"""([^\s=>"'/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""")
 CODE = re.compile(r"<(script|style)\b.*?</\1>", re.S)
@@ -24,13 +27,26 @@ esc = lambda s: html.escape(str(s), quote=True)
 digits = str.maketrans("0123456789,", "٠١٢٣٤٥٦٧٨٩٬")
 
 
+def fields(lines, needed, name):
+    found = dict(re.split(r":\s*", x, maxsplit=1) for x in lines.splitlines() if x.strip())
+    missing = [x for x in needed if not found.get(x)]
+    if missing:
+        sys.exit(f"{name} needs: {', '.join(missing)}")
+    return found
+
+
 def read_article(path):
-    head, body = path.read_text(encoding="utf-8").split("\n---\n", 1)
-    article = dict(re.split(r":\s*", line, maxsplit=1) for line in head.splitlines() if line.strip())
-    missing = [x for x in ("title", "description", "published", "draft", "course", "course_text", "course_link") if not article.get(x)]
-    if missing or article["draft"] not in ("yes", "no"):
-        sys.exit(f"{path.name} needs: {', '.join(missing) or 'draft: yes or draft: no'}")
-    return article | {"path": f"{ARTICLES}/{path.stem}", "body": body}
+    head, *parts = re.split(r"^--- (en|ar) ---\n", path.read_text(encoding="utf-8"), flags=re.M)
+    article = fields(head, ("published", "draft", "course_link"), path.name)
+    if article["draft"] not in ("yes", "no"):
+        sys.exit(f"{path.name} needs draft: yes or draft: no")
+    article |= {"path": f"{ARTICLES}/{path.stem}", "date": article.get("updated", article["published"])}
+    for language, text in zip(parts[::2], parts[1::2]):
+        top, body = text.strip().split("\n\n", 1)
+        article[language] = fields(top, ("title", "description", "course", "course_text"), f"{path.name} ({language})") | {"body": body}
+    if not parts:
+        sys.exit(f"{path.name} needs a part that starts with --- en --- or --- ar ---")
+    return article
 
 
 def load_articles():
@@ -45,6 +61,10 @@ SHOWN = load_articles()
 
 def ar_path(path):
     return "/ar" + (path[1:] if path[1:2] in ("", "#", "?") else path)
+
+
+def address(path, arabic):
+    return ar_path(path) if arabic else path
 
 
 def mark(tag, pair, extra=""):
@@ -121,13 +141,13 @@ def inline(text):
     return re.sub(r"\[([^\]]+)\]\((\S+?)\)", link, text)
 
 
-def article_body(text):
+def article_body(text, arabic):
     blocks = []
     for block in re.split(r"\n\s*\n", text.strip()):
         lines = [x.strip() for x in block.splitlines()]
         if lines[0].startswith("[story]"):
             if PREVIEW:
-                blocks.append(f'<p class="story">مكان حكاية مصطفى: {inline(lines[0][7:].strip())}</p>')
+                blocks.append(f'<p class="story">{TEXT["articles"]["story"][arabic]} {inline(lines[0][7:].strip())}</p>')
         elif lines[0].startswith("## "):
             blocks.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(x.startswith("- ") for x in lines):
@@ -139,62 +159,100 @@ def article_body(text):
     return "\n".join(blocks)
 
 
-def day(value):
+def day(value, arabic):
     year, month, number = value.split("-")
-    shown = f"{int(number)} {MONTHS[int(month) - 1]} {year}".translate(digits)
-    return f'<time datetime="{value}">{shown}</time>'
+    shown = f"{int(number)} {(AR_MONTHS if arabic else MONTHS)[int(month) - 1]} {year}"
+    return f'<time datetime="{value}">{shown.translate(digits) if arabic else shown}</time>'
 
 
-def article_list(articles, tag):
-    row = '<li><{0}><a href="{1}">{2}</a></{0}><p>{3}</p><small>{4}</small></li>'
-    return "\n".join(row.format(tag, x["path"], esc(x["title"]), esc(x["description"]), day(x["published"])) for x in articles)
+def written(arabic):
+    return [x for x in SHOWN if LANGUAGES[arabic] in x]
 
 
-def article_page(template, title, description, path, kind, data="", **parts):
-    url = ADDRESS + path
+def article_list(articles, tag, arabic):
+    rows = []
+    for article in articles:
+        text = article[LANGUAGES[arabic]]
+        rows.append(
+            f'<li><{tag}><a href="{address(article["path"], arabic)}">{esc(text["title"])}</a></{tag}>'
+            f'<p>{esc(text["description"])}</p><small>{day(article["published"], arabic)}</small></li>'
+        )
+    return "\n".join(rows)
+
+
+def article_page(template, text, path, kind, arabic, paired, data="", **parts):
     footer = (SRC / "footer.html").read_text(encoding="utf-8").strip()
     parts = {
-        "title": esc(title), "description": esc(description), "url": url, "site": ADDRESS, "kind": kind, "data": data,
-        "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
-        "current": "page" if path == ARTICLES else "true", "footer": footer, "articles_footer": articles_footer(), **parts,
+        "title": esc(text["title"]), "description": esc(text["description"]), "url": ADDRESS + address(path, arabic), "site": ADDRESS,
+        "name": NAME[arabic], "kind": kind, "data": data, "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
+        "languages": "\n" + language_tags(path) if paired else "", "current": "page" if path == ARTICLES else "true",
+        "switch": address(path if paired else ARTICLES if written(1 - arabic) else "/", 1 - arabic), "articles_footer": articles_footer(), **parts,
     }
     page = (SRC / template).read_text(encoding="utf-8")
     for name in ("head", "header"):
         page = page.replace("{{" + name + "}}", (SRC / f"article-{name}.html").read_text(encoding="utf-8").strip())
-    page = page.replace("{{footer}}", footer)
+    page = page.replace("{{footer}}", footer).replace('href="{{switch}}"', f'href="{parts["switch"]}" data-ar-href="{parts["switch"]}"')
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], page)
-    return re.sub(r'\sdata-other(-[\w-]+)?="[^"]*"', "", translate(page, True))
+    return re.sub(r'\sdata-other(-[\w-]+)?="[^"]*"', "", translate(page, arabic))
 
 
-def article_data(article):
-    zone = "T09:00:00+02:00"
+def article_data(article, arabic):
+    zone, text = "T09:00:00+02:00", article[LANGUAGES[arabic]]
     data = {
-        "@context": "https://schema.org", "@type": "BlogPosting", "headline": article["title"], "description": article["description"],
-        "inLanguage": "ar", "mainEntityOfPage": ADDRESS + article["path"], "datePublished": article["published"] + zone,
-        "dateModified": article.get("updated", article["published"]) + zone,
-        "author": {"@type": "Person", "name": "مصطفى محمود", "url": f"{ADDRESS}/ar/about"},
+        "@context": "https://schema.org", "@type": "BlogPosting", "headline": text["title"], "description": text["description"],
+        "inLanguage": LANGUAGES[arabic], "mainEntityOfPage": ADDRESS + address(article["path"], arabic),
+        "datePublished": article["published"] + zone, "dateModified": article["date"] + zone,
+        "author": {"@type": "Person", "name": NAME[arabic], "url": ADDRESS + address("/about", arabic)},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
 
-def write_article(article):
-    others = [x for x in SHOWN if x is not article][:3]
-    more = f'<section class="band more"><div class="in"><h2>مقالات تانية</h2><ul class="list">\n{article_list(others, "h3")}\n</ul></div></section>' if others else ""
-    dates = f'<span>{day(article["published"])}</span>' + (f'<span>آخر تعديل: {day(article["updated"])}</span>' if article.get("updated") else "")
-    title = (article["title"], article["title"])
+def write_article(article, arabic):
+    text, words = article[LANGUAGES[arabic]], TEXT["articles"]
+    others = [x for x in written(arabic) if x is not article][:3]
+    more = f'<section class="band more"><div class="in"><h2>{words["more"][arabic]}</h2><ul class="list">\n{article_list(others, "h3", arabic)}\n</ul></div></section>' if others else ""
+    dates = f'<span>{day(article["published"], arabic)}</span>'
+    if article.get("updated"):
+        dates += f'<span>{words["updated"][arabic]} {day(article["updated"], arabic)}</span>'
     return article_page(
-        "article.html", article["title"], article["description"], article["path"], "article", article_data(article), dates=dates,
-        body=article_body(article["body"]), course=esc(article["course"]), course_text=esc(article["course_text"]),
-        course_link=esc(article["course_link"]), ask=whatsapp("article", title), more=more,
+        "article.html", text, article["path"], "article", arabic, "en" in article and "ar" in article, article_data(article, arabic), dates=dates,
+        body=article_body(text["body"], arabic), course=esc(text["course"]), course_text=esc(text["course_text"]),
+        course_link=esc(article["course_link"]), ask=whatsapp("article", (text["title"], text["title"])), more=more,
     )
 
 
+def write_list(arabic):
+    text = {x: TEXT["articles"][x][arabic] for x in ("title", "description")}
+    return article_page("articles.html", text, ARTICLES, "website", arabic, bool(written(1 - arabic)), list=article_list(written(arabic), "h2", arabic))
+
+
+def list_link(attrs, label):
+    here = [address(ARTICLES, arabic) for arabic in (0, 1) if written(arabic)]
+    return f'<a{attrs} href="{here[0]}" data-ar-href="{here[-1]}" data-ar="{label[1]}">{label[0]}</a>' if here else ""
+
+
 def articles_nav():
-    return f'<a class="arts" href="{ARTICLES}" data-ar="مقالات">Articles</a>' if SHOWN else ""
+    return list_link(' class="arts"', ("Articles", "مقالات"))
 
 
 def articles_footer():
-    return f'<li><a href="{ARTICLES}" data-ar="مقالات">Articles in Arabic</a></li>\n' if SHOWN else ""
+    link = list_link("", ("Articles", "مقالات"))
+    return f"<li>{link}</li>\n" if link else ""
+
+
+def articles_section():
+    both = [x for x in SHOWN if "en" in x and "ar" in x][:3]
+    if not both:
+        return ""
+    pair = lambda article, key: (article["en"][key], article["ar"][key])
+    items = "\n".join(
+        f'<li><h3>{mark("a", pair(x, "title"), f""" href="{x["path"]}" data-ar-href="{ar_path(x["path"])}\"""")}</h3>{mark("p", pair(x, "description"))}</li>' for x in both
+    )
+    words = TEXT["articles"]
+    return (
+        f'<section class="band sol" id="articles"><div class="in">\n<div class="head">{mark("h2", words["title"])}{mark("p", words["description"])}</div>\n'
+        f'<ul class="reads">\n{items}\n</ul>\n<a class="btn deep" href="{ARTICLES}">{mark("span", ("All articles", "كل المقالات"))}</a>\n</div></section>'
+    )
 
 
 def qr():
@@ -213,12 +271,15 @@ def qr():
     return re.sub(r' data-address="[^"]*"', "", svg)
 
 
-def address_tags(path):
+def language_tags(path):
     en, ar = ADDRESS + path, ADDRESS + ar_path(path)
     return (
-        f'<link rel="canonical" href="{en}" data-ar-href="{ar}">\n<link rel="alternate" hreflang="en" href="{en}">\n'
-        f'<link rel="alternate" hreflang="ar" href="{ar}">\n<link rel="alternate" hreflang="x-default" href="{en}">'
+        f'<link rel="alternate" hreflang="en" href="{en}">\n<link rel="alternate" hreflang="ar" href="{ar}">\n<link rel="alternate" hreflang="x-default" href="{en}">'
     )
+
+
+def address_tags(path):
+    return f'<link rel="canonical" href="{ADDRESS}{path}" data-ar-href="{ADDRESS}{ar_path(path)}">\n' + language_tags(path)
 
 
 def share_tags(path):
@@ -237,6 +298,7 @@ def fill(name):
         "footer": lambda: (SRC / "footer.html").read_text(encoding="utf-8").strip(),
         "courses": lambda: courses(icon.group()),
         "tracks": tracks,
+        "articles": articles_section,
         "articles_nav": articles_nav,
         "articles_footer": articles_footer,
         "qr": qr,
@@ -255,7 +317,7 @@ def translate_tag(tag, arabic):
     have = dict(pairs)
     if name == "html":
         return f'<html lang="{"ar" if arabic else "en"}" dir="{"rtl" if arabic else "ltr"}">'
-    if name == "a" and "data-ar-href" not in have and re.split(r"[#?]", have.get("href") or "")[0] in PAGES.values():
+    if name == "a" and "data-ar-href" not in have and re.split(r"[#?]", have.get("href") or "")[0] in (*PAGES.values(), ARTICLES):
         pairs.append(["data-ar-href", ar_path(have["href"])])
         have = dict(pairs)
     if "data-wa" in have or "data-topic" in have:
@@ -312,22 +374,22 @@ def write(out, target, text):
 
 
 def build(out):
-    for old in [out / "ar/articles.html", *(out / "ar/articles").glob("*.html")]:
-        old.unlink(missing_ok=True)
+    for folder in (out, out / "ar"):
+        for old in [folder / "articles.html", *(folder / "articles").glob("*.html")]:
+            old.unlink(missing_ok=True)
     files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "check": ("check.html", "ar/check.html")}
     for name, targets in files.items():
         page = resolve_whatsapp(fill(name))
         for arabic, target in enumerate(targets):
             write(out, target, translate(page, bool(arabic)))
     rows = [(ADDRESS + x, "") for name in IN_SEARCH for x in (PAGES[name], ar_path(PAGES[name]))]
-    if SHOWN:
-        latest = max(x.get("updated", x["published"]) for x in SHOWN)
-        words = TEXT["articles"]
-        write(out, "ar/articles.html", article_page("articles.html", words["title"], words["description"], ARTICLES, "website", list=article_list(SHOWN, "h2")))
-        rows.append((ADDRESS + ARTICLES, latest))
-    for article in SHOWN:
-        write(out, article["path"].removeprefix("/") + ".html", write_article(article))
-        rows.append((ADDRESS + article["path"], article.get("updated", article["published"])))
+    for arabic in (0, 1):
+        if written(arabic):
+            write(out, address(ARTICLES, arabic)[1:] + ".html", write_list(arabic))
+            rows.append((ADDRESS + address(ARTICLES, arabic), max(x["date"] for x in written(arabic))))
+        for article in written(arabic):
+            write(out, address(article["path"], arabic)[1:] + ".html", write_article(article, arabic))
+            rows.append((ADDRESS + address(article["path"], arabic), article["date"]))
     rows = "".join(f"  <url><loc>{x}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for x, d in rows)
     write(out, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
     write(out, "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADDRESS}/sitemap.xml\n")

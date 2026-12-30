@@ -1,7 +1,10 @@
 {
   "articles": {
-    "title": "مقالات عن التدريب والشغل",
-    "description": "أفكار عملية عن تدريب الفرق، وخدمة العملاء، واستخدام الـAI في الشغل، تقدر تجربها من بكرة."
+    "title": ["Articles on training and work", "مقالات عن التدريب والشغل"],
+    "description": ["Practical ideas on training teams, customer service and using AI at work. You can try them tomorrow.", "أفكار عملية عن تدريب الفرق، وخدمة العملاء، واستخدام الـAI في الشغل، تقدر تجربها من بكرة."],
+    "more": ["More articles", "مقالات تانية"],
+    "updated": ["Last updated:", "آخر تعديل:"],
+    "story": ["Place for Mostafa’s story:", "مكان حكاية مصطفى:"]
   },
   "whatsapp": "201557287432",
   "messages": {

@@ -6,6 +6,9 @@
 <title>ليه الناس بتنسى التدريب بعد أسبوع؟ | مصطفى محمود</title>
 <meta name="description" content="النسيان طبيعي، ومش معناه إن المتدربين مش مهتمين. اعرف ليه بيحصل، وإزاي تصمم تدريب يفضل مع الناس في الشغل.">
 <link rel="canonical" href="https://imostafamahmoud.vercel.app/ar/articles/why-people-forget-training">
+<link rel="alternate" hreflang="en" href="https://imostafamahmoud.vercel.app/articles/why-people-forget-training">
+<link rel="alternate" hreflang="ar" href="https://imostafamahmoud.vercel.app/ar/articles/why-people-forget-training">
+<link rel="alternate" hreflang="x-default" href="https://imostafamahmoud.vercel.app/articles/why-people-forget-training">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
@@ -41,7 +44,9 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 .top .me svg{width:34px;height:34px;flex:none;fill:currentColor}
 .top a.lang,.top a.lang:hover{padding:0 14px;border:1px solid #e1edec59;border-radius:6px;color:var(--ink);font:500 15px Alexandria,sans-serif}
 .top nav{display:flex;gap:clamp(12px,1.7vw,24px)}
-@media(max-width:860px){.top nav{display:none}}
+@media(min-width:1201px){.top .in{gap:24px;padding-inline:0}.top nav{gap:18px}}
+@media(max-width:860px){.top nav a:not(.arts){display:none}}
+@media(max-width:980px){.top .me span{width:min-content;white-space:normal;font-size:15px;line-height:1.15}:lang(ar) .top .me span{line-height:1.35}}
 .head{background:var(--velvet);color:#f5f9f9}
 .head .col{max-width:860px}
 .head h1{font-size:clamp(32px,5vw,58px);font-weight:800}
@@ -56,7 +61,7 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 .text ul,.text ol{padding-inline-start:26px}
 .text li+li{margin-top:10px}
 .text li::marker{color:#a8541a;font-weight:700}
-.text ol{list-style-type:arabic-indic}
+:lang(en) .text{line-height:1.8}:lang(ar) .text ol{list-style-type:arabic-indic}
 .text a{color:#0d6a72;font-weight:500;text-underline-offset:4px}.text a:hover{color:#a8541a}
 .story{padding:16px 20px;border:2px dashed #e58a4a;border-radius:8px;background:#fff6ef}
 .next{background:#e9f2f1}
@@ -81,8 +86,8 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 <body>
 <header class="top"><div class="in">
 <a class="me" href="/ar"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span>مصطفى محمود</span></a>
-<nav><a href="/ar#companies">للشركات</a><a href="/ar#ai">الـAI للمديرين</a><a href="/ar#teams">للفرق</a><a href="/ar#courses">للأفراد</a><a href="/ar/articles" aria-current="true">مقالات</a><a href="/ar/about">عني</a></nav>
-<a class="lang" id="lang" href="/" hreflang="en" lang="en">English</a>
+<nav><a href="/ar#companies">للشركات</a><a href="/ar#ai">الـAI للمديرين</a><a href="/ar#teams">للفرق</a><a href="/ar#courses">للأفراد</a><a class="arts" href="/ar/articles" aria-current="true">مقالات</a><a href="/ar/about">عني</a></nav>
+<a class="lang" id="lang" href="/articles/why-people-forget-training" hreflang="en" lang="en">English</a>
 </div></header>
 <main>
 <article>
@@ -92,7 +97,7 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 <p class="lede">النسيان طبيعي، ومش معناه إن المتدربين مش مهتمين. اعرف ليه بيحصل، وإزاي تصمم تدريب يفضل مع الناس في الشغل.</p>
 <p class="by"><a href="/ar/about" rel="author">مصطفى محمود</a><span><time datetime="2026-12-30">٣٠ ديسمبر ٢٠٢٦</time></span></p>
 </div></div></div>
-<div class="band light"><div class="text">
+<div class="band light"><div class="in"><div class="text">
 <p>السيشن كانت حلوة، والناس كانت مركزة وبتسأل. بعد أسبوع بتسأل حد فيهم عن أهم نقطة، فيقولك «فاكر إننا اتكلمنا في الموضوع ده». قبل ما تزعل منه، اعرف إن ده اللي المفروض تتوقعه.</p>
 <h2>النسيان هو الطبيعي</h2>
 <p>في القرن التسعتاشر، عالم نفس ألماني اسمه هيرمان إبنجهاوس اختبر ذاكرته هو، ورسم اللي بنسميه دلوقتي «منحنى النسيان». في ٢٠١٥ باحثين <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928" target="_blank" rel="noopener">عادوا التجربة</a> وطلعوا بمنحنى قريب جداً من بتاعه: النسيان بيبقى سريع في الأول، وبعدين بيبطأ.</p>
@@ -110,7 +115,7 @@ h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
 <p>لو الموظف رجع من التدريب ومديره مسألوش عن حاجة، هيفهم إن الموضوع خلص. قبل السيشن، قول للتيم ليدر النقطة اللي الفريق هيتدرب عليها، واطلب منه حاجة واحدة: يسأل عليها في الكوتشينج الجاي. مش محتاج يشرحها تاني. محتاج بس يبين إنها مهمة.</p>
 <h2>جرّب ده في السيشن الجاية</h2>
 <p>شيل تلت المحتوى، وحط مكانه تمرين. وقبل ما الناس تمشي، حط ميعاد السؤال الأول بعد يومين في الكالندر بتاعك. لو مش مكتوب عندك، مش هيحصل.</p>
-</div></div>
+</div></div></div>
 </article>
 <section class="band light next"><div class="in"><div><h2>تدريب المدربين (TTT)</h2><p>كورس للخبراء والمشرفين اللي بيعلموا زمايلهم، وفيه إزاي تخلي الناس تشارك وتتمرن.</p></div>
 <div class="two"><a class="btn" href="/ar#course-TTT">شوف التفاصيل</a><a class="btn line" href="https://wa.me/201557287432?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D9%82%D8%B1%D9%8A%D8%AA%20%D9%85%D9%82%D8%A7%D9%84%D9%83%20%22%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3%20%D8%A8%D8%AA%D9%86%D8%B3%D9%89%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D8%9F%22%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%3A%20" target="_blank" rel="noopener">اسألني على واتساب</a></div></div></section>
