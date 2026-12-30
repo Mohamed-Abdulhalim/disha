@@ -24,7 +24,7 @@ TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^
 ATTR = re.compile(r"""([^\s=>"'/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""")
 CODE = re.compile(r"<(script|style)\b.*?</\1>", re.S)
 esc = lambda s: html.escape(str(s), quote=True)
-digits = str.maketrans("0123456789,", "٠١٢٣٤٥٦٧٨٩٬")
+digits = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
 def fields(lines, needed, name):
@@ -71,20 +71,12 @@ def mark(tag, pair, extra=""):
     return f'<{tag}{extra} data-ar="{esc(pair[1])}">{esc(pair[0])}</{tag}>'
 
 
-def whatsapp(name, course=("", ""), price=("", "")):
+def whatsapp(name, course=("", "")):
     links = []
     for i, text in enumerate(TEXT["messages"][name]):
-        text = text.replace("{course}", course[i]).replace("{price}", price[i])
+        text = text.replace("{course}", course[i])
         links.append(esc(f"https://wa.me/{TEXT['whatsapp']}?text={quote(text, safe="!'()*")}"))
     return f'href="{links[0]}" data-ar-href="{links[1]}"'
-
-
-def price_of(course):
-    if not course["price"]:
-        return TEXT["labels"]["unpriced"]
-    number = f"{course['price']:,}"
-    en, ar = TEXT["labels"]["price"]
-    return en.replace("{n}", number), ar.replace("{n}", number.translate(digits))
 
 
 def bars(level):
@@ -98,15 +90,14 @@ def bars(level):
 
 
 def course_block(course, icon):
-    name, price = course["name"], price_of(course)
+    name = course["name"]
     joined = [re.sub(r" (\d)$", "\u00a0\\1", x) for x in name]
     topics = "".join(mark("li", x) for x in course["topics"])
-    ask = whatsapp("join", name, price) if course["price"] else whatsapp("ask", name)
-    ask_class = "" if course["price"] else ' class="ask"'
+    ask = whatsapp("ask", name)
     link = lambda kind, target, label: f'<a class="btn {kind}" target="_blank" rel="noopener" {target}>{icon}{mark("span", label)}</a>'
     return (
         f'<details id="course-{course["code"]}"><summary><b>{bars(course.get("level"))}{mark("span", joined)}</b>{mark("span", course["who"])}'
-        f'{mark("strong", price, ask_class)}<i></i></summary>'
+        f'<i></i></summary>'
         f'<div class="body"><div class="more"><ul>{topics}</ul><div class="go">'
         f'{link("deep", ask, TEXT["labels"]["mine"])}{link("line", whatsapp("firm", name), TEXT["labels"]["firm"])}</div></div></div></details>'
     )
