@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "imostafamahmoud.vercel.app"
+        }
+      ],
+      "destination": "https://www.ldsolutions.win/:path*",
+      "permanent": false
+    },
+    {
       "source": "/portfolio",
       "destination": "/about",
       "permanent": false
