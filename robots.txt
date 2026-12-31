@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imostafamahmoud.vercel.app/sitemap.xml
+Sitemap: https://www.ldsolutions.win/sitemap.xml
