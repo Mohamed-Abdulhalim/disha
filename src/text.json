@@ -4,15 +4,15 @@
     "description": ["Practical ideas on training teams, customer service and using AI at work. You can try them tomorrow.", "أفكار عملية عن تدريب الفرق، وخدمة العملاء، واستخدام الـAI في الشغل، تقدر تجربها من بكرة."],
     "more": ["More articles", "مقالات تانية"],
     "updated": ["Last updated:", "آخر تعديل:"],
-    "story": ["Place for Mostafa’s story:", "مكان حكاية مصطفى:"]
+    "story": ["Place for the trainer’s story:", "مكان حكاية المدرب:"]
   },
   "whatsapp": "201557287432",
   "messages": {
-    "hi": ["Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ", "أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: "],
-    "org": ["Hi Mostafa, I would like a proposal.\nCompany: \nWhat we need (sessions, content, SOPs or a full solution): \nNumber of people: ", "أهلاً مصطفى، محتاجين عرض.\nالشركة: \nمحتاجين إيه (سيشنز أو محتوى أو SOPs أو حل كامل): \nعدد الموظفين: "],
-    "ai": ["Hi Mostafa, I would like AI training for our managers and supervisors.\nCompany: \nNumber of managers: \nThe work that takes most of their time: ", "أهلاً مصطفى، عايزين تدريب على الـAI للمديرين والمشرفين عندنا.\nالشركة: \nعدد المديرين: \nأكتر شغل بياخد وقتهم: "],
-    "team": ["Hi Mostafa, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ", "أهلاً مصطفى، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: "],
-    "mex": ["Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "]
+    "hi": ["Hi, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ", "أهلاً، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: "],
+    "org": ["Hi, I would like a proposal.\nCompany: \nWhat we need (sessions, content, SOPs or a full solution): \nNumber of people: ", "أهلاً، محتاجين عرض.\nالشركة: \nمحتاجين إيه (سيشنز أو محتوى أو SOPs أو حل كامل): \nعدد الموظفين: "],
+    "ai": ["Hi, I would like AI training for our managers and supervisors.\nCompany: \nNumber of managers: \nThe work that takes most of their time: ", "أهلاً، عايزين تدريب على الـAI للمديرين والمشرفين عندنا.\nالشركة: \nعدد المديرين: \nأكتر شغل بياخد وقتهم: "],
+    "team": ["Hi, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ", "أهلاً، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: "],
+    "mex": ["Hi, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "]
   },
   "labels": {
     "mine": ["Join on my own", "أنضم لوحدي"],

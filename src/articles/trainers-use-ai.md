@@ -49,7 +49,7 @@ Trainees’ names and scores, customers’ details and internal documents don’
 4. **Does the time work?** Try the activity yourself with a timer. A plan that says ten minutes may need twenty.
 5. **Is there an answer key you agree with?** Solve the quiz yourself before you use it.
 
-[story] A session Mostafa prepared with AI: what he asked for, what he changed, and how it went with the trainees.
+[story] A session the trainer prepared with AI: what he asked for, what he changed, and how it went with the trainees.
 
 ## Try it on your next session
 
@@ -101,7 +101,7 @@ course_text: كورس للي عايز يصمم تدريبه بنفسه، من ه
 4. **الوقت مظبوط؟** جرب النشاط بنفسك بالتايمر. اللي مكتوب عشر دقايق ممكن ياخد عشرين.
 5. **موافق على الإجابات؟** حل الاختبار بنفسك قبل ما تستخدمه.
 
-[story] سيشن مصطفى حضّرها بالـAI: طلب إيه، وغيّر إيه، ومشيت إزاي مع المتدربين.
+[story] سيشن المدرب حضّرها بالـAI: طلب إيه، وغيّر إيه، ومشيت إزاي مع المتدربين.
 
 ## جرّبها في السيشن الجاية
 

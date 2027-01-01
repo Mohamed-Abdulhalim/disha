@@ -42,7 +42,7 @@ Rereading and highlighting were among the least useful. So sending the slides af
 
 The whole plan takes less than an hour, and it does more for the training than an extra day in the classroom.
 
-[story] What Mostafa does after a training, and what changed when he started doing it.
+[story] What the trainer does after a training, and what changed when he started doing it.
 
 ## Their manager is half the story
 
@@ -91,7 +91,7 @@ course_text: كورس للخبراء والمشرفين اللي بيعلموا 
 
 الخطة دي كلها أقل من ساعة، وبتخدم التدريب أكتر من يوم زيادة في القاعة.
 
-[story] إيه اللي مصطفى بيعمله بعد التدريب، وإيه اللي اتغير لما بدأ يعمله.
+[story] إيه اللي المدرب بيعمله بعد التدريب، وإيه اللي اتغير لما بدأ يعمله.
 
 ## المدير المباشر هو نص الحكاية
 

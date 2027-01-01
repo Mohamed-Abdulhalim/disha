@@ -20,7 +20,7 @@ PAGES = {"home": "/", "about": "/about", "check": "/check", "request": "/request
 IN_SEARCH = ["home", "about"]
 ARTICLES = "/articles"
 LANGUAGES = ["en", "ar"]
-NAME = ["Mostafa Mahmoud", "مصطفى محمود"]
+NAME = ["L&D Solutions", "L&D Solutions"]
 MONTHS = "January February March April May June July August September October November December".split()
 AR_MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(/?)>""")
@@ -254,7 +254,7 @@ def article_page(template, text, path, kind, arabic, paired, data="", **parts):
     footer = (SRC / "footer.html").read_text(encoding="utf-8").strip()
     parts = {
         "title": esc(text["title"]), "description": esc(text["description"]), "url": ADDRESS + address(path, arabic), "site": ADDRESS,
-        "name": NAME[arabic], "kind": kind, "data": data, "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
+        "name": esc(NAME[arabic]), "kind": kind, "data": data, "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
         "languages": "\n" + language_tags(path) if paired else "", "current": "page" if path == ARTICLES else "true",
         "switch": address(path if paired else ARTICLES if written(1 - arabic) else "/", 1 - arabic), "articles_footer": articles_footer(), **parts,
     }
@@ -272,7 +272,7 @@ def article_data(article, arabic):
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": text["title"], "description": text["description"],
         "inLanguage": LANGUAGES[arabic], "mainEntityOfPage": ADDRESS + address(article["path"], arabic),
         "datePublished": article["published"] + zone, "dateModified": article["date"] + zone,
-        "author": {"@type": "Person", "name": NAME[arabic], "url": ADDRESS + address("/about", arabic)},
+        "author": {"@type": "Organization", "name": NAME[arabic], "url": ADDRESS + address("/about", arabic)},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 

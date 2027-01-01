@@ -55,7 +55,7 @@ If they ask you about an angry customer, answer in a clear order:
 3. **Say what you’ll do now,** one clear step.
 4. **Get back to them when you said you would,** even if there’s no solution yet.
 
-[story] The mistake Mostafa sees most in new people, and someone who started from zero and made it.
+[story] The mistake the trainer sees most in new people, and someone who started from zero and made it.
 
 ## Mistakes that cost you the job
 
@@ -123,7 +123,7 @@ course_text: كورس لأي حد بيتعامل مع ناس: تسمع كويس�
 3. **قول هتعمل إيه دلوقتي،** خطوة واحدة واضحة.
 4. **ارجعله في الميعاد** اللي قلته، حتى لو لسه مفيش حل.
 
-[story] أكتر غلطة مصطفى شافها في الناس الجديدة، وحد بدأ من الصفر ونجح.
+[story] أكتر غلطة المدرب شافها في الناس الجديدة، وحد بدأ من الصفر ونجح.
 
 ## غلطات بتضيع الفرصة
 

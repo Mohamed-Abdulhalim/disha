@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-ar="اتأكد من شهادة">Check a certificate</title>
-<meta name="claude:search" content="Certificate check page for Mostafa Mahmoud's training courses. A person enters the ID printed on a certificate and sees the name, course, date and hours it was issued for. English and Arabic, in deep teal with apricot.">
+<meta name="claude:search" content="Certificate check page for L&amp;D Solutions training courses. A person enters the ID printed on a certificate and sees the name, course, date and hours it was issued for. English and Arabic, in deep teal with apricot.">
 <meta name="description" content="Enter a certificate ID to see who earned it, for which course and when." data-ar-content="اكتب رقم الشهادة وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05161a">
@@ -53,19 +53,19 @@ form button:hover{background:#ffd0ad}
 </style>
 </head>
 <body>
-<header><div><a href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>{{switch}}</div></header>
+<header><div><a href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="L&amp;D Solutions">L&amp;D Solutions</span></a>{{switch}}</div></header>
 <main>
 <h1 data-ar="اتأكد من شهادة">Check a certificate</h1>
 <p data-ar="كل شهادة بديها ليها رقم خاص بيها. اكتبه وهتعرف مين أخدها، وفي أنهي كورس، وإمتى.">Every certificate I give has its own ID. Enter it to see who earned it, for which course and when.</p>
-<form id="form"><label for="code"><span data-ar="رقم الشهادة">Certificate ID</span><input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MM-CS-0000-0000" maxlength="24"></label><button data-ar="اتأكد">Check</button></form>
+<form id="form"><label for="code"><span data-ar="رقم الشهادة">Certificate ID</span><input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LD-CS-0000-0000" maxlength="24"></label><button data-ar="اتأكد">Check</button></form>
 <div id="out" aria-live="polite"></div>
 </main>
 {{footer}}
 <script>
 {
 const T={
-  en:{wait:'Checking…',empty:'Enter the ID printed on the certificate.',none:'No certificate has this ID. Check the letters and numbers, or ',ask:'ask me on WhatsApp',fail:'The check could not load. Check your connection and try again.',achievement:'Valid certificate of achievement',attendance:'Valid certificate of attendance',course:'Course',date:'Completed',hours:'Training time',h:n=>n===1?'1 hour':n+' hours',format:'Format',online:'Online',person:'In person',both:'Online and in person',id:'Certificate ID',hi:'Hi Mostafa, I would like to check a certificate. ID: '},
-  ar:{wait:'بنتأكد…',empty:'اكتب الرقم المطبوع على الشهادة.',none:'مفيش شهادة بالرقم ده. راجع الحروف والأرقام، أو ',ask:'اسألني على واتساب',fail:'الصفحة مقدرتش تتأكد دلوقتي. راجع الإنترنت وجرب تاني.',achievement:'شهادة إنجاز صحيحة',attendance:'شهادة حضور صحيحة',course:'الكورس',date:'تاريخ الإتمام',hours:'مدة التدريب',h:n=>n===1?'ساعة واحدة':n===2?'ساعتين':n+(n>2&&n<11?' ساعات':' ساعة'),format:'طريقة التدريب',online:'أونلاين',person:'حضوري',both:'أونلاين وحضوري',id:'رقم الشهادة',hi:'أهلاً مصطفى، عايز أتأكد من شهادة. رقمها: '}
+  en:{wait:'Checking…',empty:'Enter the ID printed on the certificate.',none:'No certificate has this ID. Check the letters and numbers, or ',ask:'ask me on WhatsApp',fail:'The check could not load. Check your connection and try again.',achievement:'Valid certificate of achievement',attendance:'Valid certificate of attendance',course:'Course',date:'Completed',hours:'Training time',h:n=>n===1?'1 hour':n+' hours',format:'Format',online:'Online',person:'In person',both:'Online and in person',id:'Certificate ID',hi:'Hi, I would like to check a certificate. ID: '},
+  ar:{wait:'بنتأكد…',empty:'اكتب الرقم المطبوع على الشهادة.',none:'مفيش شهادة بالرقم ده. راجع الحروف والأرقام، أو ',ask:'اسألني على واتساب',fail:'الصفحة مقدرتش تتأكد دلوقتي. راجع الإنترنت وجرب تاني.',achievement:'شهادة إنجاز صحيحة',attendance:'شهادة حضور صحيحة',course:'الكورس',date:'تاريخ الإتمام',hours:'مدة التدريب',h:n=>n===1?'ساعة واحدة':n===2?'ساعتين':n+(n>2&&n<11?' ساعات':' ساعة'),format:'طريقة التدريب',online:'أونلاين',person:'حضوري',both:'أونلاين وحضوري',id:'رقم الشهادة',hi:'أهلاً، عايز أتأكد من شهادة. رقمها: '}
 };
 const COURSES={CS:['Communication Skills','مهارات التواصل'],TNA:['Training Needs Analysis','تحليل الاحتياجات التدريبية'],LA:['Learning Associate Level','مستوى Learning Associate'],LS1:['Learning Specialist 1','مستوى Learning Specialist 1'],LS2:['Learning Specialist 2','مستوى Learning Specialist 2'],LS3:['Learning Specialist 3','مستوى Learning Specialist 3'],TTT:['Train the Trainer (TTT)','تدريب المدربين (TTT)'],TOT:['Training of Trainers (TOT)','إعداد مدربي المدربين (TOT)'],PM:['Performance Management','إدارة الأداء'],ID:['Instructional Design','التصميم التعليمي']};
 const $=i=>document.getElementById(i),enc=new TextEncoder(),out=$('out'),box=$('code');
