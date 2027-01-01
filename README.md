@@ -1,6 +1,6 @@
 # Mostafa Mahmoud's website
 
-Static pages in English and Arabic. Each language has its own address: `/` and `/ar`, `/about` and `/ar/about`, `/articles` and `/ar/articles`, `/check` and `/ar/check`.
+Static pages in English and Arabic. Each language has its own address: `/` and `/ar`, `/about` and `/ar/about`, `/articles` and `/ar/articles`, `/check` and `/ar/check`, `/request` and `/ar/request`.
 
 ## Changing the site
 
@@ -13,6 +13,12 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 - `site.json`: the site's address.
 
 `src/about.html` is written by `build_page.py`, which is kept outside this repo.
+
+## Requests
+
+Every "ask" button opens `/request` with the right form and choice filled in. `src/request.json` holds the questions and answers, always as `[English, Arabic]`, and `src/request.html` is the page. In a page, `data-ask="company"` on a link opens that form.
+
+`requests.gs` runs in Mostafa's Google account. It adds each request to a Google Sheet and emails him. Its web address goes in `requests` in `site.json`. While that is empty, the form is a test copy that sends nothing, so never publish it empty.
 
 ## Visitor emails
 

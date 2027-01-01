@@ -11,9 +11,12 @@ from urllib.parse import quote, urlparse
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 PREVIEW = sys.argv[1:] == ["preview"]
-ADDRESS = json.loads((HERE / "site.json").read_text(encoding="utf-8"))["address"].rstrip("/")
+SITE = json.loads((HERE / "site.json").read_text(encoding="utf-8"))
+ADDRESS = SITE["address"].rstrip("/")
 TEXT = json.loads((SRC / "text.json").read_text(encoding="utf-8"))
-PAGES = {"home": "/", "about": "/about", "check": "/check"}
+REQUEST = json.loads((SRC / "request.json").read_text(encoding="utf-8"))
+TOPICS = {}
+PAGES = {"home": "/", "about": "/about", "check": "/check", "request": "/request"}
 IN_SEARCH = ["home", "about"]
 ARTICLES = "/articles"
 LANGUAGES = ["en", "ar"]
@@ -79,6 +82,82 @@ def whatsapp(name, course=("", "")):
     return f'href="{links[0]}" data-ar-href="{links[1]}"'
 
 
+def topic_key(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def request(kind, name=None, choice=None):
+    path = f"/request?for={kind}"
+    if name == "other":
+        path += "&topic=other"
+    elif name:
+        key = topic_key(name[0])
+        known = TOPICS.get(key, [None] * 3)
+        TOPICS[key] = [*name, choice if choice is not None else known[2]]
+        path += f"&topic={key}"
+    return f'href="{esc(path)}" data-ar-href="{esc(ar_path(path))}"'
+
+
+def choices(field, kind):
+    box = "checkbox" if field["type"] == "many" else "radio"
+    return "".join(
+        f'<label><input type="{box}" name="{field["name"]}" value="{esc(x[0])}">{mark("span", x)}</label>' for x in field["options"]
+    )
+
+
+def course_options():
+    options = [mark("option", ("Choose a course", "اختار كورس"), ' value=""')]
+    groups = [(x["title"], [c["name"] for c in x["courses"]]) for x in TEXT["groups"]] + [(x["title"], x["topics"]) for x in TEXT["tracks"]]
+    for title, names in groups:
+        inside = "".join(mark("option", x, f' value="{topic_key(x[0])}"') for x in names)
+        options.append(f'<optgroup label="{esc(title[0])}" data-ar-label="{esc(title[1])}">{inside}</optgroup>')
+    options.append(mark("option", ("A course that isn’t listed", "كورس مش موجود هنا"), ' value="other"'))
+    return "".join(options)
+
+
+def request_field(field, kind):
+    field = REQUEST["when"] if field == "when" else field
+    need = " data-required" if field.get("required") else ""
+    note = "" if need else f' {mark("small", ("(optional)", "(اختياري)"))}'
+    start = f'data-field="{field["name"]}" data-type="{field["type"]}"{need}'
+    label = mark("span", field["label"]) + note
+    if field["type"] in ("one", "many"):
+        if field["type"] == "many" and need:
+            label += " " + mark("small", ("(choose all that apply)", "(ممكن تختار أكتر من واحدة)"))
+        return f'<fieldset {start}><legend>{label}</legend><div class="opts">{choices(field, kind)}</div></fieldset>'
+    if field["type"] == "course":
+        which = mark("label", ("Which topic?", "موضوع إيه؟"), ' for="f-which"')
+        return (
+            f'<div class="field" {start}><label for="course">{label}</label><select id="course" name="course">{course_options()}</select></div>'
+            f'<div class="field" data-field="which" id="which" hidden>{which}<input type="text" id="f-which" name="which" maxlength="200"></div>'
+        )
+    name = f'f-{kind}-{field["name"]}'
+    return f'<div class="field" {start}><label for="{name}">{label}</label><textarea id="{name}" name="{field["name"]}" maxlength="3000" dir="auto"></textarea></div>'
+
+
+def request_form():
+    kinds = "".join(
+        f'<label><input type="radio" name="kind" value="{k}"{" checked" if k == "company" else ""}>{mark("span", x["label"])}</label>' for k, x in REQUEST["kinds"].items()
+    )
+    parts = [f'<fieldset class="kinds">{mark("legend", ("What is it about?", "الطلب عن إيه؟"))}<div class="opts">{kinds}</div></fieldset>']
+    parts.append(f'<div class="about" id="about" hidden><div>{mark("small", ("You asked about", "سألت عن"))}<b id="about-name"></b></div>{mark("button", ("Remove", "شيله"), " type=\"button\" id=\"about-off\"")}</div>')
+    for kind, text in REQUEST["kinds"].items():
+        fields = "\n".join(request_field(x, kind) for x in REQUEST["fields"][kind])
+        parts.append(f'<div data-kind="{kind}"{"" if kind == "company" else " hidden"}>{mark("p", text["intro"], " class=\"intro\"")}\n{fields}\n</div>')
+    return "\n".join(parts)
+
+
+def request_chat():
+    return "".join(
+        mark("a", ("Prefer WhatsApp? Message me there", "تفضل واتساب؟ ابعتلي هناك"), f' data-chat="{kind}"{"" if kind == "company" else " hidden"} target="_blank" rel="noopener" {whatsapp(x["whatsapp"])}')
+        for kind, x in REQUEST["kinds"].items()
+    )
+
+
+def script(value):
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
+
+
 def bars(level):
     if not level:
         return ""
@@ -93,13 +172,13 @@ def course_block(course, icon):
     name = course["name"]
     joined = [re.sub(r" (\d)$", "\u00a0\\1", x) for x in name]
     topics = "".join(mark("li", x) for x in course["topics"])
-    ask = whatsapp("ask", name)
-    link = lambda kind, target, label: f'<a class="btn {kind}" target="_blank" rel="noopener" {target}>{icon}{mark("span", label)}</a>'
+    ask = request("course", name)
+    link = lambda kind, target, label: f'<a class="btn {kind}" {target}>{icon}{mark("span", label)}</a>'
     return (
         f'<details id="course-{course["code"]}"><summary><b>{bars(course.get("level"))}{mark("span", joined)}</b>{mark("span", course["who"])}'
         f'<i></i></summary>'
         f'<div class="body"><div class="more"><ul>{topics}</ul><div class="go">'
-        f'{link("deep", ask, TEXT["labels"]["mine"])}{link("line", whatsapp("firm", name), TEXT["labels"]["firm"])}</div></div></div></details>'
+        f'{link("deep", ask, TEXT["labels"]["mine"])}{link("line", request("company", name), TEXT["labels"]["firm"])}</div></div></div></details>'
     )
 
 
@@ -117,7 +196,7 @@ def tracks():
     for track in TEXT["tracks"]:
         n = len(track["topics"])
         count = (f"{n} topics", f"{str(n).translate(digits)} {'موضوع' if n > 10 else 'مواضيع'}")
-        items = "".join("<li>" + mark("a", x, f' target="_blank" rel="noopener" {whatsapp("ask", x)}') + "</li>" for x in track["topics"])
+        items = "".join("<li>" + mark("a", x, f' {request("course", x)}') + "</li>" for x in track["topics"])
         blocks.append(f'<details><summary>{mark("b", track["title"])}{mark("span", count)}<i></i></summary><div class="body"><ul>{items}</ul></div></details>')
     return "\n".join(blocks)
 
@@ -208,7 +287,7 @@ def write_article(article, arabic):
     return article_page(
         "article.html", text, article["path"], "article", arabic, "en" in article and "ar" in article, article_data(article, arabic), dates=dates,
         body=article_body(text["body"], arabic), course=esc(text["course"]), course_text=esc(text["course_text"]),
-        course_link=esc(article["course_link"]), ask=whatsapp("article", (text["title"], text["title"])), more=more,
+        course_link=esc(article["course_link"]), ask=request("other", [article.get(x, text)["title"] for x in LANGUAGES]), more=more,
     )
 
 
@@ -293,6 +372,11 @@ def fill(name):
         "articles_nav": articles_nav,
         "articles_footer": articles_footer,
         "qr": qr,
+        "request": request_form,
+        "request_chat": request_chat,
+        "request_to": lambda: script(SITE.get("requests", "")),
+        "request_topics": lambda: script(TOPICS),
+        "request_phone": lambda: TEXT["whatsapp"],
         "host": lambda: urlparse(ADDRESS).netloc,
         "address": lambda: address_tags(path),
         "share": lambda: share_tags(path),
@@ -311,8 +395,8 @@ def translate_tag(tag, arabic):
     if name == "a" and "data-ar-href" not in have and re.split(r"[#?]", have.get("href") or "")[0] in (*PAGES.values(), ARTICLES):
         pairs.append(["data-ar-href", ar_path(have["href"])])
         have = dict(pairs)
-    if "data-wa" in have or "data-topic" in have:
-        raise SystemExit(f"Unresolved WhatsApp link in {name}")
+    if "data-ask" in have or "data-topic" in have:
+        raise SystemExit(f"Unresolved request link in {name}")
     other = {k.removeprefix("data-ar-"): v for k, v in pairs if k.startswith("data-ar-")}
     result = []
     for key, value in pairs:
@@ -325,11 +409,12 @@ def translate_tag(tag, arabic):
     return f"<{name}{''.join(' ' + x for x in result)}{closing}>"
 
 
-def resolve_whatsapp(page):
-    page = re.sub(r'data-wa="(\w+)"', lambda m: whatsapp(m.group(1)), page)
+def resolve_requests(page):
+    page = re.sub(r'data-ask="(\w+)(:other)?"', lambda m: request(m.group(1), m.group(2) and "other"), page)
+    count = iter(range(99))
 
     def topic(m):
-        return m.group().replace("data-topic", whatsapp("firm", (html.unescape(m.group(2)), html.unescape(m.group(1)))))
+        return m.group().replace("data-topic", request("ai", (html.unescape(m.group(2)), html.unescape(m.group(1))), next(count)))
 
     return re.sub(r'<a data-topic [^>]*data-ar="([^"]*)">([^<]*)</a>', topic, page)
 
@@ -370,7 +455,7 @@ def build(out):
             old.unlink(missing_ok=True)
     files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "check": ("check.html", "ar/check.html")}
     for name, targets in files.items():
-        page = resolve_whatsapp(fill(name))
+        page = resolve_requests(fill(name))
         for arabic, target in enumerate(targets):
             write(out, target, translate(page, bool(arabic)))
     rows = [(ADDRESS + x, "") for name in IN_SEARCH for x in (PAGES[name], ar_path(PAGES[name]))]
@@ -381,10 +466,15 @@ def build(out):
         for article in written(arabic):
             write(out, address(article["path"], arabic)[1:] + ".html", write_article(article, arabic))
             rows.append((ADDRESS + address(article["path"], arabic), article["date"]))
+    page = fill("request")
+    for arabic, target in enumerate(("request.html", "ar/request.html")):
+        write(out, target, translate(page, bool(arabic)))
     rows = "".join(f"  <url><loc>{x}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for x, d in rows)
     write(out, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
     write(out, "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADDRESS}/sitemap.xml\n")
     print(f"Built for {ADDRESS} with {len(SHOWN)} articles")
+    if not SITE.get("requests"):
+        print("The request form is a test copy: add \"requests\" to site.json before publishing.")
 
 
 class Preview(SimpleHTTPRequestHandler):

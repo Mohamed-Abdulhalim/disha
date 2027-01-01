@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement, link = document.getElementById('lang'), sweep = document.getElementById('sweep');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const names = ['href', 'hreflang', 'lang', 'content', 'alt', 'aria-label'];
+  const names = ['href', 'hreflang', 'lang', 'content', 'alt', 'aria-label', 'label'];
   const wanted = () => /^\/ar(\/|$)/.test(location.pathname) ? 'ar' : 'en';
   const keep = () => { if (location.search) link.search = location.search; };
   const turn = () => {
