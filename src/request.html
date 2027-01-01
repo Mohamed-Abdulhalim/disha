@@ -92,14 +92,7 @@ select{padding-inline-end:10px}
 <div class="field" data-field="company"><label for="f-company"><span data-ar="الشركة">Company</span> <small id="company-note" data-ar="(اختياري)">(optional)</small></label><input type="text" id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
 <div class="field" data-field="job"><label for="f-job"><span data-ar="وظيفتك">Your job title</span> <small data-ar="(اختياري)">(optional)</small></label><input type="text" id="f-job" name="job" autocomplete="organization-title" maxlength="120"></div>
 </div>
-<fieldset data-field="reply"><legend data-ar="تحب نرد عليك إزاي؟">How should we reply?</legend><div class="opts">
-<label><input type="radio" name="reply" value="WhatsApp" checked><span data-ar="واتساب">WhatsApp</span></label>
-<label><input type="radio" name="reply" value="Phone call"><span data-ar="مكالمة">Phone call</span></label>
-<label><input type="radio" name="reply" value="Email"><span data-ar="إيميل">Email</span></label></div></fieldset>
-<div class="pair">
-<div class="field" data-field="phone"><label for="f-phone"><span data-ar="رقم الموبايل">Mobile number</span> <small id="phone-note" data-ar="(اختياري)" hidden>(optional)</small></label><input type="tel" id="f-phone" name="phone" autocomplete="tel" dir="ltr" maxlength="40"></div>
-<div class="field" data-field="email"><label for="f-email"><span data-ar="الإيميل">Email</span> <small id="email-note" data-ar="(اختياري)">(optional)</small></label><input type="email" id="f-email" name="email" autocomplete="email" dir="ltr" maxlength="160"></div>
-</div>
+<div class="field" data-field="email"><label for="f-email" data-ar="الإيميل">Email</label><input type="email" id="f-email" name="email" autocomplete="email" dir="ltr" maxlength="160" required></div>
 </div>
 <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="send" id="send" data-ar="ابعت الطلب">Send my request</button>
@@ -114,8 +107,8 @@ select{padding-inline-end:10px}
 {
 const SEND={{request_to}},TOPICS={{request_topics}};
 const T={
- en:{pick:'Choose at least one.',one:'Choose one.',course:'Choose a course.',which:'Write the topic you want.',text:'Write a few words here.',name:'Write your name.',company:'Write your company’s name.',phone:'Write a full mobile number we can reach.',email:'Write a full email address, such as name@example.com.',sending:'Sending…',failed:'Your request didn’t go through. Your answers are still here, so please try again in a few minutes.',thanks:n=>`Thank you, ${n}. Your request reached us.`,by:{WhatsApp:'We’ll reply on WhatsApp within one working day.','Phone call':'We’ll call you within one working day.',Email:'We’ll reply by email within one working day.'},test:'Test copy: nothing was sent. This is what the visitor will see.',home:'Back to the home page',sum:'What you sent',kind:'Request',topic:'About',you:{name:'Name',company:'Company',job:'Job title',reply:'Reply by',phone:'Mobile',email:'Email',which:'Topic'}},
- ar:{pick:'اختار حاجة واحدة على الأقل.',one:'اختار واحدة.',course:'اختار كورس.',which:'اكتب الموضوع اللي عايزه.',text:'اكتب كلمتين هنا.',name:'اكتب اسمك.',company:'اكتب اسم الشركة.',phone:'اكتب رقم موبايل كامل نقدر نوصلك عليه.',email:'اكتب إيميل كامل، زي name@example.com.',sending:'بيتبعت…',failed:'الطلب موصلش. إجاباتك لسه موجودة، جرب تاني بعد كام دقيقة.',thanks:n=>`شكراً يا ${n}. طلبك وصلنا.`,by:{WhatsApp:'هنرد عليك على واتساب خلال يوم عمل.','Phone call':'هنكلمك خلال يوم عمل.',Email:'هنرد عليك بالإيميل خلال يوم عمل.'},test:'نسخة تجربة: مفيش حاجة اتبعتت. ده اللي الزائر هيشوفه.',home:'ارجع للصفحة الرئيسية',sum:'اللي بعته',kind:'الطلب',topic:'عن',you:{name:'الاسم',company:'الشركة',job:'الوظيفة',reply:'الرد عن طريق',phone:'الموبايل',email:'الإيميل',which:'الموضوع'}}
+ en:{pick:'Choose at least one.',one:'Choose one.',course:'Choose a course.',which:'Write the topic you want.',text:'Write a few words here.',name:'Write your name.',company:'Write your company’s name.',email:'Write a full email address, such as name@example.com.',sending:'Sending…',failed:'Your request didn’t go through. Your answers are still here, so please try again in a few minutes.',thanks:n=>`Thank you, ${n}. Your request reached us.`,by:'We’ll reply by email within one working day.',test:'Test copy: nothing was sent. This is what the visitor will see.',home:'Back to the home page',sum:'What you sent',kind:'Request',topic:'About',you:{name:'Name',company:'Company',job:'Job title',email:'Email',which:'Topic'}},
+ ar:{pick:'اختار حاجة واحدة على الأقل.',one:'اختار واحدة.',course:'اختار كورس.',which:'اكتب الموضوع اللي عايزه.',text:'اكتب كلمتين هنا.',name:'اكتب اسمك.',company:'اكتب اسم الشركة.',email:'اكتب إيميل كامل، زي name@example.com.',sending:'بيتبعت…',failed:'الطلب موصلش. إجاباتك لسه موجودة، جرب تاني بعد كام دقيقة.',thanks:n=>`شكراً يا ${n}. طلبك وصلنا.`,by:'هنرد عليك بالإيميل خلال يوم عمل.',test:'نسخة تجربة: مفيش حاجة اتبعتت. ده اللي الزائر هيشوفه.',home:'ارجع للصفحة الرئيسية',sum:'اللي بعته',kind:'الطلب',topic:'عن',you:{name:'الاسم',company:'الشركة',job:'الوظيفة',email:'الإيميل',which:'الموضوع'}}
 };
 const $=i=>document.getElementById(i),form=$('form'),all=(q,r=document)=>[...r.querySelectorAll(q)];
 const ar=()=>document.documentElement.lang==='ar',w=()=>T[ar()?'ar':'en'],query=new URLSearchParams(location.search),began=Date.now();
@@ -123,14 +116,11 @@ const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;
 let topic=query.get('topic')||'',sent=null;
 const kind=()=>form.elements.kind.value;
 const part=()=>document.querySelector(`[data-kind="${kind()}"]`);
-const reply=()=>form.elements.reply.value;
-const western=x=>x.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const show=()=>{
   for(const p of all('[data-kind]')){p.hidden=p.dataset.kind!==kind();for(const i of all('input,select,textarea',p))i.disabled=p.hidden}
   const firm=kind()==='company'||kind()==='ai';
   $('work').hidden=kind()==='course';for(const i of all('input',$('work')))i.disabled=$('work').hidden;
   $('company-note').hidden=firm;
-  $('phone-note').hidden=reply()!=='Email';$('email-note').hidden=reply()==='Email';
   const c=$('course'),named=TOPICS[topic];
   $('which').hidden=c.value!=='other';$('f-which').disabled=$('which').hidden||kind()!=='course';
   $('about').hidden=!named||kind()==='course'||kind()==='ai';
@@ -153,9 +143,8 @@ const check=()=>{
   if(!$('f-which').disabled&&!$('f-which').value.trim())bad.push(wrong('which','which'));
   if(!v('name'))bad.push(wrong('name','name'));
   if(['company','ai'].includes(kind())&&!v('company'))bad.push(wrong('company','company'));
-  const phone=western(v('phone')),n=phone.replace(/\D/g,'').length,mail=v('email');
-  if((reply()!=='Email'||phone)&&(n<8||n>15))bad.push(wrong('phone','phone'));
-  if((reply()==='Email'||mail)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(wrong('email','email'));
+  const mail=v('email');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(wrong('email','email'));
   return bad;
 };
 const collect=()=>{
@@ -173,9 +162,9 @@ const collect=()=>{
     if(on.length)add(n,both(l),on.map(x=>x[0]).join(', '),[0,1].map(j=>on.map(x=>x[1][j]).join(j?'، ':', ')));
     const t=b.querySelector('textarea');if(t&&t.value.trim())add(n,both(l),t.value.trim(),[t.value.trim(),t.value.trim()]);
   }
-  for(const n of ['name','company','job','reply','phone','email']){
+  for(const n of ['name','company','job','email']){
     const i=form.elements[n];if(i.disabled||(i.length===undefined&&!i.value.trim()))continue;
-    const x=n==='reply'?reply():n==='phone'?western(i.value.trim()):i.value.trim();add(n,null,x,n==='reply'?both(form.querySelector('[name=reply]:checked').nextElementSibling):[x,x]);
+    const x=i.value.trim();add(n,null,x,[x,x]);
   }
   return {rows,data};
 };
@@ -186,13 +175,12 @@ const finish=()=>{
   const d=$('done'),h=el('h2',w().thanks(sent.data.name));h.tabIndex=-1;d.replaceChildren();
   if(!SEND)d.append(el('p',w().test,'test'));
   const list=el('dl');list.setAttribute('aria-label',w().sum);
-  for(const r of sent.rows){const x=el('div'),v=el('dd',r[2][ar()?1:0]);if(['phone','email'].includes(r[0])){const b=el('bdi',v.textContent);b.dir='ltr';v.replaceChildren(b)}else v.dir='auto';v.style.textAlign='start';x.append(el('dt',title(r)),v);list.append(x)}
+  for(const r of sent.rows){const x=el('div'),v=el('dd',r[2][ar()?1:0]);if(r[0]==='email'){const b=el('bdi',v.textContent);b.dir='ltr';v.replaceChildren(b)}else v.dir='auto';v.style.textAlign='start';x.append(el('dt',title(r)),v);list.append(x)}
   const p=el('p'),a=el('a',w().home);a.href=ar()?'/ar':'/';p.append(a);p.style.marginTop='24px';
-  d.append(h,el('p',w().by[sent.data.reply]),list,p);form.hidden=true;d.hidden=false;
+  d.append(h,el('p',w().by),list,p);form.hidden=true;d.hidden=false;
 };
 form.addEventListener('change',e=>{
-  if(e.target.name==='kind'||e.target.name==='reply'||e.target.id==='course')show();
-  if(e.target.name==='reply')for(const n of ['phone','email'])clear(form.querySelector(`.you [data-field="${n}"]`));
+  if(e.target.name==='kind'||e.target.id==='course')show();
 });
 form.addEventListener('input',e=>{const b=e.target.closest('[data-field]');if(b)clear(b)});
 $('about-off').addEventListener('click',()=>{topic='';show();part().querySelector('input,textarea')?.focus()});
@@ -203,7 +191,7 @@ form.addEventListener('submit',async e=>{
   b.disabled=true;b.textContent=w().sending;
   try{
     if(SEND){
-      const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...data,site:ar()?'Arabic':'English',website:form.elements.website.value,seconds:Math.round((Date.now()-began)/1000)}),signal:AbortSignal.timeout(30000)});
+      const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...data,reply:'Email',site:ar()?'Arabic':'English',website:form.elements.website.value,seconds:Math.round((Date.now()-began)/1000)}),signal:AbortSignal.timeout(30000)});
       if(!r.ok||!(await r.json()).ok)throw 0;
     }
     sent={rows,data};finish();scrollTo({top:0});$('done').querySelector('h2').focus({preventScroll:true});
