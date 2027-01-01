@@ -85,15 +85,15 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 <div id="sweep" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="in">
 <a class="me" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="مصطفى محمود">Mostafa Mahmoud</span></a>
-<nav><a href="#companies" data-ar="للشركات">Companies</a><a href="#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="#teams" data-ar="للفرق">Teams</a><a href="#courses" data-ar="للأفراد">Individuals</a>{{articles_nav}}<a href="/about" data-ar="عني">About me</a></nav>
+<nav><a href="#ai" data-ar="الـAI للمديرين">AI for managers</a><a href="#companies" data-ar="خدمات تانية">Other services</a>{{articles_nav}}<a href="/about" data-ar="عني">About me</a></nav>
 {{switch}}
-<a class="btn ask" data-ask="company"><span data-ar="اطلب عرض">Request a proposal</span></a>
+<a class="btn ask" data-ask="ai"><span data-ar="درّب مديريني على الـAI">Train my managers on AI</span></a>
 </div></header>
 
 <style>
 .show{position:relative;background:var(--night)}
 .pin>canvas{display:none}
-.live .show{height:360svh}
+.live .show{height:280svh}
 .live .pin{position:sticky;top:68px;height:calc(100svh - 68px);min-height:520px;overflow:hidden;background:#05161a;color:#fff}
 .live .pin>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .live.lit .pin>canvas{opacity:1}
@@ -102,7 +102,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .live .stage .cur{width:50.2%;border-radius:0;animation:none;z-index:-1;transition:visibility 0s .5s}
 .live.lit .stage .cur{visibility:hidden}
 .live .say{position:static;width:min(1240px,calc(100% - 36px))}
-.live .stage h1{font-size:clamp(33px,min(5.5vw,10svh),92px);line-height:1.06}
+.live .stage h1{font-size:clamp(33px,min(5.5vw,10svh),72px);line-height:1.06}
 .live .stage p{position:absolute;inset-inline-start:max(5vw,20px);bottom:clamp(26px,5svh,46px);margin:0;width:min(330px,29vw);text-align:start;text-shadow:0 1px 14px #05161a}
 .live .cta{position:absolute;inset-inline-end:max(5vw,20px);bottom:clamp(26px,5svh,46px);flex-direction:column;align-items:stretch}
 .live:lang(ar) .stage h1{line-height:1.28;font-size:clamp(33px,min(5.6vw,9.4svh),80px)}
@@ -123,7 +123,7 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 .reel i{flex:1;height:4px;background:#ffffff38}
 .reel b{display:block;height:100%;background:var(--sky);transform:scaleX(0);transform-origin:left}
 [dir=rtl] .reel b{transform-origin:right}
-@media(max-width:760px){.live .stage h1{font-size:clamp(27px,min(7.2vw,6.2svh),52px)}.live:lang(ar) .stage h1{font-size:clamp(31px,min(9.4vw,6.2svh),54px)}.live .stage p{text-wrap:balance;inset-inline:22px;width:auto;bottom:96px;text-align:center;font-size:16px;margin-inline:auto;max-width:25em}.live .cta{inset-inline:18px;bottom:24px;flex-flow:row nowrap;justify-content:center}.live .cta .btn{padding-inline:8px;font-size:15px;flex:0 1 190px}.live .stage::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#05161a00,#05161acc 60%)}.live .veil,.live[dir=rtl] .veil{transform:none;background:linear-gradient(#05161a00 58%,#05161ac0 74%,#05161af0)}.live .method li{bottom:clamp(56px,9svh,90px)}.live .method p{font-size:16px}}
+@media(max-width:760px){.live .stage h1{font-size:clamp(27px,min(7.2vw,6.2svh),52px)}.live:lang(ar) .stage h1{font-size:clamp(31px,min(9.4vw,6.2svh),54px)}.live .stage p{text-wrap:balance;inset-inline:22px;width:auto;bottom:96px;text-align:center;font-size:16px;margin-inline:auto;max-width:25em}.live .cta{inset-inline:18px;bottom:24px;flex-flow:row nowrap;justify-content:center}.live .cta .btn{padding-inline:8px;font-size:15px;flex:0 1 190px;text-wrap:balance}.live .stage::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#05161a00,#05161acc 60%)}.live .veil,.live[dir=rtl] .veil{transform:none;background:linear-gradient(#05161a00 58%,#05161ac0 74%,#05161af0)}.live .method li{bottom:clamp(56px,9svh,90px)}.live .method p{font-size:16px}}
 .stage{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) 0 0}
 .beam{position:absolute;inset:0;background:linear-gradient(#e1edec4d,#e1edec12);clip-path:polygon(43% 0,57% 0,84% 100%,16% 100%)}
 .cur{position:absolute;top:0;bottom:0;width:clamp(30px,17vw,300px);background:linear-gradient(#05141799,#05141700 34%,#05141700 62%,#051417cc),repeating-linear-gradient(90deg,#0a383c 0,#145d63 13px,#267d84 22px,#1a6a71 31px,#0e474c 44px,#125257 53px,#1d6d74 61px,#0a383c 74px);animation:open 1.3s cubic-bezier(.2,.7,.2,1) both}
@@ -144,9 +144,9 @@ if(gl){document.documentElement.classList.add('live');gl.getExtension('WEBGL_los
 <div class="beam"></div><div class="floor"></div>
 <div class="cur l"></div><div class="cur r"></div>
 <div class="say">
-<h1><span class="ln"><span data-ar="تدريب ومحتوى وSOPs">Training, content and SOPs</span></span> <span class="ln"><span data-ar="مبنية على شغل شركتك.">built for your company.</span></span></h1>
-<p data-ar="أنا مصطفى محمود. بقدم السيشنز، وبعمل المحتوى، وبكتب إجراءات العمل، وببني حلول التعلم للشركات، وبدرّب المديرين يوفروا وقتهم بالـAI.">I’m Mostafa Mahmoud. I deliver sessions, create content, write SOPs and build learning solutions for companies, and I teach their managers to save time with AI.</p>
-<div class="cta"><a class="btn" data-ask="company"><span data-ar="اطلب عرض">Request a proposal</span></a><a class="btn line" href="#companies"><span data-ar="بقدم إيه لشركتك">What I offer</span></a></div>
+<h1><span class="ln"><span data-ar="ساعد مديرينك يقودوا بالـAI،">Help your managers lead with AI,</span></span> <span class="ln"><span data-ar="بأمان وبطريقة صح.">safely and well.</span></span></h1>
+<p data-ar="تدريب عملي للمديرين والمشرفين، بالعربي والإنجليزي، مبني على الشغل اللي قدامهم فعلاً.">Practical training for managers and supervisors, in Arabic and English, built on the work already on their desk.</p>
+<div class="cta"><a class="btn" data-ask="ai"><span data-ar="درّب مديريني على الـAI">Train my managers on AI</span></a><a class="btn line" href="#ai"><span data-ar="شوف بيتم إزاي">See how it works</span></a></div>
 </div>
 <svg class="set" viewBox="0 0 470 350" role="img" aria-label="A stage microphone on a stand in the spotlight" data-ar-aria-label="مايك مسرح على حامل تحت الإضاءة">
 <ellipse cx="235" cy="322" rx="228" ry="25" fill="#dbe8e7"/><ellipse cx="235" cy="323" rx="92" ry="10" fill="#759ea2"/>
@@ -294,19 +294,6 @@ summary i::after{transform:rotate(90deg)}
 @media(max-width:560px){.kinds{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:860px){.sol .lead{grid-template-columns:minmax(0,1fr)}.needs{grid-template-columns:minmax(0,1fr)}.needs .why{position:static}.size{max-width:240px;margin-top:28px}.facts{grid-template-columns:minmax(0,1fr);gap:18px}.path{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 30px;padding-inline-start:38px}.path li::before,.path li:last-child::before{display:block;top:8px;bottom:-8px;height:auto;width:2px;inset-inline:7px auto}.path li:last-child::before{display:none}.path li::after{top:6px}}
 </style>
-<section class="band sol" id="companies"><div class="in">
-<div class="needs">
-<div class="why"><h2 data-ar="اللي أقدر أعمله لشركتك">What I can do for your company</h2>
-<p data-ar="قولي إيه اللي محتاج يتغير في الشغل. الحل بيبدأ من هنا، مش من كورس جاهز.">Tell me what needs to change at work. The solution starts there, not from a ready-made course.</p>
-<svg class="size" viewBox="0 0 300 112" role="img" aria-label="Many people" data-ar-aria-label="ناس كتير"><rect x="0" y="0" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="0" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="0" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="0" width="14" height="32" rx="7" style="animation-delay:84ms"/><rect x="88" y="0" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="0" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="0" width="14" height="32" rx="7" style="animation-delay:168ms"/><rect x="154" y="0" width="14" height="32" rx="7" style="animation-delay:196ms"/><rect x="176" y="0" width="14" height="32" rx="7" style="animation-delay:224ms"/><rect x="198" y="0" width="14" height="32" rx="7" style="animation-delay:252ms"/><rect x="220" y="0" width="14" height="32" rx="7" style="animation-delay:280ms"/><rect x="242" y="0" width="14" height="32" rx="7" style="animation-delay:308ms"/><rect x="264" y="0" width="14" height="32" rx="7" style="animation-delay:336ms"/><rect x="286" y="0" width="14" height="32" rx="7" style="animation-delay:364ms"/><rect x="0" y="40" width="14" height="32" rx="7" style="animation-delay:60ms"/><rect x="22" y="40" width="14" height="32" rx="7" style="animation-delay:88ms"/><rect x="44" y="40" width="14" height="32" rx="7" style="animation-delay:116ms"/><rect x="66" y="40" width="14" height="32" rx="7" style="animation-delay:144ms"/><rect x="88" y="40" width="14" height="32" rx="7" style="animation-delay:172ms"/><rect x="110" y="40" width="14" height="32" rx="7" style="animation-delay:200ms"/><rect x="132" y="40" width="14" height="32" rx="7" class=hot style="animation-delay:228ms"/><rect x="154" y="40" width="14" height="32" rx="7" style="animation-delay:256ms"/><rect x="176" y="40" width="14" height="32" rx="7" style="animation-delay:284ms"/><rect x="198" y="40" width="14" height="32" rx="7" style="animation-delay:312ms"/><rect x="220" y="40" width="14" height="32" rx="7" style="animation-delay:340ms"/><rect x="242" y="40" width="14" height="32" rx="7" style="animation-delay:368ms"/><rect x="264" y="40" width="14" height="32" rx="7" style="animation-delay:396ms"/><rect x="286" y="40" width="14" height="32" rx="7" style="animation-delay:424ms"/><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:120ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:148ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:176ms"/><rect x="66" y="80" width="14" height="32" rx="7" style="animation-delay:204ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:232ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:260ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:288ms"/><rect x="154" y="80" width="14" height="32" rx="7" style="animation-delay:316ms"/><rect x="176" y="80" width="14" height="32" rx="7" style="animation-delay:344ms"/><rect x="198" y="80" width="14" height="32" rx="7" style="animation-delay:372ms"/><rect x="220" y="80" width="14" height="32" rx="7" style="animation-delay:400ms"/><rect x="242" y="80" width="14" height="32" rx="7" style="animation-delay:428ms"/><rect x="264" y="80" width="14" height="32" rx="7" style="animation-delay:456ms"/><rect x="286" y="80" width="14" height="32" rx="7" style="animation-delay:484ms"/></svg></div>
-<ul>
-<li><h3 data-ar="سيشنز تدريب">Training sessions</h3><p data-ar="للموظفين الجداد والتيم ليدرز والأقسام كلها. بالعربي أو الإنجليزي، والممارسة هي الأساس.">For new hires, team leads and whole departments, in Arabic or English, with practice at the center.</p><div class="links"><a href="#courses" data-ar="شوف الكورسات">See the courses</a></div></li>
-<li><h3 data-ar="محتوى تدريبي">Training content</h3><p data-ar="عروض ودليل للمدرب وكتيبات وأدلة سريعة وكورسات إلكترونية، مبنية على مواقف من شغلكم.">Slides, facilitator guides, workbooks, job aids and e-learning, built on situations from your own work.</p></li>
-<li><h3 data-ar="إجراءات العمل (SOPs)">SOPs</h3><p data-ar="خطوات واضحة بكتبها مع اللي بيعملوا الشغل بنفسهم، عشان الكل يشتغل بنفس الطريقة.">Clear step-by-step procedures, written with the people who do the work, so everyone does it the same way.</p></li>
-<li><h3 data-ar="حلول التعلم والتدريب">Learning and delivery solutions</h3><p data-ar="تحليل الاحتياجات، وخطط تهيئة الموظفين الجداد، ومسارات التعلم، وتجهيز مدربين من فريقك.">Needs analysis, onboarding plans, learning paths and trainers prepared from your own team.</p></li>
-</ul>
-</div>
-</div></section>
 <style>
 .ai{background:var(--night)}
 .ai .top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px clamp(40px,6vw,88px);align-items:center}
@@ -327,6 +314,7 @@ summary i::after{transform:rotate(90deg)}
 .how li p{margin-top:10px;color:var(--soft)}
 .ai .else>div:first-child{flex:1 1 380px}
 .ai .else p{max-width:38em}
+#how{background:#e9f2f1}
 #how .path{margin-top:clamp(36px,4vw,52px)}
 @media(max-width:1000px){.how ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.ai .top2{grid-template-columns:minmax(0,1fr)}}
@@ -355,6 +343,19 @@ summary i::after{transform:rotate(90deg)}
 </ul></div>
 <div class="else"><div><h3 data-ar="كل مدير بييجي بمهمة واكلة أسبوعه">Each manager brings one task that eats their week</h3><p data-ar="بنشتغل عليها سوا بالـAI في السيشن، ويرجع لمكتبه بطريقة جربها على شغله هو.">We work through it together with AI in the session, and they go back with a method they have tried on their own work.</p></div>
 <div class="two"><a class="btn" data-ask="ai"><span data-ar="درّب مديريني على الـAI">Train my managers on AI</span></a><a class="btn line" data-ask="ai"><span data-ar="اطلب موضوع AI تاني">Ask for another AI topic</span></a></div></div>
+</div></section>
+<section class="band sol" id="companies"><div class="in">
+<div class="needs">
+<div class="why"><h2 data-ar="اللي أقدر أعمله لشركتك">What I can do for your company</h2>
+<p data-ar="قولي إيه اللي محتاج يتغير في الشغل. الحل بيبدأ من هنا، مش من كورس جاهز.">Tell me what needs to change at work. The solution starts there, not from a ready-made course.</p>
+<svg class="size" viewBox="0 0 300 112" role="img" aria-label="Many people" data-ar-aria-label="ناس كتير"><rect x="0" y="0" width="14" height="32" rx="7" style="animation-delay:0ms"/><rect x="22" y="0" width="14" height="32" rx="7" style="animation-delay:28ms"/><rect x="44" y="0" width="14" height="32" rx="7" style="animation-delay:56ms"/><rect x="66" y="0" width="14" height="32" rx="7" style="animation-delay:84ms"/><rect x="88" y="0" width="14" height="32" rx="7" style="animation-delay:112ms"/><rect x="110" y="0" width="14" height="32" rx="7" style="animation-delay:140ms"/><rect x="132" y="0" width="14" height="32" rx="7" style="animation-delay:168ms"/><rect x="154" y="0" width="14" height="32" rx="7" style="animation-delay:196ms"/><rect x="176" y="0" width="14" height="32" rx="7" style="animation-delay:224ms"/><rect x="198" y="0" width="14" height="32" rx="7" style="animation-delay:252ms"/><rect x="220" y="0" width="14" height="32" rx="7" style="animation-delay:280ms"/><rect x="242" y="0" width="14" height="32" rx="7" style="animation-delay:308ms"/><rect x="264" y="0" width="14" height="32" rx="7" style="animation-delay:336ms"/><rect x="286" y="0" width="14" height="32" rx="7" style="animation-delay:364ms"/><rect x="0" y="40" width="14" height="32" rx="7" style="animation-delay:60ms"/><rect x="22" y="40" width="14" height="32" rx="7" style="animation-delay:88ms"/><rect x="44" y="40" width="14" height="32" rx="7" style="animation-delay:116ms"/><rect x="66" y="40" width="14" height="32" rx="7" style="animation-delay:144ms"/><rect x="88" y="40" width="14" height="32" rx="7" style="animation-delay:172ms"/><rect x="110" y="40" width="14" height="32" rx="7" style="animation-delay:200ms"/><rect x="132" y="40" width="14" height="32" rx="7" class=hot style="animation-delay:228ms"/><rect x="154" y="40" width="14" height="32" rx="7" style="animation-delay:256ms"/><rect x="176" y="40" width="14" height="32" rx="7" style="animation-delay:284ms"/><rect x="198" y="40" width="14" height="32" rx="7" style="animation-delay:312ms"/><rect x="220" y="40" width="14" height="32" rx="7" style="animation-delay:340ms"/><rect x="242" y="40" width="14" height="32" rx="7" style="animation-delay:368ms"/><rect x="264" y="40" width="14" height="32" rx="7" style="animation-delay:396ms"/><rect x="286" y="40" width="14" height="32" rx="7" style="animation-delay:424ms"/><rect x="0" y="80" width="14" height="32" rx="7" style="animation-delay:120ms"/><rect x="22" y="80" width="14" height="32" rx="7" style="animation-delay:148ms"/><rect x="44" y="80" width="14" height="32" rx="7" style="animation-delay:176ms"/><rect x="66" y="80" width="14" height="32" rx="7" style="animation-delay:204ms"/><rect x="88" y="80" width="14" height="32" rx="7" style="animation-delay:232ms"/><rect x="110" y="80" width="14" height="32" rx="7" style="animation-delay:260ms"/><rect x="132" y="80" width="14" height="32" rx="7" style="animation-delay:288ms"/><rect x="154" y="80" width="14" height="32" rx="7" style="animation-delay:316ms"/><rect x="176" y="80" width="14" height="32" rx="7" style="animation-delay:344ms"/><rect x="198" y="80" width="14" height="32" rx="7" style="animation-delay:372ms"/><rect x="220" y="80" width="14" height="32" rx="7" style="animation-delay:400ms"/><rect x="242" y="80" width="14" height="32" rx="7" style="animation-delay:428ms"/><rect x="264" y="80" width="14" height="32" rx="7" style="animation-delay:456ms"/><rect x="286" y="80" width="14" height="32" rx="7" style="animation-delay:484ms"/></svg></div>
+<ul>
+<li><h3 data-ar="سيشنز تدريب">Training sessions</h3><p data-ar="للموظفين الجداد والتيم ليدرز والأقسام كلها. بالعربي أو الإنجليزي، والممارسة هي الأساس.">For new hires, team leads and whole departments, in Arabic or English, with practice at the center.</p><div class="links"><a href="#courses" data-ar="شوف الكورسات">See the courses</a></div></li>
+<li><h3 data-ar="محتوى تدريبي">Training content</h3><p data-ar="عروض ودليل للمدرب وكتيبات وأدلة سريعة وكورسات إلكترونية، مبنية على مواقف من شغلكم.">Slides, facilitator guides, workbooks, job aids and e-learning, built on situations from your own work.</p></li>
+<li><h3 data-ar="إجراءات العمل (SOPs)">SOPs</h3><p data-ar="خطوات واضحة بكتبها مع اللي بيعملوا الشغل بنفسهم، عشان الكل يشتغل بنفس الطريقة.">Clear step-by-step procedures, written with the people who do the work, so everyone does it the same way.</p></li>
+<li><h3 data-ar="حلول التعلم والتدريب">Learning and delivery solutions</h3><p data-ar="تحليل الاحتياجات، وخطط تهيئة الموظفين الجداد، ومسارات التعلم، وتجهيز مدربين من فريقك.">Needs analysis, onboarding plans, learning paths and trainers prepared from your own team.</p></li>
+</ul>
+</div>
 </div></section>
 <section class="band sol" id="how"><div class="in">
 <h2 data-ar="بشتغل مع شركتك إزاي">How I work with your company</h2>
