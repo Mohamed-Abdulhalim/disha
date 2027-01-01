@@ -10,15 +10,9 @@
   "messages": {
     "hi": ["Hi Mostafa, I would like to talk about training.\nMy goal: \nWho needs it: \nWhen: ", "أهلاً مصطفى، عندي احتياج تدريبي.\nالهدف: \nمين هيتدرب: \nإمتى: "],
     "org": ["Hi Mostafa, I would like a proposal.\nCompany: \nWhat we need (sessions, content, SOPs or a full solution): \nNumber of people: ", "أهلاً مصطفى، محتاجين عرض.\nالشركة: \nمحتاجين إيه (سيشنز أو محتوى أو SOPs أو حل كامل): \nعدد الموظفين: "],
-    "orgx": ["Hi Mostafa, our company needs something I did not find on your website.\nCompany: \nThe problem or request: \nNumber of people: ", "أهلاً مصطفى، شركتنا محتاجة حاجة مش لاقيينها على الموقع.\nالشركة: \nالمشكلة أو الطلب: \nعدد الموظفين: "],
     "ai": ["Hi Mostafa, I would like AI training for our managers and supervisors.\nCompany: \nNumber of managers: \nThe work that takes most of their time: ", "أهلاً مصطفى، عايزين تدريب على الـAI للمديرين والمشرفين عندنا.\nالشركة: \nعدد المديرين: \nأكتر شغل بياخد وقتهم: "],
-    "aix": ["Hi Mostafa, we need an AI topic I did not find on your website.\nCompany: \nThe topic: \nWho needs it: ", "أهلاً مصطفى، محتاجين موضوع عن الـAI مش لاقيينه على الموقع.\nالشركة: \nالموضوع: \nمين محتاجه: "],
     "team": ["Hi Mostafa, I would like to plan a session for my team.\nNumber of people: \nThe skill we need: ", "أهلاً مصطفى، عايزين نخطط لسيشن للفريق.\nعدد الفريق: \nالمهارة المطلوبة: "],
-    "teamx": ["Hi Mostafa, my team needs a topic I did not find on your website.\nThe topic: \nNumber of people: \nWhen: ", "أهلاً مصطفى، فريقي محتاج موضوع مش لاقيه على الموقع.\nالموضوع: \nعدد الفريق: \nإمتى: "],
-    "mex": ["Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "],
-    "firm": ["Hi Mostafa, we are interested in \"{course}\" for our company.\nCompany: \nNumber of people: \nWhat we want to improve: ", "أهلاً مصطفى، عايزين كورس \"{course}\" لشركتنا.\nالشركة: \nعدد المتدربين: \nعايزين نحسن إيه: "],
-    "ask": ["Hi Mostafa, I am interested in \"{course}\". What is the price, and when does it start?", "أهلاً مصطفى، ممكن أعرف تفاصيل كورس \"{course}\"؟ سعره كام، وهيبدأ إمتى؟"],
-    "article": ["Hi Mostafa, I read your article \"{course}\" and I have a question: ", "أهلاً مصطفى، قريت مقالك \"{course}\" وعندي سؤال: "]
+    "mex": ["Hi Mostafa, I am looking for a course I did not find on your website.\nThe topic: \nWhat I want to be able to do: \nWhen: ", "أهلاً مصطفى، بدور على كورس مش لاقيه على الموقع.\nالموضوع: \nعايز أوصل لإيه: \nإمتى: "]
   },
   "labels": {
     "mine": ["Join on my own", "أنضم لوحدي"],
