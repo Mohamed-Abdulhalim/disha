@@ -1,10 +1,10 @@
 {
  "kinds": {
-  "company": {"label": ["Company proposal", "عرض لشركة"], "intro": ["Tell me about your company’s need and I’ll send you a proposal.", "احكيلي شركتك محتاجة إيه، وهبعتلك عرض."], "whatsapp": "org"},
-  "ai": {"label": ["AI for managers", "الـAI للمديرين"], "intro": ["Tell me where your managers lose the most time, and I’ll suggest a session built on their work.", "قولي مديرينك بيضيعوا وقتهم في إيه، وهقترح عليك سيشن مبنية على شغلهم."], "whatsapp": "ai"},
-  "team": {"label": ["Team session", "سيشن لفريق"], "intro": ["Tell me who the session is for and what you want them to do better.", "قولي السيشن لمين، وعايزهم يبقوا أحسن في إيه."], "whatsapp": "team"},
-  "course": {"label": ["Course for me", "كورس ليا"], "intro": ["Choose your course and I’ll send you the price, the dates and what you’ll learn.", "اختار الكورس، وهبعتلك السعر والمواعيد وهتتعلم إيه."], "whatsapp": "mex"},
-  "other": {"label": ["Something else", "حاجة تانية"], "intro": ["Describe it in your own words and I’ll tell you how I can help.", "احكيلي بطريقتك، وأنا أقولك أقدر أساعد إزاي."], "whatsapp": "hi"}
+  "company": {"label": ["Company proposal", "عرض لشركة"], "intro": ["Tell us about your company’s need and we’ll send you a proposal.", "احكي لنا شركتك محتاجة إيه، وهنبعتلك عرض."]},
+  "ai": {"label": ["AI for managers", "الـAI للمديرين"], "intro": ["Tell us where your managers lose the most time, and we’ll suggest a session built on their work.", "قول لنا مديرينك بيضيعوا وقتهم في إيه، وهنقترح عليك سيشن مبنية على شغلهم."]},
+  "team": {"label": ["Team session", "سيشن لفريق"], "intro": ["Tell us who the session is for and what you want them to do better.", "قول لنا السيشن لمين، وعايزهم يبقوا أحسن في إيه."]},
+  "course": {"label": ["Course for me", "كورس ليا"], "intro": ["Choose your course and we’ll send you the price, the dates and what you’ll learn.", "اختار الكورس، وهنبعتلك السعر والمواعيد وهتتعلم إيه."]},
+  "other": {"label": ["Something else", "حاجة تانية"], "intro": ["Describe it in your own words and we’ll tell you how we can help.", "احكي لنا بطريقتك، وإحنا نقولك نقدر نساعد إزاي."]}
  },
  "fields": {
   "company": [
@@ -20,7 +20,7 @@
    {"name": "people", "type": "one", "required": true, "label": ["How many managers?", "كام مدير؟"], "options": [["1 to 5", "من ١ لـ ٥"], ["6 to 15", "من ٦ لـ ١٥"], ["16 to 30", "من ١٦ لـ ٣٠"], ["More than 30", "أكتر من ٣٠"]]},
    {"name": "tool", "type": "one", "label": ["Does your company have an approved AI tool?", "شركتكم عندها أداة AI معتمدة؟"], "options": [["Yes", "أيوه"], ["No", "لأ"], ["Not sure", "مش متأكد"]]},
    "when",
-   {"name": "goal", "type": "area", "label": ["Anything else I should know?", "في حاجة تانية أعرفها؟"]}
+   {"name": "goal", "type": "area", "label": ["Anything else we should know?", "في حاجة تانية نعرفها؟"]}
   ],
   "team": [
    {"name": "need", "type": "many", "required": true, "label": ["Who is the session for?", "السيشن لمين؟"], "options": [["New hires", "موظفين جداد"], ["Team leads and managers", "تيم ليدرز ومديرين"], ["Trainers", "مدربين"], ["Learning and development", "فريق التعلم والتطوير"], ["Others", "غيرهم"]]},

@@ -6,7 +6,7 @@ import tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
@@ -74,14 +74,6 @@ def mark(tag, pair, extra=""):
     return f'<{tag}{extra} data-ar="{esc(pair[1])}">{esc(pair[0])}</{tag}>'
 
 
-def whatsapp(name, course=("", "")):
-    links = []
-    for i, text in enumerate(TEXT["messages"][name]):
-        text = text.replace("{course}", course[i])
-        links.append(esc(f"https://wa.me/{TEXT['whatsapp']}?text={quote(text, safe="!'()*")}"))
-    return f'href="{links[0]}" data-ar-href="{links[1]}"'
-
-
 def topic_key(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -145,13 +137,6 @@ def request_form():
         fields = "\n".join(request_field(x, kind) for x in REQUEST["fields"][kind])
         parts.append(f'<div data-kind="{kind}"{"" if kind == "company" else " hidden"}>{mark("p", text["intro"], " class=\"intro\"")}\n{fields}\n</div>')
     return "\n".join(parts)
-
-
-def request_chat():
-    return "".join(
-        mark("a", ("Prefer WhatsApp? Message me there", "تفضل واتساب؟ ابعتلي هناك"), f' data-chat="{kind}"{"" if kind == "company" else " hidden"} target="_blank" rel="noopener" {whatsapp(x["whatsapp"])}')
-        for kind, x in REQUEST["kinds"].items()
-    )
 
 
 def script(value):
@@ -373,10 +358,8 @@ def fill(name):
         "articles_footer": articles_footer,
         "qr": qr,
         "request": request_form,
-        "request_chat": request_chat,
         "request_to": lambda: script(SITE.get("requests", "")),
         "request_topics": lambda: script(TOPICS),
-        "request_phone": lambda: TEXT["whatsapp"],
         "host": lambda: urlparse(ADDRESS).netloc,
         "address": lambda: address_tags(path),
         "share": lambda: share_tags(path),

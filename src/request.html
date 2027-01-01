@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-ar="اطلب تدريب | L&amp;D Solutions">Request training | L&amp;D Solutions</title>
-<meta name="description" content="Tell me what you need in a short form. I reply within one working day." data-ar-content="قولي محتاج إيه في فورم قصيرة، وهرد عليك خلال يوم عمل.">
+<meta name="description" content="Tell us what you need in a short form. We reply within one working day." data-ar-content="قول لنا محتاج إيه في فورم قصيرة، وهنرد عليك خلال يوم عمل.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05161a">
 {{address}}
@@ -64,9 +64,7 @@ select{padding-inline-end:10px}
 .send{width:100%;min-height:56px;margin-top:30px;border:0;border-radius:6px;background:#f5b98f;color:#0a2a2c;font:700 17px Alexandria,sans-serif;cursor:pointer}
 .send:hover{background:#ffc9a3}.send:disabled{opacity:.65;cursor:default}
 .fine{margin-top:14px;color:#4a676b;font-size:14px}
-.chat{margin-top:22px;text-align:center}
-.chat a,.done a{color:#0d5a62;font-weight:700}
-.chat a{display:inline-flex;align-items:center;min-height:44px}
+.done a{color:#0d5a62;font-weight:700}
 .fail{margin-top:18px;padding:16px;border-radius:6px;background:#fbeae8}
 .fail a{color:#8c1d18;font-weight:700}
 .done h2{font-size:clamp(25px,4.4vw,34px);line-height:1.35;outline:0}
@@ -80,21 +78,21 @@ select{padding-inline-end:10px}
 </head>
 <body>
 <header><div><a href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="10" width="14" height="80" rx="7"/><rect x="24" y="19" width="14" height="42" rx="7"/><rect x="43" y="35" width="14" height="42" rx="7" fill="#f5b98f"/><rect x="62" y="19" width="14" height="42" rx="7"/><rect x="81" y="10" width="14" height="80" rx="7"/></svg><span data-ar="L&amp;D Solutions">L&amp;D Solutions</span></a>{{switch}}</div></header>
-<div class="top"><div><h1 data-ar="قولي محتاج إيه">Tell me what you need</h1>
-<p data-ar="فورم قصيرة، وأغلبها اختيارات. هرد عليك خلال يوم عمل.">A short form, mostly quick choices. I reply within one working day.</p></div></div>
+<div class="top"><div><h1 data-ar="قول لنا محتاج إيه">Tell us what you need</h1>
+<p data-ar="فورم قصيرة، وأغلبها اختيارات. هنرد عليك خلال يوم عمل.">A short form, mostly quick choices. We reply within one working day.</p></div></div>
 <main>
 <div class="sheet">
 <form id="form" novalidate>
-<noscript><p class="fail" data-ar="الفورم محتاجة JavaScript. ابعتلي على واتساب من تحت.">This form needs JavaScript. Please message me on WhatsApp below.</p></noscript>
+<noscript><p class="fail" data-ar="الفورم محتاجة JavaScript. شغّلها في المتصفح وافتح الصفحة تاني.">This form needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
 {{request}}
 <div class="you">
-<h2 data-ar="أرد عليك إزاي؟">How do I reach you?</h2>
+<h2 data-ar="نوصلك إزاي؟">How do we reach you?</h2>
 <div class="field" data-field="name"><label for="f-name" data-ar="اسمك">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
 <div class="pair" id="work">
 <div class="field" data-field="company"><label for="f-company"><span data-ar="الشركة">Company</span> <small id="company-note" data-ar="(اختياري)">(optional)</small></label><input type="text" id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
 <div class="field" data-field="job"><label for="f-job"><span data-ar="وظيفتك">Your job title</span> <small data-ar="(اختياري)">(optional)</small></label><input type="text" id="f-job" name="job" autocomplete="organization-title" maxlength="120"></div>
 </div>
-<fieldset data-field="reply"><legend data-ar="تحب أرد عليك إزاي؟">How should I reply?</legend><div class="opts">
+<fieldset data-field="reply"><legend data-ar="تحب نرد عليك إزاي؟">How should we reply?</legend><div class="opts">
 <label><input type="radio" name="reply" value="WhatsApp" checked><span data-ar="واتساب">WhatsApp</span></label>
 <label><input type="radio" name="reply" value="Phone call"><span data-ar="مكالمة">Phone call</span></label>
 <label><input type="radio" name="reply" value="Email"><span data-ar="إيميل">Email</span></label></div></fieldset>
@@ -106,19 +104,18 @@ select{padding-inline-end:10px}
 <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="send" id="send" data-ar="ابعت الطلب">Send my request</button>
 <div id="fail" class="fail" role="alert" hidden></div>
-<p class="fine" data-ar="بستخدم بياناتك عشان أرد على طلبك بس.">I use your details only to reply to your request.</p>
+<p class="fine" data-ar="بنستخدم بياناتك عشان نرد على طلبك بس.">We use your details only to reply to your request.</p>
 </form>
 <div id="done" class="done" hidden></div>
 </div>
-<p class="chat" id="chat">{{request_chat}}</p>
 </main>
 {{footer}}
 <script>
 {
 const SEND={{request_to}},TOPICS={{request_topics}};
 const T={
- en:{pick:'Choose at least one.',one:'Choose one.',course:'Choose a course.',which:'Write the topic you want.',text:'Write a few words here.',name:'Write your name.',company:'Write your company’s name.',phone:'Write a number I can reach, such as 010 1234 5678.',email:'Write a full email address, such as name@example.com.',sending:'Sending…',failed:'Your request didn’t go through. Try again, or ',chat:'send it to me on WhatsApp',thanks:n=>`Thank you, ${n}. Your request reached me.`,by:{WhatsApp:'I’ll reply on WhatsApp within one working day.','Phone call':'I’ll call you within one working day.',Email:'I’ll reply by email within one working day.'},test:'Test copy: nothing was sent. This is what the visitor will see.',home:'Back to the home page',sum:'What you sent',kind:'Request',topic:'About',you:{name:'Name',company:'Company',job:'Job title',reply:'Reply by',phone:'Mobile',email:'Email',which:'Topic'}},
- ar:{pick:'اختار حاجة واحدة على الأقل.',one:'اختار واحدة.',course:'اختار كورس.',which:'اكتب الموضوع اللي عايزه.',text:'اكتب كلمتين هنا.',name:'اكتب اسمك.',company:'اكتب اسم الشركة.',phone:'اكتب رقم أقدر أوصلك عليه، زي 010 1234 5678.',email:'اكتب إيميل كامل، زي name@example.com.',sending:'بيتبعت…',failed:'الطلب موصلش. جرب تاني، أو ',chat:'ابعتهولي على واتساب',thanks:n=>`شكراً يا ${n}. طلبك وصلني.`,by:{WhatsApp:'هرد عليك على واتساب خلال يوم عمل.','Phone call':'هكلمك خلال يوم عمل.',Email:'هرد عليك بالإيميل خلال يوم عمل.'},test:'نسخة تجربة: مفيش حاجة اتبعتت. ده اللي الزائر هيشوفه.',home:'ارجع للصفحة الرئيسية',sum:'اللي بعته',kind:'الطلب',topic:'عن',you:{name:'الاسم',company:'الشركة',job:'الوظيفة',reply:'الرد عن طريق',phone:'الموبايل',email:'الإيميل',which:'الموضوع'}}
+ en:{pick:'Choose at least one.',one:'Choose one.',course:'Choose a course.',which:'Write the topic you want.',text:'Write a few words here.',name:'Write your name.',company:'Write your company’s name.',phone:'Write a full mobile number we can reach.',email:'Write a full email address, such as name@example.com.',sending:'Sending…',failed:'Your request didn’t go through. Your answers are still here, so please try again in a few minutes.',thanks:n=>`Thank you, ${n}. Your request reached us.`,by:{WhatsApp:'We’ll reply on WhatsApp within one working day.','Phone call':'We’ll call you within one working day.',Email:'We’ll reply by email within one working day.'},test:'Test copy: nothing was sent. This is what the visitor will see.',home:'Back to the home page',sum:'What you sent',kind:'Request',topic:'About',you:{name:'Name',company:'Company',job:'Job title',reply:'Reply by',phone:'Mobile',email:'Email',which:'Topic'}},
+ ar:{pick:'اختار حاجة واحدة على الأقل.',one:'اختار واحدة.',course:'اختار كورس.',which:'اكتب الموضوع اللي عايزه.',text:'اكتب كلمتين هنا.',name:'اكتب اسمك.',company:'اكتب اسم الشركة.',phone:'اكتب رقم موبايل كامل نقدر نوصلك عليه.',email:'اكتب إيميل كامل، زي name@example.com.',sending:'بيتبعت…',failed:'الطلب موصلش. إجاباتك لسه موجودة، جرب تاني بعد كام دقيقة.',thanks:n=>`شكراً يا ${n}. طلبك وصلنا.`,by:{WhatsApp:'هنرد عليك على واتساب خلال يوم عمل.','Phone call':'هنكلمك خلال يوم عمل.',Email:'هنرد عليك بالإيميل خلال يوم عمل.'},test:'نسخة تجربة: مفيش حاجة اتبعتت. ده اللي الزائر هيشوفه.',home:'ارجع للصفحة الرئيسية',sum:'اللي بعته',kind:'الطلب',topic:'عن',you:{name:'الاسم',company:'الشركة',job:'الوظيفة',reply:'الرد عن طريق',phone:'الموبايل',email:'الإيميل',which:'الموضوع'}}
 };
 const $=i=>document.getElementById(i),form=$('form'),all=(q,r=document)=>[...r.querySelectorAll(q)];
 const ar=()=>document.documentElement.lang==='ar',w=()=>T[ar()?'ar':'en'],query=new URLSearchParams(location.search),began=Date.now();
@@ -130,7 +127,6 @@ const reply=()=>form.elements.reply.value;
 const western=x=>x.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const show=()=>{
   for(const p of all('[data-kind]')){p.hidden=p.dataset.kind!==kind();for(const i of all('input,select,textarea',p))i.disabled=p.hidden}
-  for(const a of all('#chat [data-chat]'))a.hidden=a.dataset.chat!==kind();
   const firm=kind()==='company'||kind()==='ai';
   $('work').hidden=kind()==='course';for(const i of all('input',$('work')))i.disabled=$('work').hidden;
   $('company-note').hidden=firm;
@@ -185,15 +181,14 @@ const collect=()=>{
 };
 function both(e){const now=e.textContent,o=e.dataset.other??now;return ar()?[o,now]:[now,o]}
 const title=([key,label])=>label?label[ar()?1:0]:key==='kind'||key==='topic'?w()[key]:w().you[key];
-const message=rows=>(ar()?'أهلاً، ده طلبي من الموقع.\n':'Hi, this is my request from the website.\n')+rows.map(r=>`${title(r)}: ${r[2][ar()?1:0]}`).join('\n');
-const fail=rows=>{const f=$('fail'),a=el('a',w().chat);a.href='https://wa.me/{{request_phone}}?text='+encodeURIComponent(message(rows));a.target='_blank';a.rel='noopener';f.replaceChildren(w().failed,a,'.');f.hidden=false};
+const fail=()=>{const f=$('fail');f.textContent=w().failed;f.hidden=false};
 const finish=()=>{
   const d=$('done'),h=el('h2',w().thanks(sent.data.name));h.tabIndex=-1;d.replaceChildren();
   if(!SEND)d.append(el('p',w().test,'test'));
   const list=el('dl');list.setAttribute('aria-label',w().sum);
   for(const r of sent.rows){const x=el('div'),v=el('dd',r[2][ar()?1:0]);if(['phone','email'].includes(r[0])){const b=el('bdi',v.textContent);b.dir='ltr';v.replaceChildren(b)}else v.dir='auto';v.style.textAlign='start';x.append(el('dt',title(r)),v);list.append(x)}
   const p=el('p'),a=el('a',w().home);a.href=ar()?'/ar':'/';p.append(a);p.style.marginTop='24px';
-  d.append(h,el('p',w().by[sent.data.reply]),list,p);form.hidden=true;$('chat').hidden=true;d.hidden=false;
+  d.append(h,el('p',w().by[sent.data.reply]),list,p);form.hidden=true;d.hidden=false;
 };
 form.addEventListener('change',e=>{
   if(e.target.name==='kind'||e.target.name==='reply'||e.target.id==='course')show();
@@ -212,7 +207,7 @@ form.addEventListener('submit',async e=>{
       if(!r.ok||!(await r.json()).ok)throw 0;
     }
     sent={rows,data};finish();scrollTo({top:0});$('done').querySelector('h2').focus({preventScroll:true});
-  }catch{fail(rows)}finally{b.disabled=false;b.textContent=label}
+  }catch{fail()}finally{b.disabled=false;b.textContent=label}
 });
 document.addEventListener('mm-language',()=>{show();for(const p of all('.err'))p.textContent=w()[p.dataset.key];$('fail').hidden=true;if(sent)finish()});
 const first=form.querySelector(`[name=kind][value="${CSS.escape(query.get('for')||'')}"]`);
