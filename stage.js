@@ -144,7 +144,7 @@ void drape(vec3 q){
 
 function curtainMaterial(side, color, rich) {
   const m = rich
-    ? new T.MeshPhysicalMaterial({ color, roughness: .92, sheen: 1, sheenColor: new T.Color('#3f7d92'), sheenRoughness: .38, side: T.DoubleSide })
+    ? new T.MeshPhysicalMaterial({ color, roughness: .92, sheen: 1, sheenColor: new T.Color('#ad4d5d'), sheenRoughness: .38, side: T.DoubleSide })
     : new T.MeshStandardMaterial({ color, roughness: .85, side: T.DoubleSide });
   m.envMapIntensity = .35;
   const u = m.userData.u = { uOpen: { value: 0 }, uLag: { value: 0 }, uSide: { value: side }, uTime: { value: 0 }, uSwing: { value: 0 } };
@@ -183,8 +183,8 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   r.shadowMap.type = T.PCFSoftShadowMap;
 
   const scene = new T.Scene();
-  scene.background = new T.Color('#05161a');
-  scene.fog = new T.Fog('#05161a', 13, 30);
+  scene.background = new T.Color('#230a0e');
+  scene.fog = new T.Fog('#230a0e', 13, 30);
   const cam = new T.PerspectiveCamera(30, 1, .1, 60);
 
   const room = new T.Scene();
@@ -192,13 +192,13 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
   };
-  room.background = new T.Color('#061212');
+  room.background = new T.Color('#1b090c');
   panel('#ffe9d6', 9, 0, 6, 1, 4, 3);
   panel('#ffe2c8', 5, -6, 2.5, 4, 1.4, 5);
-  panel('#bdd7ea', 6, 6, 1.5, -3, 1.2, 6);
+  panel('#ded1c0', 6, 6, 1.5, -3, 1.2, 6);
   panel('#ffe2c8', 3, 5, 3, 5, 2.5, 2.5);
-  panel('#bdd7ea', 3, -5, 1, -5, 1, 5);
-  panel('#1a6a71', 1.2, 0, 1, -7, 9, 5);
+  panel('#ded1c0', 3, -5, 1, -5, 1, 5);
+  panel('#953548', 1.2, 0, 1, -7, 9, 5);
   const pm = new T.PMREMGenerator(r);
   scene.environment = pm.fromScene(room, .025).texture;
   pm.dispose();
@@ -207,11 +207,11 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   bump.wrapS = bump.wrapT = T.RepeatWrapping;
   const mats = {
     shell: new T.MeshPhysicalMaterial({ color: '#efe6e1', roughness: .42, clearcoat: .55, clearcoatRoughness: .22 }),
-    leather: new T.MeshPhysicalMaterial({ color: '#0e5156', roughness: .5, bumpMap: bump, bumpScale: 1.1, clearcoat: .18, clearcoatRoughness: .5 }),
+    leather: new T.MeshPhysicalMaterial({ color: '#732535', roughness: .5, bumpMap: bump, bumpScale: 1.1, clearcoat: .18, clearcoatRoughness: .5 }),
     steel: new T.MeshStandardMaterial({ color: '#c9bfbc', roughness: .24, metalness: 1 }),
-    dark: new T.MeshPhysicalMaterial({ color: '#0a1e20', roughness: .38, metalness: .4, clearcoat: .4 }),
-    cloth: new T.MeshStandardMaterial({ color: '#0e474c', roughness: 1, bumpMap: bump, bumpScale: 3 }),
-    glow: new T.MeshStandardMaterial({ color: '#f5b98f', roughness: .3, emissive: '#ff9a5c', emissiveIntensity: .3 })
+    dark: new T.MeshPhysicalMaterial({ color: '#2c1115', roughness: .38, metalness: .4, clearcoat: .4 }),
+    cloth: new T.MeshStandardMaterial({ color: '#66212f', roughness: 1, bumpMap: bump, bumpScale: 3 }),
+    glow: new T.MeshStandardMaterial({ color: '#eccd91', roughness: .3, emissive: '#eab84b', emissiveIntensity: .3 })
   };
 
   const set = new T.Group();
@@ -224,7 +224,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   solid(lathe([[0, .055], [.3, .055], [.44, .04], [.47, 0], [.46, -.03], [0, -.03]]), mats.dark, .2);
   solid(new T.CylinderGeometry(.075, .1, .07, 32), mats.steel, .28);
 
-  const lacquer = new T.MeshPhysicalMaterial({ color: '#09282b', roughness: .32, clearcoat: .7, clearcoatRoughness: .16 });
+  const lacquer = new T.MeshPhysicalMaterial({ color: '#3c141b', roughness: .32, clearcoat: .7, clearcoatRoughness: .16 });
   solid(new T.CylinderGeometry(1.42, 1.46, .16, 110), lacquer, .08, scene);
   const trim = solid(new T.TorusGeometry(1.43, .012, 10, 140), mats.steel, .155, scene);
   trim.rotation.x = Math.PI / 2;
@@ -239,7 +239,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
         const yy = y + Math.random() * h / 16;
         x.beginPath(); x.moveTo(0, yy); x.bezierCurveTo(w * .3, yy + Math.random() * 5 - 2, w * .7, yy + Math.random() * 5 - 2, w, yy); x.stroke();
       }
-      x.fillStyle = '#020808'; x.fillRect(0, y, w, 2.5);
+      x.fillStyle = '#0f0305'; x.fillRect(0, y, w, 2.5);
       x.fillRect((i * 397) % w, y, 2.5, h / 16);
     }
   });
@@ -249,8 +249,8 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   scene.add(floor);
 
-  const front = pairOfCurtains(CURTAIN_Z, '#0f4458', !lite);
-  const back = pairOfCurtains(-9.6, '#0a2c39', false);
+  const front = pairOfCurtains(CURTAIN_Z, '#691b2c', !lite);
+  const back = pairOfCurtains(-9.6, '#46131d', false);
   scene.add(front.g, back.g);
 
   const key = new T.SpotLight('#ffe6cf', 0, 18, .25, .55, 1.6);
@@ -261,7 +261,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
   key.shadow.camera.near = 3; key.shadow.camera.far = 10;
   const fill = new T.SpotLight('#fff1e4', 0, 30, .5, 1, 1.4);
   fill.position.set(-2.5, 4.4, 11); fill.target.position.set(0, 2, 0);
-  const rim = new T.SpotLight('#a9d2f2', 0, 8.5, .27, .7, 1.4);
+  const rim = new T.SpotLight('#feb6be', 0, 8.5, .27, .7, 1.4);
   rim.position.set(3.8, 4.2, -4.4); rim.target.position.set(0, 1.5, 0);
   const work = new T.SpotLight('#ffd9b8', 0, 20, .8, 1, 1.4);
   work.position.set(-3.4, 4.6, -5.4); work.target.position.set(0, 1.5, 1.2);
@@ -341,7 +341,7 @@ export function mount(canvas, { lite = false, lang = 'en' } = {}) {
         const g = x.createRadialGradient(256, 256, 20, 256, 256, 250);
         g.addColorStop(0, '#fff3e6'); g.addColorStop(.72, '#f4d9c2'); g.addColorStop(.9, 'rgba(236,190,160,.55)'); g.addColorStop(1, 'rgba(236,180,150,0)');
         x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-        x.fillStyle = '#0a2a2c'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillStyle = '#3e151c'; x.textAlign = 'center'; x.textBaseline = 'middle';
         x.direction = l === 'ar' ? 'rtl' : 'ltr';
         x.font = `700 ${tall ? 84 : 74}px Alexandria, sans-serif`;
         x.fillText(names[i], 256, 258);

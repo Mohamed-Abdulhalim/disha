@@ -15,7 +15,7 @@
     }[document.documentElement.lang === 'ar' ? 'ar' : 'en'];
     const note = document.createElement('p');
     note.setAttribute('role', 'status');
-    note.style.cssText = 'position:fixed;inset:auto 18px 18px;z-index:30;width:fit-content;max-width:420px;margin:0 auto;padding:14px 20px;border-radius:6px;background:#fff;color:#0a2a2f;font:500 16px/1.6 Alexandria,system-ui,sans-serif;box-shadow:0 18px 50px #0009';
+    note.style.cssText = 'position:fixed;inset:auto 18px 18px;z-index:30;width:fit-content;max-width:420px;margin:0 auto;padding:14px 20px;border-radius:6px;background:#fff;color:#3f151c;font:500 16px/1.6 Alexandria,system-ui,sans-serif;box-shadow:0 18px 50px #0009';
     document.body.append(note);
     note.textContent = mine() ? text.skipped : asked === '1' ? text.failed : text.counted;
     setTimeout(() => note.remove(), 9000);

@@ -318,7 +318,7 @@ def qr():
             import segno
         except ImportError:
             sys.exit("The address changed, so the QR code needs a new drawing. Run: py -m pip install segno, then py build.py again.")
-        drawn = segno.make(ADDRESS, error="m").svg_inline(border=2, dark="#05161a", omitsize=True)
+        drawn = segno.make(ADDRESS, error="m").svg_inline(border=2, dark="#230a0e", omitsize=True)
         shape = re.search(r'viewBox="[^"]+"', drawn).group(), re.search(r"<path.*?/>", drawn).group()
         opening = re.sub(r'data-address="[^"]*"', f'data-address="{ADDRESS}"', re.match(r"<svg[^>]*>", svg).group())
         svg = re.sub(r'viewBox="[^"]+"', shape[0], opening) + shape[1] + "</svg>"
