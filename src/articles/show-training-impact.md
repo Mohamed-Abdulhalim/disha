@@ -64,7 +64,7 @@ Don’t hide it, and don’t wait for someone else to find it. Say three things:
 
 A weak result with a clear reason is useful. It can save the company from paying for the same training twice.
 
-[story] A time Mostafa presented a training result to management: what he showed them, what they asked, and what they decided.
+[story] A time the trainer presented a training result to management: what he showed them, what they asked, and what they decided.
 
 ## Before your next meeting
 
@@ -131,7 +131,7 @@ course_text: كورس للأخصائيين الكبار اللي بيقودوا 
 
 النتيجة الضعيفة اللي سببها واضح ليها فايدة. ممكن توفر على الشركة إنها تدفع في نفس التدريب مرتين.
 
-[story] مرة مصطفى عرض فيها نتيجة تدريب على الإدارة: وراهم إيه، وسألوه عن إيه، وقرروا إيه.
+[story] مرة المدرب عرض فيها نتيجة تدريب على الإدارة: وراهم إيه، وسألوه عن إيه، وقرروا إيه.
 
 ## قبل الاجتماع الجاي
 

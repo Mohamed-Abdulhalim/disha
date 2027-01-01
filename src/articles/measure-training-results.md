@@ -43,7 +43,7 @@ One number is enough. Measure ten things and something will always go up by chan
 4. **After a month:** go back to the same number, calculated the same way.
 5. **After three and six months:** look again. Sometimes a number improves at first, then slides back.
 
-[story] A time Mostafa measured the result: the number before, the number after, and what he did when he saw it.
+[story] A time the trainer measured the result: the number before, the number after, and what he did when he saw it.
 
 ## If the number didn’t move
 
@@ -101,7 +101,7 @@ course_text: شوف إزاي التدريب بيتخطط ويتقاس من أو�
 4. **بعد شهر:** ارجع لنفس الرقم، بنفس طريقة الحساب.
 5. **بعد ٣ و٦ شهور:** بص تاني. ساعات الرقم بيتحسن في الأول ويرجع مكانه.
 
-[story] مرة مصطفى قاس فيها النتيجة: الرقم كان كام قبل التدريب، وبقى كام بعده، وإيه اللي عمله لما شافه.
+[story] مرة المدرب قاس فيها النتيجة: الرقم كان كام قبل التدريب، وبقى كام بعده، وإيه اللي عمله لما شافه.
 
 ## لو الرقم متحركش
 

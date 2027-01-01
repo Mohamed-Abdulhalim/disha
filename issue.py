@@ -96,7 +96,7 @@ def issue():
     style = choose("Format", FORMATS)
     prefix = "AT" if kind[0] == "attendance" else course[0]
     tail = "".join(secrets.choice(LETTERS) for _ in range(8))
-    code = f"MM-{prefix}-{tail[:4]}-{tail[4:]}"
+    code = f"LD-{prefix}-{tail[:4]}-{tail[4:]}"
     record = {"n": name, "c": course[0], "k": kind[0], "d": day.isoformat(), "h": hours, "f": style[0]}
     data = json.dumps(record, ensure_ascii=False, separators=(",", ":")).encode()
     registry = load()
@@ -110,7 +110,7 @@ def issue():
         writer.writerow([code, name, course[1], kind[0], day, hours, style[1]])
     link = f"{SITE}?id={code}"
     linkedin = "https://www.linkedin.com/profile/add?" + urlencode({
-        "startTask": "CERTIFICATION_NAME", "name": course[1], "organizationName": "Mostafa Mahmoud",
+        "startTask": "CERTIFICATION_NAME", "name": course[1], "organizationName": "L&D Solutions",
         "issueYear": day.year, "issueMonth": day.month, "certId": code, "certUrl": link})
     print(f"\nCertificate ID:  {code}\nCheck link:      {link}\nAdd to LinkedIn: {linkedin}")
     print("\nCommit and push certificates.json. The link works after the site updates.")
@@ -130,4 +130,4 @@ if len(sys.argv) == 3 and sys.argv[1] == "remove":
 elif len(sys.argv) == 1:
     issue()
 else:
-    print("Use:  py issue.py   or   py issue.py remove MM-CS-XXXX-XXXX")
+    print("Use:  py issue.py   or   py issue.py remove LD-CS-XXXX-XXXX")

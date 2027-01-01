@@ -38,7 +38,7 @@ In these cases, fix the cause first. Then check whether you still need training.
 4. **Count the mistakes.** Rank them from most to least frequent. The top one or two are your training topic. The rest can wait.
 5. **Look at people one by one.** You may find that only three of them need this training. Coaching those three is better than a session for everyone.
 
-[story] A time Mostafa was asked for training and the problem turned out to be something else: what was requested, what he found, and what they did instead.
+[story] A time the trainer was asked for training and the problem turned out to be something else: what was requested, what he found, and what they did instead.
 
 ## Put the result on one page
 
@@ -93,7 +93,7 @@ course_text: كورس للمدربين والـ HR والمديرين، من ت�
 4. **عد الغلطات.** رتبها من الأكتر تكرار للأقل. أول واحدة أو اتنين هما موضوع التدريب، والباقي يستنى.
 5. **فرّق بين الناس.** ممكن تلاقي إن تلاتة بس محتاجين التدريب ده. الكوتشينج ليهم أحسن من سيشن للفريق كله.
 
-[story] مرة طلبوا من مصطفى تدريب وطلعت المشكلة حاجة تانية: كان المطلوب إيه، واكتشف إيه، وعملوا إيه بداله.
+[story] مرة طلبوا من المدرب تدريب وطلعت المشكلة حاجة تانية: كان المطلوب إيه، واكتشف إيه، وعملوا إيه بداله.
 
 ## اكتب النتيجة في صفحة واحدة
 

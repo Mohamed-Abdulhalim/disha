@@ -1,4 +1,4 @@
-// Receives requests from www.ldsolutions.win, adds them to a Google Sheet and emails Mostafa.
+// Receives requests from www.ldsolutions.win, adds them to a Google Sheet and emails the owner.
 // Run setUp once, then deploy as a web app: execute as me, access for anyone.
 const TO = 'mostafamahmoud@ldsolutions.win';
 const COLUMNS = ['Received', 'Status', 'Request', 'About', 'Name', 'Company', 'Job title', 'Reply by', 'Phone', 'Email', 'People', 'When', 'Needs', 'Goal', 'Format', 'Other details', 'Site language', 'My notes'];

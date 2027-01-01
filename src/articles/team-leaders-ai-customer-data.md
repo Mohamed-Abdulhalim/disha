@@ -45,7 +45,7 @@ For example, instead of the customer’s name and order number, write: “A cust
 
 Notice that none of these needs real customer data.
 
-[story] Something Mostafa does with AI at work, and the time it saved him.
+[story] Something the trainer does with AI at work, and the time it saved him.
 
 ## Check before you use it
 
@@ -105,7 +105,7 @@ course_text: سيشنز للمديرين على شغلهم الحقيقي، وف
 
 لاحظ إن ولا حاجة من دي محتاجة بيانات عميل حقيقي.
 
-[story] حاجة مصطفى بيعملها بالـAI في شغله، والوقت اللي وفرته.
+[story] حاجة المدرب بيعملها بالـAI في شغله، والوقت اللي وفرته.
 
 ## راجع قبل ما تستخدم
 

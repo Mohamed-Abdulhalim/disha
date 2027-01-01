@@ -6,7 +6,7 @@ import tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
@@ -20,7 +20,7 @@ PAGES = {"home": "/", "about": "/about", "check": "/check", "request": "/request
 IN_SEARCH = ["home", "about"]
 ARTICLES = "/articles"
 LANGUAGES = ["en", "ar"]
-NAME = ["Mostafa Mahmoud", "مصطفى محمود"]
+NAME = ["L&D Solutions", "L&D Solutions"]
 MONTHS = "January February March April May June July August September October November December".split()
 AR_MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(/?)>""")
@@ -72,14 +72,6 @@ def address(path, arabic):
 
 def mark(tag, pair, extra=""):
     return f'<{tag}{extra} data-ar="{esc(pair[1])}">{esc(pair[0])}</{tag}>'
-
-
-def whatsapp(name, course=("", "")):
-    links = []
-    for i, text in enumerate(TEXT["messages"][name]):
-        text = text.replace("{course}", course[i])
-        links.append(esc(f"https://wa.me/{TEXT['whatsapp']}?text={quote(text, safe="!'()*")}"))
-    return f'href="{links[0]}" data-ar-href="{links[1]}"'
 
 
 def topic_key(name):
@@ -145,13 +137,6 @@ def request_form():
         fields = "\n".join(request_field(x, kind) for x in REQUEST["fields"][kind])
         parts.append(f'<div data-kind="{kind}"{"" if kind == "company" else " hidden"}>{mark("p", text["intro"], " class=\"intro\"")}\n{fields}\n</div>')
     return "\n".join(parts)
-
-
-def request_chat():
-    return "".join(
-        mark("a", ("Prefer WhatsApp? Message me there", "تفضل واتساب؟ ابعتلي هناك"), f' data-chat="{kind}"{"" if kind == "company" else " hidden"} target="_blank" rel="noopener" {whatsapp(x["whatsapp"])}')
-        for kind, x in REQUEST["kinds"].items()
-    )
 
 
 def script(value):
@@ -254,7 +239,7 @@ def article_page(template, text, path, kind, arabic, paired, data="", **parts):
     footer = (SRC / "footer.html").read_text(encoding="utf-8").strip()
     parts = {
         "title": esc(text["title"]), "description": esc(text["description"]), "url": ADDRESS + address(path, arabic), "site": ADDRESS,
-        "name": NAME[arabic], "kind": kind, "data": data, "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
+        "name": esc(NAME[arabic]), "kind": kind, "data": data, "style": (SRC / "article-style.html").read_text(encoding="utf-8").strip(),
         "languages": "\n" + language_tags(path) if paired else "", "current": "page" if path == ARTICLES else "true",
         "switch": address(path if paired else ARTICLES if written(1 - arabic) else "/", 1 - arabic), "articles_footer": articles_footer(), **parts,
     }
@@ -272,7 +257,7 @@ def article_data(article, arabic):
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": text["title"], "description": text["description"],
         "inLanguage": LANGUAGES[arabic], "mainEntityOfPage": ADDRESS + address(article["path"], arabic),
         "datePublished": article["published"] + zone, "dateModified": article["date"] + zone,
-        "author": {"@type": "Person", "name": NAME[arabic], "url": ADDRESS + address("/about", arabic)},
+        "author": {"@type": "Organization", "name": NAME[arabic], "url": ADDRESS + address("/about", arabic)},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
@@ -373,10 +358,8 @@ def fill(name):
         "articles_footer": articles_footer,
         "qr": qr,
         "request": request_form,
-        "request_chat": request_chat,
         "request_to": lambda: script(SITE.get("requests", "")),
         "request_topics": lambda: script(TOPICS),
-        "request_phone": lambda: TEXT["whatsapp"],
         "host": lambda: urlparse(ADDRESS).netloc,
         "address": lambda: address_tags(path),
         "share": lambda: share_tags(path),
