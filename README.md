@@ -14,6 +14,10 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 
 `src/about.html` is edited by hand like the other pages. Don't run the old `build_page.py`: it brings back an earlier About page.
 
+## Launching soon page
+
+While the site is on hold, the three redirects to `/soon` and `/ar/soon` in `vercel.json` send every page there, so nobody can reach the request form. To reopen the site, delete those three redirects and publish. `soon.html` and `ar/soon.html` are edited by hand.
+
 ## Requests
 
 Every "ask" button opens `/request` with the right form and choice filled in. `src/request.json` holds the questions and answers, always as `[English, Arabic]`, and `src/request.html` is the page. In a page, `data-ask="company"` on a link opens that form.
