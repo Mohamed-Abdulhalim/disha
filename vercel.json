@@ -14,21 +14,6 @@
       "permanent": false
     },
     {
-      "source": "/ar",
-      "destination": "/ar/soon",
-      "permanent": false
-    },
-    {
-      "source": "/ar/((?!soon).*)",
-      "destination": "/ar/soon",
-      "permanent": false
-    },
-    {
-      "source": "/((?!soon|ar/|ar$|favicon\\.svg|apple-touch-icon\\.png|robots\\.txt).*)",
-      "destination": "/soon",
-      "permanent": false
-    },
-    {
       "source": "/portfolio",
       "destination": "/about",
       "permanent": false
