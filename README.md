@@ -22,7 +22,11 @@ Every "ask" button opens `/request` with the right form and choice filled in. `s
 
 ## Visitor emails
 
-`visit.js` reports each page view to n8n, which emails the owner. To stop the emails for your own visits, open any page once with `?me=1` in each browser you use. `?me=0` turns them back on.
+`visit.js` reports the start of each visit to `visits.gs`, which runs in the owner's Google account and emails him. It sends only the first page and the name of the site the visitor came from, and nothing is stored. The script's web address goes in `SEND` at the top of `visit.js`. While that is empty, no visit is reported.
+
+Google allows about 100 emails a day for all of the account's scripts together, so visitor emails stop for the day when 60 are left. Those are kept for requests and community posts.
+
+To stop the emails for your own visits, open any page once with `?me=1` in each browser you use. `?me=0` turns them back on.
 
 ## Articles
 
@@ -43,7 +47,7 @@ The text takes `## heading`, `- list`, `1. list`, `**bold**` and `[words](link)`
 ## Moving to a new address
 
 1. Change `address` in `site.json` and run `py build.py`. This updates the canonical, language and share tags, the address and QR code on the About page, `sitemap.xml`, `robots.txt`, the certificate links from `issue.py` and the check in `visit.js`. A new QR code needs `py -m pip install segno` once.
-2. In the n8n visitor-email workflow, change `site` in the "Label the Visit" step.
+2. In the visitor-email script (`visits.gs`), change `SITE` and deploy a new version.
 3. In the career PDF source, change `SITE` in `content.py`.
 4. Keep the old address redirecting to the new one, so links and QR codes on certificates already given out still work.
 5. Add the new address to Search Console and submit its sitemap.

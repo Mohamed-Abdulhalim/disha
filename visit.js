@@ -1,4 +1,5 @@
 (() => {
+  const SEND = ''; // the web address of visits.gs. While it is empty, no visit is reported.
   const site = new URL(document.querySelector('link[rel=canonical]').href).hostname;
   if (location.hostname !== site) return;
   const key = 'mm-me', asked = new URLSearchParams(location.search).get('me');
@@ -21,10 +22,13 @@
     setTimeout(() => note.remove(), 9000);
   }
   if (mine()) return;
-  let ref = 'direct';
+  let from = '';
+  try { if (document.referrer) from = new URL(document.referrer).hostname; } catch {}
+  if (!SEND || from === site) return;
+  // One email a visit, not one a page.
   try {
-    if (document.referrer) ref = new URL(document.referrer).hostname === site ? 'internal' : document.referrer;
+    if (sessionStorage.getItem('mm-visit')) return;
+    sessionStorage.setItem('mm-visit', '1');
   } catch {}
-  const query = new URLSearchParams({ path: location.pathname, ref, t: Date.now() });
-  new Image().src = 'https://halim99-n8n.hf.space/webhook/222eeba8-5396-4812-967e-9ebcda934f20?' + query;
+  fetch(SEND, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true, body: JSON.stringify({ page: location.pathname, from }) }).catch(() => {});
 })();
