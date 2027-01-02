@@ -224,12 +224,16 @@ def written(arabic):
     return [x for x in SHOWN if LANGUAGES[arabic] in x]
 
 
+def hard(article, arabic):
+    return f'<span class="hard">{TEXT["articles"]["hard"][arabic]}</span>' if article.get("hard") == "yes" else ""
+
+
 def article_list(articles, tag, arabic):
     rows = []
     for article in articles:
         text = article[LANGUAGES[arabic]]
         rows.append(
-            f'<li><{tag}><a href="{address(article["path"], arabic)}">{esc(text["title"])}</a></{tag}>'
+            f'<li>{hard(article, arabic)}<{tag}><a href="{address(article["path"], arabic)}">{esc(text["title"])}</a></{tag}>'
             f'<p>{esc(text["description"])}</p><small>{day(article["published"], arabic)}</small></li>'
         )
     return "\n".join(rows)
@@ -269,16 +273,20 @@ def write_article(article, arabic):
     dates = f'<span>{day(article["published"], arabic)}</span>'
     if article.get("updated"):
         dates += f'<span>{words["updated"][arabic]} {day(article["updated"], arabic)}</span>'
-    return article_page(
+    page = article_page(
         "article.html", text, article["path"], "article", arabic, "en" in article and "ar" in article, article_data(article, arabic), dates=dates,
         body=article_body(text["body"], arabic), course=esc(text["course"]), course_text=esc(text["course_text"]),
-        course_link=esc(article["course_link"]), ask=request("other", [article.get(x, text)["title"] for x in LANGUAGES]), more=more,
+        course_link=esc(article["course_link"]), ask=request("other", [article.get(x, text)["title"] for x in LANGUAGES]), more=more, hard=hard(article, arabic),
+        ask_text=words["send"][arabic] if article.get("hard") == "yes" else ("Ask us a question", "اسألنا سؤال")[arabic],
     )
+    if article.get("hard") == "yes":  # the question button comes first on these
+        page = re.sub(r'<a class="btn" (href="[^"]*#companies")', r'<a class="btn line" \1', page).replace('<a class="btn line" href="/request?for=other&amp;topic', '<a class="btn" href="/request?for=other&amp;topic').replace('<a class="btn line" href="/ar/request?for=other&amp;topic', '<a class="btn" href="/ar/request?for=other&amp;topic')
+    return page
 
 
 def write_list(arabic):
     text = {x: TEXT["articles"][x][arabic] for x in ("title", "description")}
-    return article_page("articles.html", text, ARTICLES, "website", arabic, bool(written(1 - arabic)), list=article_list(written(arabic), "h2", arabic))
+    return article_page("articles.html", text, ARTICLES, "website", arabic, bool(written(1 - arabic)), list=article_list(written(arabic), "h2", arabic), invite=TEXT["articles"]["invite"][arabic], ask=request("other"), ask_text=TEXT["articles"]["send"][arabic])
 
 
 def list_link(attrs, label):
@@ -301,12 +309,12 @@ def articles_section():
         return ""
     pair = lambda article, key: (article["en"][key], article["ar"][key])
     items = "\n".join(
-        f'<li><h3>{mark("a", pair(x, "title"), f""" href="{x["path"]}" data-ar-href="{ar_path(x["path"])}\"""")}</h3>{mark("p", pair(x, "description"))}</li>' for x in both
+        f'<li>{mark("span", TEXT["articles"]["hard"], " class=" + chr(34) + "hard" + chr(34)) if x.get("hard") == "yes" else ""}<h3>{mark("a", pair(x, "title"), f""" href="{x["path"]}" data-ar-href="{ar_path(x["path"])}\"""")}</h3>{mark("p", pair(x, "description"))}</li>' for x in both
     )
     words = TEXT["articles"]
     return (
         f'<section class="band sol" id="articles"><div class="in">\n<div class="head">{mark("h2", words["title"])}{mark("p", words["description"])}</div>\n'
-        f'<ul class="reads">\n{items}\n</ul>\n<a class="btn deep" href="{ARTICLES}">{mark("span", ("All articles", "كل المقالات"))}</a>\n</div></section>'
+        f'<ul class="reads">\n{items}\n</ul>\n<div class="asks">{mark("p", words["invite"])}<div class="two"><a class="btn deep" {request("other")}>{mark("span", words["send"])}</a><a class="btn line" href="{ARTICLES}">{mark("span", ("All articles", "كل المقالات"))}</a></div></div>\n</div></section>'
     )
 
 
