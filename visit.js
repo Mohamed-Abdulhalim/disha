@@ -1,5 +1,5 @@
 (() => {
-  const SEND = ''; // the web address of visits.gs. While it is empty, no visit is reported.
+  const SEND = 'https://script.google.com/macros/s/AKfycbznn-JcAPlAdP9_KXPLCf038GoFrAtpHkGCbjzghD4F6YiOkAKaShbW-63_168X2a3XHQ/exec'; // the web address of visits.gs. If it is empty, no visit is reported.
   const site = new URL(document.querySelector('link[rel=canonical]').href).hostname;
   if (location.hostname !== site) return;
   const key = 'mm-me', asked = new URLSearchParams(location.search).get('me');

@@ -23,7 +23,7 @@ Every "ask" button opens `/request` with the right form and choice filled in. `s
 
 ## Visitor emails
 
-`visit.js` reports the start of each visit to `visits.gs`, which runs in the owner's Google account and emails him. It sends only the first page and the name of the site the visitor came from, and nothing is stored. The script's web address goes in `SEND` at the top of `visit.js`. While that is empty, no visit is reported.
+`visit.js` reports the start of each visit to `visits.gs`, which runs in the owner's Google account and emails him. It sends only the first page and the name of the site the visitor came from, and nothing is stored. The script's web address goes in `SEND` at the top of `visit.js`. If that is empty, no visit is reported.
 
 Google allows about 100 emails a day for all of the account's scripts together, so visitor emails stop for the day when 60 are left. Those are kept for requests and community posts.
 
