@@ -8,6 +8,7 @@ Edit the files in `src`, then run `py build.py`. It writes both languages, `site
 
 - `src/home.html`, `src/about.html`, `src/check.html`: the pages. English is the text, and Arabic sits beside it in `data-ar`.
 - `src/footer.html`: the footer of every page.
+- `src/design.html`: the Course design page. `src/course.html` is the short course inside it, with its own style and script.
 - `src/text.json`: courses and topics, always as `[English, Arabic]`.
 - `src/articles`: the articles, one file each. See Articles below.
 - `site.json`: the site's address.
