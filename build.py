@@ -16,8 +16,8 @@ ADDRESS = SITE["address"].rstrip("/")
 TEXT = json.loads((SRC / "text.json").read_text(encoding="utf-8"))
 REQUEST = json.loads((SRC / "request.json").read_text(encoding="utf-8"))
 TOPICS = {}
-PAGES = {"home": "/", "about": "/about", "design": "/course-design", "community": "/community", "check": "/check", "request": "/request"}
-IN_SEARCH = ["home", "design", "community", "about"]
+PAGES = {"home": "/", "about": "/about", "design": "/course-design", "community": "/community", "check": "/check", "request": "/request", "app": "/app", "offline": "/offline"}
+IN_SEARCH = ["home", "design", "community", "about", "app"]
 ARTICLES = "/articles"
 LANGUAGES = ["en", "ar"]
 NAME = ["L&D Solutions", "L&D Solutions"]
@@ -412,7 +412,17 @@ def resolve_requests(page):
     return re.sub(r'<a data-topic [^>]*data-ar="([^"]*)">([^<]*)</a>', topic, page)
 
 
+APP = """<link rel="manifest" href="/app.webmanifest" data-ar-href="/app-ar.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L&amp;D Solutions">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="/app.js" defer></script>
+</head>"""
+
+
 def translate(page, arabic):
+    page = page.replace("</head>", APP, 1)
     out, at = [], 0
     code = [m.span() for m in CODE.finditer(page)]
     for tag in TAG.finditer(page):
@@ -446,7 +456,7 @@ def build(out):
     for folder in (out, out / "ar"):
         for old in [folder / "articles.html", *(folder / "articles").glob("*.html")]:
             old.unlink(missing_ok=True)
-    files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "design": ("course-design.html", "ar/course-design.html"), "community": ("community.html", "ar/community.html"), "check": ("check.html", "ar/check.html")}
+    files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "design": ("course-design.html", "ar/course-design.html"), "community": ("community.html", "ar/community.html"), "check": ("check.html", "ar/check.html"), "app": ("app.html", "ar/app.html"), "offline": ("offline.html", "ar/offline.html")}
     for name, targets in files.items():
         page = resolve_requests(fill(name))
         for arabic, target in enumerate(targets):
