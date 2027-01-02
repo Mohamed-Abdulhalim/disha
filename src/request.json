@@ -1,45 +1,628 @@
 {
  "kinds": {
-  "company": {"label": ["Company proposal", "عرض لشركة"], "intro": ["Tell us about your company’s need and we’ll send you a proposal.", "احكي لنا شركتك محتاجة إيه، وهنبعتلك عرض."]},
-  "ai": {"label": ["AI for managers", "الـAI للمديرين"], "intro": ["Tell us where your managers lose the most time, and we’ll suggest a session built on their work.", "قول لنا مديرينك بيضيعوا وقتهم في إيه، وهنقترح عليك سيشن مبنية على شغلهم."]},
-  "team": {"label": ["Team session", "سيشن لفريق"], "intro": ["Tell us who the session is for and what you want them to do better.", "قول لنا السيشن لمين، وعايزهم يبقوا أحسن في إيه."]},
-  "course": {"label": ["Course for me", "كورس ليا"], "intro": ["Choose your course and we’ll send you the price, the dates and what you’ll learn.", "اختار الكورس، وهنبعتلك السعر والمواعيد وهتتعلم إيه."]},
-  "other": {"label": ["Something else", "حاجة تانية"], "intro": ["Describe it in your own words and we’ll tell you how we can help.", "احكي لنا بطريقتك، وإحنا نقولك نقدر نساعد إزاي."]}
+  "company": {
+   "label": [
+    "Company proposal",
+    "عرض لشركة"
+   ],
+   "intro": [
+    "Tell us about your company’s need and we’ll send you a proposal.",
+    "احكي لنا شركتك محتاجة إيه، وهنبعتلك عرض."
+   ]
+  },
+  "ai": {
+   "label": [
+    "AI for managers",
+    "الـAI للمديرين"
+   ],
+   "intro": [
+    "Tell us where your managers lose the most time, and we’ll suggest a session built on their work.",
+    "قول لنا مديرينك بيضيعوا وقتهم في إيه، وهنقترح عليك سيشن مبنية على شغلهم."
+   ]
+  },
+  "design": {
+   "label": [
+    "Course design",
+    "تصميم كورس"
+   ],
+   "intro": [
+    "Tell us what you have and what people should do better. We’ll reply with the next step and what we need from you.",
+    "قول لنا عندك إيه، والناس المفروض تبقى أحسن في إيه. وهنرد عليك بالخطوة الجاية واللي محتاجينه منك."
+   ]
+  },
+  "team": {
+   "label": [
+    "Team session",
+    "سيشن لفريق"
+   ],
+   "intro": [
+    "Tell us who the session is for and what you want them to do better.",
+    "قول لنا السيشن لمين، وعايزهم يبقوا أحسن في إيه."
+   ]
+  },
+  "course": {
+   "label": [
+    "Course for me",
+    "كورس ليا"
+   ],
+   "intro": [
+    "Choose your course and we’ll send you the price, the dates and what you’ll learn.",
+    "اختار الكورس، وهنبعتلك السعر والمواعيد وهتتعلم إيه."
+   ]
+  },
+  "other": {
+   "label": [
+    "Something else",
+    "حاجة تانية"
+   ],
+   "intro": [
+    "Describe it in your own words and we’ll tell you how we can help.",
+    "احكي لنا بطريقتك، وإحنا نقولك نقدر نساعد إزاي."
+   ]
+  }
  },
  "fields": {
   "company": [
-   {"name": "need", "type": "many", "required": true, "label": ["What do you need?", "محتاج إيه؟"], "options": [["Training sessions", "سيشنز تدريب"], ["Training content", "محتوى تدريبي"], ["SOPs", "SOPs"], ["A full learning solution", "حل تدريبي كامل"], ["Not sure yet", "لسه مش متأكد"]]},
-   {"name": "people", "type": "one", "required": true, "label": ["How many people?", "كام شخص؟"], "options": [["1 to 10", "من ١ لـ ١٠"], ["11 to 25", "من ١١ لـ ٢٥"], ["26 to 50", "من ٢٦ لـ ٥٠"], ["51 to 100", "من ٥١ لـ ١٠٠"], ["More than 100", "أكتر من ١٠٠"]]},
-   {"name": "goal", "type": "area", "required": true, "label": ["What do you want to improve?", "عايزين تحسنوا إيه؟"]},
-   {"name": "format", "type": "one", "label": ["Online or in person?", "أونلاين ولا حضوري؟"], "options": [["In person", "حضوري"], ["Online", "أونلاين"], ["Both", "الاتنين"], ["Not sure yet", "لسه مش متأكد"]]},
-   {"name": "language", "type": "one", "label": ["Training language", "لغة التدريب"], "options": [["Arabic", "العربي"], ["English", "الإنجليزي"], ["Both", "الاتنين"]]},
+   {
+    "name": "need",
+    "type": "many",
+    "required": true,
+    "label": [
+     "What do you need?",
+     "محتاج إيه؟"
+    ],
+    "options": [
+     [
+      "Training sessions",
+      "سيشنز تدريب"
+     ],
+     [
+      "Training content",
+      "محتوى تدريبي"
+     ],
+     [
+      "SOPs",
+      "SOPs"
+     ],
+     [
+      "A full learning solution",
+      "حل تدريبي كامل"
+     ],
+     [
+      "Not sure yet",
+      "لسه مش متأكد"
+     ]
+    ]
+   },
+   {
+    "name": "people",
+    "type": "one",
+    "required": true,
+    "label": [
+     "How many people?",
+     "كام شخص؟"
+    ],
+    "options": [
+     [
+      "1 to 10",
+      "من ١ لـ ١٠"
+     ],
+     [
+      "11 to 25",
+      "من ١١ لـ ٢٥"
+     ],
+     [
+      "26 to 50",
+      "من ٢٦ لـ ٥٠"
+     ],
+     [
+      "51 to 100",
+      "من ٥١ لـ ١٠٠"
+     ],
+     [
+      "More than 100",
+      "أكتر من ١٠٠"
+     ]
+    ]
+   },
+   {
+    "name": "goal",
+    "type": "area",
+    "required": true,
+    "label": [
+     "What do you want to improve?",
+     "عايزين تحسنوا إيه؟"
+    ]
+   },
+   {
+    "name": "format",
+    "type": "one",
+    "label": [
+     "Online or in person?",
+     "أونلاين ولا حضوري؟"
+    ],
+    "options": [
+     [
+      "In person",
+      "حضوري"
+     ],
+     [
+      "Online",
+      "أونلاين"
+     ],
+     [
+      "Both",
+      "الاتنين"
+     ],
+     [
+      "Not sure yet",
+      "لسه مش متأكد"
+     ]
+    ]
+   },
+   {
+    "name": "language",
+    "type": "one",
+    "label": [
+     "Training language",
+     "لغة التدريب"
+    ],
+    "options": [
+     [
+      "Arabic",
+      "العربي"
+     ],
+     [
+      "English",
+      "الإنجليزي"
+     ],
+     [
+      "Both",
+      "الاتنين"
+     ]
+    ]
+   },
    "when"
   ],
   "ai": [
-   {"name": "need", "type": "many", "required": true, "label": ["What takes most of your managers’ time?", "إيه أكتر حاجة بتاخد وقت مديرينك؟"], "options": [["Work that repeats every week", "شغل بيتكرر كل أسبوع"], ["Reports", "التقارير"], ["Rewriting what AI gives them", "تعديل اللي الـAI بيكتبه"], ["Checking AI’s mistakes", "مراجعة غلطات الـAI"], ["Hard conversations", "المحادثات الصعبة"], ["Using AI safely", "استخدام الـAI بأمان"], ["Another topic", "موضوع تاني"]]},
-   {"name": "people", "type": "one", "required": true, "label": ["How many managers?", "كام مدير؟"], "options": [["1 to 5", "من ١ لـ ٥"], ["6 to 15", "من ٦ لـ ١٥"], ["16 to 30", "من ١٦ لـ ٣٠"], ["More than 30", "أكتر من ٣٠"]]},
-   {"name": "tool", "type": "one", "label": ["Does your company have an approved AI tool?", "شركتكم عندها أداة AI معتمدة؟"], "options": [["Yes", "أيوه"], ["No", "لأ"], ["Not sure", "مش متأكد"]]},
+   {
+    "name": "need",
+    "type": "many",
+    "required": true,
+    "label": [
+     "What takes most of your managers’ time?",
+     "إيه أكتر حاجة بتاخد وقت مديرينك؟"
+    ],
+    "options": [
+     [
+      "Work that repeats every week",
+      "شغل بيتكرر كل أسبوع"
+     ],
+     [
+      "Reports",
+      "التقارير"
+     ],
+     [
+      "Rewriting what AI gives them",
+      "تعديل اللي الـAI بيكتبه"
+     ],
+     [
+      "Checking AI’s mistakes",
+      "مراجعة غلطات الـAI"
+     ],
+     [
+      "Hard conversations",
+      "المحادثات الصعبة"
+     ],
+     [
+      "Using AI safely",
+      "استخدام الـAI بأمان"
+     ],
+     [
+      "Another topic",
+      "موضوع تاني"
+     ]
+    ]
+   },
+   {
+    "name": "people",
+    "type": "one",
+    "required": true,
+    "label": [
+     "How many managers?",
+     "كام مدير؟"
+    ],
+    "options": [
+     [
+      "1 to 5",
+      "من ١ لـ ٥"
+     ],
+     [
+      "6 to 15",
+      "من ٦ لـ ١٥"
+     ],
+     [
+      "16 to 30",
+      "من ١٦ لـ ٣٠"
+     ],
+     [
+      "More than 30",
+      "أكتر من ٣٠"
+     ]
+    ]
+   },
+   {
+    "name": "tool",
+    "type": "one",
+    "label": [
+     "Does your company have an approved AI tool?",
+     "شركتكم عندها أداة AI معتمدة؟"
+    ],
+    "options": [
+     [
+      "Yes",
+      "أيوه"
+     ],
+     [
+      "No",
+      "لأ"
+     ],
+     [
+      "Not sure",
+      "مش متأكد"
+     ]
+    ]
+   },
    "when",
-   {"name": "goal", "type": "area", "label": ["Anything else we should know?", "في حاجة تانية نعرفها؟"]}
+   {
+    "name": "goal",
+    "type": "area",
+    "label": [
+     "Anything else we should know?",
+     "في حاجة تانية نعرفها؟"
+    ]
+   }
   ],
   "team": [
-   {"name": "need", "type": "many", "required": true, "label": ["Who is the session for?", "السيشن لمين؟"], "options": [["New hires", "موظفين جداد"], ["Team leads and managers", "تيم ليدرز ومديرين"], ["Trainers", "مدربين"], ["Learning and development", "فريق التعلم والتطوير"], ["Others", "غيرهم"]]},
-   {"name": "goal", "type": "area", "required": true, "label": ["What should they do better?", "عايزهم يبقوا أحسن في إيه؟"]},
-   {"name": "people", "type": "one", "required": true, "label": ["How many people?", "كام شخص؟"], "options": [["Up to 5", "لحد ٥"], ["6 to 10", "من ٦ لـ ١٠"], ["11 to 20", "من ١١ لـ ٢٠"], ["More than 20", "أكتر من ٢٠"]]},
-   {"name": "format", "type": "one", "label": ["Online or in person?", "أونلاين ولا حضوري؟"], "options": [["In person", "حضوري"], ["Online", "أونلاين"], ["Both", "الاتنين"], ["Not sure yet", "لسه مش متأكد"]]},
+   {
+    "name": "need",
+    "type": "many",
+    "required": true,
+    "label": [
+     "Who is the session for?",
+     "السيشن لمين؟"
+    ],
+    "options": [
+     [
+      "New hires",
+      "موظفين جداد"
+     ],
+     [
+      "Team leads and managers",
+      "تيم ليدرز ومديرين"
+     ],
+     [
+      "Trainers",
+      "مدربين"
+     ],
+     [
+      "Learning and development",
+      "فريق التعلم والتطوير"
+     ],
+     [
+      "Others",
+      "غيرهم"
+     ]
+    ]
+   },
+   {
+    "name": "goal",
+    "type": "area",
+    "required": true,
+    "label": [
+     "What should they do better?",
+     "عايزهم يبقوا أحسن في إيه؟"
+    ]
+   },
+   {
+    "name": "people",
+    "type": "one",
+    "required": true,
+    "label": [
+     "How many people?",
+     "كام شخص؟"
+    ],
+    "options": [
+     [
+      "Up to 5",
+      "لحد ٥"
+     ],
+     [
+      "6 to 10",
+      "من ٦ لـ ١٠"
+     ],
+     [
+      "11 to 20",
+      "من ١١ لـ ٢٠"
+     ],
+     [
+      "More than 20",
+      "أكتر من ٢٠"
+     ]
+    ]
+   },
+   {
+    "name": "format",
+    "type": "one",
+    "label": [
+     "Online or in person?",
+     "أونلاين ولا حضوري؟"
+    ],
+    "options": [
+     [
+      "In person",
+      "حضوري"
+     ],
+     [
+      "Online",
+      "أونلاين"
+     ],
+     [
+      "Both",
+      "الاتنين"
+     ],
+     [
+      "Not sure yet",
+      "لسه مش متأكد"
+     ]
+    ]
+   },
    "when"
   ],
   "course": [
-   {"name": "course", "type": "course", "required": true, "label": ["Which course?", "أنهي كورس؟"]},
-   {"name": "level", "type": "one", "label": ["Your experience with it", "خبرتك فيه"], "options": [["New to it", "لسه ببدأ"], ["Some experience", "عندي شوية خبرة"], ["Experienced", "عندي خبرة"]]},
-   {"name": "goal", "type": "area", "label": ["What do you want to be able to do?", "عايز توصل لإيه؟"]},
-   {"name": "times", "type": "many", "label": ["Times that suit you", "المواعيد اللي تناسبك"], "options": [["Weekday mornings", "الصبح في وسط الأسبوع"], ["Weekday evenings", "بالليل في وسط الأسبوع"], ["Weekends", "الويك إند"]]},
+   {
+    "name": "course",
+    "type": "course",
+    "required": true,
+    "label": [
+     "Which course?",
+     "أنهي كورس؟"
+    ]
+   },
+   {
+    "name": "level",
+    "type": "one",
+    "label": [
+     "Your experience with it",
+     "خبرتك فيه"
+    ],
+    "options": [
+     [
+      "New to it",
+      "لسه ببدأ"
+     ],
+     [
+      "Some experience",
+      "عندي شوية خبرة"
+     ],
+     [
+      "Experienced",
+      "عندي خبرة"
+     ]
+    ]
+   },
+   {
+    "name": "goal",
+    "type": "area",
+    "label": [
+     "What do you want to be able to do?",
+     "عايز توصل لإيه؟"
+    ]
+   },
+   {
+    "name": "times",
+    "type": "many",
+    "label": [
+     "Times that suit you",
+     "المواعيد اللي تناسبك"
+    ],
+    "options": [
+     [
+      "Weekday mornings",
+      "الصبح في وسط الأسبوع"
+     ],
+     [
+      "Weekday evenings",
+      "بالليل في وسط الأسبوع"
+     ],
+     [
+      "Weekends",
+      "الويك إند"
+     ]
+    ]
+   },
    "when"
   ],
   "other": [
-   {"name": "goal", "type": "area", "required": true, "label": ["What do you need?", "محتاج إيه؟"]},
+   {
+    "name": "goal",
+    "type": "area",
+    "required": true,
+    "label": [
+     "What do you need?",
+     "محتاج إيه؟"
+    ]
+   },
+   "when"
+  ],
+  "design": [
+   {
+    "name": "need",
+    "type": "one",
+    "required": true,
+    "label": [
+     "Where do you want to start?",
+     "عايز تبدأ منين؟"
+    ],
+    "options": [
+     [
+      "Design it",
+      "التصميم"
+     ],
+     [
+      "Build it",
+      "التنفيذ"
+     ],
+     [
+      "Fix it",
+      "تحسين كورس موجود"
+     ],
+     [
+      "Not sure yet",
+      "لسه مش متأكد"
+     ]
+    ]
+   },
+   {
+    "name": "goal",
+    "type": "area",
+    "required": true,
+    "label": [
+     "What should people do better after the course?",
+     "الناس المفروض تعمل إيه أحسن بعد الكورس؟"
+    ]
+   },
+   {
+    "name": "have",
+    "type": "many",
+    "label": [
+     "What do you have now?",
+     "عندك إيه دلوقتي؟"
+    ],
+    "options": [
+     [
+      "Slides",
+      "عرض"
+     ],
+     [
+      "Documents or a manual",
+      "ملفات أو دليل"
+     ],
+     [
+      "An older course",
+      "كورس قديم"
+     ],
+     [
+      "Someone who knows the subject",
+      "حد فاهم الموضوع كويس"
+     ],
+     [
+      "Nothing yet",
+      "لسه مفيش حاجة"
+     ]
+    ]
+   },
+   {
+    "name": "length",
+    "type": "one",
+    "label": [
+     "How long should the course be?",
+     "الكورس المفروض يبقى قد إيه؟"
+    ],
+    "options": [
+     [
+      "Up to 10 minutes",
+      "لحد ١٠ دقايق"
+     ],
+     [
+      "10 to 30 minutes",
+      "من ١٠ لـ ٣٠ دقيقة"
+     ],
+     [
+      "More than 30 minutes",
+      "أكتر من ٣٠ دقيقة"
+     ],
+     [
+      "Not sure yet",
+      "لسه مش متأكد"
+     ]
+    ]
+   },
+   {
+    "name": "tool",
+    "type": "one",
+    "label": [
+     "Which tool or format?",
+     "أنهي أداة أو شكل؟"
+    ],
+    "options": [
+     [
+      "Storyline",
+      "Storyline"
+     ],
+     [
+      "Mindsmith",
+      "Mindsmith"
+     ],
+     [
+      "Slides and documents",
+      "عرض وملفات"
+     ],
+     [
+      "No preference",
+      "مش فارقة"
+     ]
+    ]
+   },
+   {
+    "name": "language",
+    "type": "one",
+    "label": [
+     "Course language",
+     "لغة الكورس"
+    ],
+    "options": [
+     [
+      "Arabic",
+      "العربي"
+     ],
+     [
+      "English",
+      "الإنجليزي"
+     ],
+     [
+      "Both",
+      "الاتنين"
+     ]
+    ]
+   },
    "when"
   ]
  },
- "when": {"name": "when", "type": "one", "label": ["When?", "إمتى؟"], "options": [["As soon as possible", "في أقرب وقت"], ["Within a month", "خلال شهر"], ["In 1 to 3 months", "من شهر لـ ٣ شهور"], ["Just exploring", "بستكشف بس"]]}
+ "when": {
+  "name": "when",
+  "type": "one",
+  "label": [
+   "When?",
+   "إمتى؟"
+  ],
+  "options": [
+   [
+    "As soon as possible",
+    "في أقرب وقت"
+   ],
+   [
+    "Within a month",
+    "خلال شهر"
+   ],
+   [
+    "In 1 to 3 months",
+    "من شهر لـ ٣ شهور"
+   ],
+   [
+    "Just exploring",
+    "بستكشف بس"
+   ]
+  ]
+ }
 }

@@ -16,8 +16,8 @@ ADDRESS = SITE["address"].rstrip("/")
 TEXT = json.loads((SRC / "text.json").read_text(encoding="utf-8"))
 REQUEST = json.loads((SRC / "request.json").read_text(encoding="utf-8"))
 TOPICS = {}
-PAGES = {"home": "/", "about": "/about", "check": "/check", "request": "/request"}
-IN_SEARCH = ["home", "about"]
+PAGES = {"home": "/", "about": "/about", "design": "/course-design", "check": "/check", "request": "/request"}
+IN_SEARCH = ["home", "design", "about"]
 ARTICLES = "/articles"
 LANGUAGES = ["en", "ar"]
 NAME = ["L&D Solutions", "L&D Solutions"]
@@ -444,7 +444,7 @@ def build(out):
     for folder in (out, out / "ar"):
         for old in [folder / "articles.html", *(folder / "articles").glob("*.html")]:
             old.unlink(missing_ok=True)
-    files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "check": ("check.html", "ar/check.html")}
+    files = {"home": ("index.html", "ar.html"), "about": ("about.html", "ar/about.html"), "design": ("course-design.html", "ar/course-design.html"), "check": ("check.html", "ar/check.html")}
     for name, targets in files.items():
         page = resolve_requests(fill(name))
         for arabic, target in enumerate(targets):
