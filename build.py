@@ -359,6 +359,7 @@ def fill(name):
     icon = re.search(r'<svg viewBox="0 0 24 24".*?</svg>', page, re.S)
     parts = {
         "footer": lambda: (SRC / "footer.html").read_text(encoding="utf-8").strip(),
+        "course": lambda: (SRC / "course.html").read_text(encoding="utf-8").strip(),
         "courses": lambda: courses(icon.group()),
         "tracks": tracks,
         "articles": articles_section,

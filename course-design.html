@@ -70,8 +70,9 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .dull b{display:block;color:#1f4e9c;font-size:19px;margin-bottom:12px}.dull ul{list-style:disc;padding-inline-start:20px;display:grid;gap:6px}
 .mail{background:#fff;border-radius:10px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -30px #280a0f99}
 .mail .task{font-weight:700;font-size:19px;line-height:1.4;margin-bottom:16px}
-.mail button{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px 14px;border:1.5px solid #e1d8cf;border-radius:6px;background:#faf8f5;color:#3f151c;font:500 15px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer;transition:border-color .2s,background .2s;overflow-wrap:anywhere}
-.mail button:hover{border-color:#8b3042}.mail button.hit{background:#eccd91;border-color:#b98a2f}.mail button.ok{background:#eef3ec;border-color:#8fae93}
+.pick{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px 14px;border:1.5px solid #e1d8cf;border-radius:6px;background:#faf8f5;color:#3f151c;font:500 15px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer;transition:border-color .2s,background .2s;overflow-wrap:anywhere}
+.pick:hover{border-color:#8b3042}
+.mail button.hit{background:#eccd91;border-color:#b98a2f}.mail button.ok{background:#eef3ec;border-color:#8fae93}
 .mail .left{margin-top:18px;font-weight:700;color:#6a2230}.mail .why{min-height:5em;margin-top:6px;color:#5e3a3f}.mail [hidden]{display:none}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .ways li{display:flex;flex-direction:column;background:#f2efeb;border-radius:10px;padding:clamp(24px,2.6vw,34px)}
@@ -139,11 +140,11 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 </ul></div></div>
 <div><h3 data-other="بعد: موقف بتتصرف فيه">After: a situation to act in</h3>
 <div class="mail" id="mail"><p class="task" data-other="الإيميل ده وصلك حالاً. دوس على التلات علامات اللي بتقول إنه مزيّف.">This email just arrived. Tap the three signs that it’s fake.</p>
-<button type="button" data-sign="1" data-other="من: الدعم الفني، ⁦support@delta-home.help-desk.example⁩">From: IT Support &lt;support@delta-home.help-desk.example&gt;</button>
-<button type="button" data-fine="1" data-other="أهلاً سارة،">Hello Sara,</button>
-<button type="button" data-sign="2" data-other="الباسورد هينتهي خلال ٣٠ دقيقة. لو متصرفتيش دلوقتي، حسابك هيتقفل.">Your password expires in 30 minutes. If you don’t act now, your account will be closed.</button>
-<button type="button" data-sign="3" data-other="جدّدي من هنا: ⁦delta-home.login-check.example⁩">Renew it here: delta-home.login-check.example</button>
-<button type="button" data-fine="2" data-other="شكراً، فريق الدعم الفني">Thank you, the IT team</button>
+<button type="button" class="pick" data-sign="1" data-other="من: الدعم الفني، ⁦support@delta-home.help-desk.example⁩">From: IT Support &lt;support@delta-home.help-desk.example&gt;</button>
+<button type="button" class="pick" data-fine="1" data-other="أهلاً سارة،">Hello Sara,</button>
+<button type="button" class="pick" data-sign="2" data-other="الباسورد هينتهي خلال ٣٠ دقيقة. لو متصرفتيش دلوقتي، حسابك هيتقفل.">Your password expires in 30 minutes. If you don’t act now, your account will be closed.</button>
+<button type="button" class="pick" data-sign="3" data-other="جدّدي من هنا: ⁦delta-home.login-check.example⁩">Renew it here: delta-home.login-check.example</button>
+<button type="button" class="pick" data-fine="2" data-other="شكراً، فريق الدعم الفني">Thank you, the IT team</button>
 <p class="left"><span data-other="العلامات اللي لقيتها:">Signs found:</span> <span id="found">0</span></p>
 <div class="why" aria-live="polite"><p data-why="0" data-other="دوس على أي سطر.">Tap any line.</p>
 <p data-why="s1" hidden data-other="صح. اسم الشركة موجود في العنوان، بس العنوان نفسه مش بتاعها. بص على آخر جزء قبل النقطة الأخيرة.">Yes. The company’s name is in the address, but the address isn’t the company’s. Read it from the end.</p>
@@ -155,6 +156,225 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 </div></div></div>
 </div>
 </div></section>
+<style>
+.try{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:36px clamp(32px,5vw,76px);align-items:start}
+.try .say{color:#eadfd4}
+.course{color-scheme:light;display:flex;flex-direction:column;min-height:560px;padding:clamp(18px,2.8vw,36px);border-radius:10px;background:#fff;color:#3f151c;box-shadow:0 30px 60px -24px #1a0508cc;scroll-margin-top:84px}
+.course :focus-visible{outline-color:#6a2230}.course h3:focus{outline:none}
+.course [hidden]{display:none!important}
+.course .where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:#7d5055}.course .where b{color:#6a2230}
+.course .bar{height:5px;margin:10px 0 26px;border-radius:3px;background:#eee6de;overflow:hidden}.course .bar i{display:block;height:100%;width:12.5%;border-radius:3px;background:#6a2230;transition:width .35s}
+.course h3{font-size:clamp(23px,2.4vw,30px);line-height:1.25;color:#6a2230}:lang(ar) .course h3{line-height:1.45}
+.course .lead{margin-top:10px;max-width:40em}.course h4{margin:24px 0 0;font-size:17px;line-height:1.45}
+.course .lead+.ask,.course .letter+.ask{margin-top:18px}
+.course .goals{display:grid;gap:10px;margin-top:12px}.course .goals li{display:grid;grid-template-columns:26px minmax(0,1fr)}.course .goals li::before{content:"";width:11px;height:11px;margin-top:8px;border-radius:3px;background:#d9b46a}
+.course .note{margin-top:22px;color:#7d5055}
+.letter{margin-top:20px;border:1.5px solid #e1d8cf;border-radius:8px;overflow:hidden;font-size:15px;overflow-wrap:anywhere}
+.letter .from{padding:12px 16px;background:#f2efeb}.letter .from b{display:block}.letter .text{display:grid;gap:8px;padding:14px 16px}
+.pick.right,.pick.wrong,.course label.right,.course label.wrong{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pick.right,.course label.right{background:#eef3ec;border-color:#5f8a66}.pick.wrong,.course label.wrong{background:#faeeec;border-color:#a8434f}
+.pick.right::after,.course label.right::after{content:"✓" / "";font-weight:800;color:#3c6a44}.pick.wrong::after,.course label.wrong::after{content:"✕" / "";font-weight:800;color:#a8434f}
+.course .back-talk p{scroll-margin-bottom:90px;margin-top:14px;padding:12px 16px;border-radius:6px;background:#f2efeb}.course .back-talk p.yes{background:#eef3ec}
+.inbox{display:grid;gap:14px;margin-top:20px}.inbox .ask{border:1.5px solid #e1d8cf;border-radius:8px;padding:14px 16px;font-size:15px;overflow-wrap:anywhere}
+.inbox .from{font-weight:700}.inbox .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.inbox .pick{margin:0;text-align:center;justify-content:center}
+.course label.pick{display:flex;gap:12px;align-items:flex-start}.course label.pick input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#6a2230}.course label.pick span{flex:1}
+.course label.pick:has(:focus-visible){outline:3px solid #6a2230;outline-offset:3px}.course label.pick input:focus-visible{outline:none}
+.course .check{margin-top:14px}
+.course button.btn{cursor:pointer}.course .btn.quiet{background:none;color:#6a2230;border-color:#6a223055}.course .btn.quiet:hover{background:#f2efeb}
+.course .walk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px}.course .walk .btn:last-child{margin-inline-start:auto}
+.score{margin-top:22px;font-weight:700}
+.marks{margin-top:8px}.marks li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;min-height:52px;padding:6px 0;border-top:1px solid #3f151c26}
+.marks small{font-size:14px;color:#7d5055}.marks button{min-height:44px;padding:0 4px;border:0;background:none;color:#6a2230;font:700 14px Alexandria,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.marks div{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+@media(max-width:980px){.try{grid-template-columns:minmax(0,1fr)}.course{min-height:0}}
+@media(max-width:480px){.course{margin-inline:-6px}.course .where{font-size:13px}.course #want,.course #again{width:100%}}
+</style>
+<section class="band velvet" id="course"><div class="in try">
+<div><h2 data-other="كمّل، وجرّب الكورس القصير">Keep going with a short course</h2>
+<p class="say" data-other="الإيميل اللي فوق تمرين واحد. ده كورس كامل في خمس دقايق تقريباً: تتأكد من إيه، وتسأل مين، وتعمل إيه لو غلطت.">The email above is one exercise. This is a whole course in about five minutes: what to check, who to ask, and what to do after a mistake.</p>
+<p class="say" data-other="ده نموذج تدريبي عملناه للصفحة دي، بشركة خيالية.">It’s a practice sample we made for this page, with an invented company.</p></div>
+<div class="course" id="player" role="group" aria-label="Practice course: Is this email real?" data-other-aria-label="كورس تدريبي: الإيميل ده حقيقي؟">
+<div class="where"><b data-other="نموذج تدريبي، شركة خيالية">Practice sample, invented company</b><span><span data-other="شاشة">Screen</span> <span id="at">1 / 8</span></span></div>
+<div class="bar" aria-hidden="true"><i></i></div>
+
+<div data-screen><h3 tabindex="-1" data-other="الإيميل ده حقيقي؟">Is this email real?</h3>
+<p class="lead" data-other="أول أسبوع ليك في حسابات «دلتا هوم»، شركة أثاث من خيالنا. الإيميلات كتير من بدري، ومش كلها صادقة.">It’s your first week in the accounts team at Delta Home, a furniture company we invented. Your inbox fills up early, and not every email is honest.</p>
+<h4 data-other="بعد الكورس هتقدر:">After this course you can:</h4>
+<ul class="goals"><li><span data-other="تقرا عنوان الإيميل وتعرف مين اللي باعته فعلاً">Read an address and see who really sent the email</span></li><li><span data-other="تتأكد من أي طلب غريب قبل ما تنفذه">Check a strange request before you act on it</span></li><li><span data-other="تبلّغ عن المزيّف، حتى لو دوست على اللينك">Report a fake, even after you clicked</span></li></ul>
+<p class="note" data-other="ست مواقف. اختار، وشوف إيه اللي هيحصل، وجرّب تاني زي ما تحب.">Six situations. Choose, see what happens, and try again as often as you like.</p></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="مين اللي باعته فعلاً؟">Who really sent it?</h3>
+<p class="lead" data-other="عنوان دلتا هوم الأصلي هو ⁦delta-home.example⁩. أربع إيميلات بتقول إنها من جوه الشركة. أنهي واحد فيهم كلامه صح؟">Delta Home’s own address is delta-home.example. Four emails say they come from inside the company. Which one really does?</p>
+<div class="ask">
+<button type="button" class="pick" data-key="a"><bdi dir="ltr">payroll@delta-home.staff-pay.example</bdi></button>
+<button type="button" class="pick" data-key="b"><bdi dir="ltr">it@delta-horne.example</bdi></button>
+<button type="button" class="pick" data-key="c" data-ok><bdi dir="ltr">hr@people.delta-home.example</bdi></button>
+<button type="button" class="pick" data-key="d"><bdi dir="ltr">news@delta-home-team.example</bdi></button>
+<div class="back-talk" aria-live="polite">
+<p data-for="a" hidden data-other="مش ده. اقرا من الآخر: صاحب العنوان هنا هو ⁦staff-pay.example⁩. أي حد يقدر يحط ⁦delta-home⁩ قبل عنوانه.">Not this one. Read it from the end: the owner here is staff-pay.example. Anyone can put “delta-home” in front of their own address.</p>
+<p data-for="b" hidden data-other="بص تاني بالراحة. مكتوب ⁦delta-horne⁩، يعني حرفين r وn مكان حرف m.">Look again, slowly. It says “delta-horne”, with an r and an n in place of the m.</p>
+<p data-for="c" class="yes" hidden data-other="صح. آخر العنوان هو ⁦delta-home.example⁩، يعني الشركة نفسها، و⁦people⁩ قسم جواها. آخر العنوان هو اللي بيقولك مين صاحبه.">Yes. It ends in delta-home.example, which is the company, and “people” is a part of it. The end of an address tells you who owns it.</p>
+<p data-for="d" hidden data-other="مش ده. ⁦delta-home-team.example⁩ عنوان تاني خالص. الكلمة الزيادة خلته بتاع حد تاني.">Not this one. delta-home-team.example is a different address. The extra word makes it someone else’s.</p>
+</div></div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="أربع إيميلات قبل القهوة">Four emails before coffee</h3>
+<p class="lead" data-other="اقرا كل واحد وقرر: عادي، ولا تتأكد الأول؟">Read each one and decide: is it fine, or do you check first?</p>
+<div class="inbox">
+<div class="ask" data-once role="group" aria-labelledby="in1"><p class="from" id="in1"><bdi dir="ltr">hr@delta-home.example</bdi></p><p data-other="قايمة الإجازات الجديدة على صفحة الموظفين. افتحها زي ما متعود.">The new holiday list is on the staff page. Open it the way you usually do.</p>
+<div class="two"><button type="button" class="pick" data-ok data-other="عادي">It’s fine</button><button type="button" class="pick" data-other="أتأكد الأول">Check first</button></div>
+<div class="back-talk" aria-live="polite"><p data-for="any" hidden data-other="عادي. العنوان صح، ومحدش بيستعجلك ولا بيطلب منك تدوس على لينك.">It’s fine. The address is right, and nobody rushes you or sends you to a link.</p></div></div>
+<div class="ask" data-once role="group" aria-labelledby="in2"><p class="from" id="in2"><bdi dir="ltr">parcel@quick-parcel.pay-fee.example</bdi></p><p data-other="الطرد بتاعك مستني. ادفع مبلغ بسيط خلال ساعتين، وإلا هيرجع.">Your parcel is waiting. Pay a small fee in the next two hours or it goes back.</p>
+<div class="two"><button type="button" class="pick" data-other="عادي">It’s fine</button><button type="button" class="pick" data-ok data-other="أتأكد الأول">Check first</button></div>
+<div class="back-talk" aria-live="polite"><p data-for="any" hidden data-other="اتأكد الأول. بيستعجلك، وعايزك تدفع لحد متعرفوش. لو مستني طرد، افتح موقع المحل بنفسك وشوف طلبك.">Check first. It rushes you, and wants money for someone you don’t know. If you’re expecting a parcel, open the shop’s own site and look up your order.</p></div></div>
+<div class="ask" data-once role="group" aria-labelledby="in3"><p class="from" id="in3"><bdi dir="ltr">accounts@nile-wood.example</bdi></p><p data-other="(مورّد تعرفه، وده عنوانه الصح) حسابنا في البنك اتغير. حوّلوا فلوس الشهر ده على الحساب الجديد.">(A supplier you know, and the address is right) Our bank account has changed. Please send this month’s payment to the new one.</p>
+<div class="two"><button type="button" class="pick" data-other="عادي">It’s fine</button><button type="button" class="pick" data-ok data-other="أتأكد الأول">Check first</button></div>
+<div class="back-talk" aria-live="polite"><p data-for="any" hidden data-other="اتأكد الأول، حتى لو العنوان صح. إيميل المورّد نفسه ممكن يتسرق. كلّمهم على الرقم اللي عندك من قبل كده.">Check first, even with the right address. Someone can steal a supplier’s email account. Call them on the number you already have.</p></div></div>
+<div class="ask" data-once role="group" aria-labelledby="in4"><p class="from" id="in4"><bdi dir="ltr">omar@delta-home.example</bdi></p><p data-other="دي ملاحظات اجتماع امبارح اللي طلبتها مني.">Here are the notes you asked me for after yesterday’s meeting.</p>
+<div class="two"><button type="button" class="pick" data-ok data-other="عادي">It’s fine</button><button type="button" class="pick" data-other="أتأكد الأول">Check first</button></div>
+<div class="back-talk" aria-live="polite"><p data-for="any" hidden data-other="عادي. العنوان صح، وإنت اللي طلبت الملاحظات من عمر.">It’s fine. The address is right, and you asked Omar for the notes yourself.</p></div></div>
+</div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="مديرك عايز خدمة">Your manager needs a favor</h3>
+<div class="letter"><div class="from"><b data-other="كريم، مديرك">Karim, your manager</b><bdi dir="ltr">karim.manager@mail-box.example</bdi></div>
+<div class="text"><p data-other="أنا في اجتماع ومش هعرف أتكلم. اشتري خمس كروت هدايا لعميل، وابعتلي الأكواد قبل الضهر.">I’m in a meeting and can’t talk. Buy five gift cards for a client and send me the codes before noon.</p><p data-other="خلّي الموضوع بيننا دلوقتي.">Keep it between us for now.</p></div></div>
+<div class="ask" role="group" aria-labelledby="q4"><h4 id="q4" data-other="هتعمل إيه؟">What do you do?</h4>
+<button type="button" class="pick" data-key="a" data-other="أرد على الإيميل وأسأله: إنت كريم فعلاً؟">Reply to the email and ask if it’s really Karim</button>
+<button type="button" class="pick" data-key="b" data-ok data-other="أكلم كريم على الرقم اللي عندي">Call Karim on the number you already have</button>
+<button type="button" class="pick" data-key="c" data-other="أشتري الكروت، ده المدير ومستعجل">Buy the cards, because the manager is in a hurry</button>
+<button type="button" class="pick" data-key="d" data-other="أمسح الإيميل وأكمل شغلي">Delete it and get back to work</button>
+<div class="back-talk" aria-live="polite">
+<p data-for="a" hidden data-other="الرد هيروح للي كتب الإيميل، وأكيد هيقولك أيوه. وصّل لكريم بطريقة تانية.">Your reply goes to whoever wrote the email, and they’ll say yes. Reach Karim another way.</p>
+<p data-for="b" class="yes" hidden data-other="صح. كريم رد عليك ومش فاهم إنت بتتكلم عن إيه. مكالمة واحدة وفّرت تمن الكروت. دلوقتي بلّغ الدعم الفني.">Yes. Karim picks up and has no idea what you mean. One call saved the price of five cards. Now tell IT.</p>
+<p data-for="c" hidden data-other="الأكواد اتصرفت في دقايق، وكريم مطلبش حاجة. أي حد يقدر يكتب اسم مديرك. خد بالك من الاستعجال ومن «خليها بيننا».">The codes are spent within minutes, and Karim never asked for them. Anyone can write your manager’s name. Watch for the rush and the secret.</p>
+<p data-for="d" hidden data-other="إنت في أمان، بس نفس الإيميل ممكن يوصل لزميلك. اتأكد من كريم، وبعدين بلّغ.">You’re safe, but the same email may reach a colleague. Check with Karim, then report it.</p>
+</div></div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="دوست على اللينك">You clicked</h3>
+<p class="lead" data-other="يوم زحمة. فتحت لينك وكتبت الباسورد، وبعدها خدت بالك إن الصفحة مش بتاعة دلتا هوم.">It’s a busy day. You opened a link and typed your password. Then you noticed that the page wasn’t Delta Home’s.</p>
+<div class="ask" role="group" aria-labelledby="q5"><h4 id="q5" data-other="هتعمل إيه دلوقتي؟">What do you do now?</h4>
+<button type="button" class="pick" data-key="a" data-other="أقفل الصفحة وأمسح الإيميل">Close the page and delete the email</button>
+<button type="button" class="pick" data-key="b" data-other="أغيّر الباسورد ومقولش لحد">Change the password and keep it to yourself</button>
+<button type="button" class="pick" data-key="c" data-other="أستنى، ولو حصل حاجة أبلّغ">Wait, and report it if something happens</button>
+<button type="button" class="pick" data-key="d" data-ok data-other="أبلّغ الدعم الفني حالاً وأغيّر الباسورد">Tell IT right away and change the password</button>
+<div class="back-talk" aria-live="polite">
+<p data-for="a" hidden data-other="الصفحة راحت، بس الباسورد لسه معاهم. لازم حد يعرف، وبسرعة.">The page is gone, but they still have your password. Someone needs to know, and soon.</p>
+<p data-for="b" hidden data-other="تغيير الباسورد صح، بس مش كفاية. الدعم الفني يقدر يشوف إيه اللي اتفتح وينبّه الباقيين. قول لهم.">Changing it is right, but it isn’t enough. IT can check what was opened and warn everyone else. Tell them.</p>
+<p data-for="c" hidden data-other="ساعتها هيكون الوقت اتأخر. أول دقايق هي الأهم.">By then it’s late. The first minutes matter most.</p>
+<p data-for="d" class="yes" hidden data-other="صح. قول لهم حصل إيه وإمتى، وغيّر الباسورد من الصفحة الأصلية، وفي أي مكان تاني بتستخدمه فيه. الغلطة بتحصل، والسرعة بتصلّحها.">Yes. Say what happened and when. Change the password on the real page, and anywhere else you use it. Mistakes happen, and a fast report limits the harm.</p>
+</div></div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="بلاغ يفيد">A report that helps</h3>
+<p class="lead" data-other="بتبلّغ الدعم الفني عن الإيميل المزيّف.">You’re reporting the fake email to IT.</p>
+<div class="ask" data-many role="group" aria-labelledby="q6"><h4 id="q6" data-other="هتبعت لهم إيه؟ اختار كل اللي يفيد.">What do you send them? Choose everything that helps.</h4>
+<label class="pick"><input type="checkbox" data-ok><span data-other="الإيميل نفسه، بالطريقة اللي الدعم الفني طالبها">The email itself, sent the way IT asks for it</span></label>
+<label class="pick"><input type="checkbox" data-key="pass"><span data-other="الباسورد بتاعي، عشان يجربوا الحساب">Your password, so they can test your account</span></label>
+<label class="pick"><input type="checkbox" data-ok><span data-other="وصل إمتى">When it arrived</span></label>
+<label class="pick"><input type="checkbox" data-key="copy"><span data-other="نسخة لكل زمايلي، عشان ياخدوا بالهم">A copy to all your colleagues, so they’re careful</span></label>
+<label class="pick"><input type="checkbox" data-ok><span data-other="أنا عملت إيه: فتحته، أو دوست، أو كتبت حاجة">What you did: opened it, clicked, or typed something</span></label>
+<button type="button" class="btn deep check"><span data-other="شوف إجابتك">Check your answer</span></button>
+<div class="back-talk" aria-live="polite">
+<p data-for="none" hidden data-other="اختار حاجة واحدة على الأقل.">Choose at least one.</p>
+<p data-for="pass" hidden data-other="شيل الباسورد. الدعم الفني مش محتاجه، ومحدش المفروض يطلبه منك.">Leave the password out. IT doesn’t need it, and nobody should ask you for it.</p>
+<p data-for="copy" hidden data-other="متبعتش الإيميل لزمايلك، حد فيهم هيدوس عليه. سيب التنبيه للدعم الفني.">Don’t pass the email around, because someone will click it. Let IT send the warning.</p>
+<p data-for="missing" hidden data-other="لسه ناقص حاجة مفيدة. فكّر: الدعم الفني هيسألك عن إيه الأول؟">Something useful is still missing. What would IT ask you first?</p>
+<p data-for="ok" class="yes" hidden data-other="صح. الإيميل، ووصل إمتى، وإنت عملت إيه. كده الدعم الفني يقدر يتصرف على طول.">Yes. The email, the time and what you did. With those, IT can act right away.</p>
+</div></div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="آخر إيميل، من غير مساعدة">One last email, no hints</h3>
+<div class="letter"><div class="from"><b data-other="مرتبات دلتا هوم">Delta Home Payroll</b><bdi dir="ltr">payroll@delta-home.pay-update.example</bdi></div>
+<div class="text"><p data-other="أهلاً، معرفناش نحوّل مرتب الشهر ده. أكّد بيانات البنك قبل الساعة ٣ النهارده، وإلا هيتأجل للشهر الجاي.">Hello, we couldn’t send this month’s salary. Confirm your bank details before 3 pm today, or it moves to next month.</p><p data-other="حدّث بياناتك هنا: ⁦delta-home.pay-update.example/bank⁩">Update them here: delta-home.pay-update.example/bank</p></div></div>
+<div class="ask" role="group" aria-labelledby="q7"><h4 id="q7" data-other="إيه اللي بيثبت إنه مش من دلتا هوم؟">What proves that it isn’t from Delta Home?</h4>
+<button type="button" class="pick" data-key="a" data-other="بيستعجلك">It asks you to hurry</button>
+<button type="button" class="pick" data-key="b" data-other="مش مكتوب فيه اسمك">It doesn’t use your name</button>
+<button type="button" class="pick" data-key="c" data-ok data-other="العنوان آخره ⁦pay-update.example⁩">The address ends in pay-update.example</button>
+<div class="back-talk" aria-live="polite">
+<p data-for="a" hidden data-other="ده سبب إنك تهدى، بس الإيميل الحقيقي كمان ممكن يكون مستعجل. دوّر على حاجة ميقدرش يداريها.">That’s a reason to slow down, but real emails can be urgent too. Look for the part it can’t hide.</p>
+<p data-for="b" hidden data-other="إيميلات حقيقية كتير بتبدأ كده. دوّر على حاجة ميقدرش يداريها.">Plenty of real emails start like that. Look for the part it can’t hide.</p>
+<p data-for="c" class="yes" hidden data-other="صح. صاحب العنوان هو ⁦pay-update.example⁩، واللينك بيودّي على نفس المكان.">Yes. The owner is pay-update.example, and the link goes to the same place.</p>
+</div></div>
+<div class="ask" role="group" aria-labelledby="q8"><h4 id="q8" data-other="هتعمل فيه إيه؟">What do you do with it?</h4>
+<button type="button" class="pick" data-key="a" data-ok data-other="أبلّغ الدعم الفني، وأسأل المرتبات بالطريقة اللي متعود عليها">Report it to IT, and ask payroll the way you usually do</button>
+<button type="button" class="pick" data-key="b" data-other="أفتح اللينك وأشوف الصفحة شكلها حقيقي ولا لأ">Open the link to see if the page looks real</button>
+<button type="button" class="pick" data-key="c" data-other="أبعت بيانات البنك في رد على الإيميل، من غير ما أفتح اللينك">Send your bank details in a reply, without opening the link</button>
+<div class="back-talk" aria-live="polite">
+<p data-for="a" class="yes" hidden data-other="صح. اتأكدت بطريقة تانية، والدعم الفني يقدر يحمي باقي الفريق.">Yes. You checked another way, and IT can protect the rest of the team.</p>
+<p data-for="b" hidden data-other="الصفحة المزيّفة ممكن تكون نسخة طبق الأصل. شكلها مش هيقولك حاجة.">A fake page can look exactly like the real one. Its looks won’t tell you.</p>
+<p data-for="c" hidden data-other="البيانات هتوصل لنفس الناس، باللينك أو من غيره.">The details reach the same people, with or without the link.</p>
+</div></div></div>
+
+<div data-screen hidden><h3 tabindex="-1" data-other="تلات عادات تاخدهم معاك الشغل">Three habits to take to work</h3>
+<ul class="goals"><li><span data-other="اقرا العنوان من الآخر.">Read the address from the end.</span></li><li><span data-other="اتأكد من أي طلب غريب بطريقة تانية: مكالمة، أو صفحة تفتحها بنفسك.">Check a strange request another way: with a call, or on a page you open yourself.</span></li><li><span data-other="بلّغ على طول، حتى لو دوست على اللينك.">Report it right away, even if you clicked.</span></li></ul>
+<p class="score"><span data-other="صح من أول مرة:">Right the first time:</span> <span id="score"></span></p>
+<ul class="marks" id="marks"></ul>
+<p class="note" data-other="الكورس بتاعكم هيكون بإيميلات شركتكم، وقواعدكم، ومواقف من شغلكم.">Your own course would use your company’s emails, your rules and situations from your work.</p></div>
+
+<template id="mark"><li><span class="name"></span><div><small data-mark="first" data-other="من أول مرة">First time</small><small data-mark="later" data-other="بعد كذا محاولة">After another try</small><small data-mark="open" data-other="لسه مخلصتش">Not finished</small><button type="button"><span data-other="جرّبها تاني">Practice it</span></button></div></li></template>
+<div class="walk"><button type="button" class="btn quiet" id="back" hidden><span data-other="السابق">Back</span></button><button type="button" class="btn quiet" id="again" hidden><span data-other="ابدأ من الأول">Start again</span></button><button type="button" class="btn deep" id="next"><span data-say="start" data-other="ابدأ">Start</span><span data-say="skip" hidden data-other="عدّي دي">Skip this one</span><span data-say="next" hidden data-other="التالي">Next</span><span data-say="end" hidden data-other="شوف النتيجة">See how you did</span></button><a class="btn deep" id="want" href="/request?for=design" hidden data-other-href="/ar/request?for=design"><span data-other="اطلب كورس زي ده">Ask for a course like this</span></a></div>
+</div>
+</div></section>
+<script>
+{
+const box=document.getElementById('player'),$=id=>document.getElementById(id),screens=[...box.querySelectorAll('[data-screen]')],last=screens.length-1;
+const digits=n=>document.documentElement.lang==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
+const asks=i=>[...screens[i].querySelectorAll('.ask')],done=i=>asks(i).every(a=>a.dataset.done),missed=new Set();
+let at=0,review=false;
+// One row for each situation on the last screen, named after the screen's own heading.
+const rows=screens.slice(1,last).map((s,n)=>{
+  const li=$('mark').content.firstElementChild.cloneNode(true),name=li.querySelector('.name'),h=s.querySelector('h3');
+  name.id=`mark${n}`;name.textContent=h.textContent;name.dataset.other=h.dataset.other;
+  const b=li.querySelector('button');b.setAttribute('aria-describedby',name.id);
+  b.onclick=()=>{clear(n+1);review=true;go(n+1)};
+  $('marks').append(li);return li;
+});
+const talk=(ask,...keys)=>ask.querySelectorAll('[data-for]').forEach(p=>p.hidden=!keys.includes(p.dataset.for));
+const color=(el,kind)=>{el.classList.remove('right','wrong');if(kind)el.classList.add(kind)};
+function clear(i){asks(i).forEach(a=>{delete a.dataset.done;talk(a);a.querySelectorAll('.pick').forEach(p=>{color(p);p.removeAttribute('aria-pressed');p.removeAttribute('aria-disabled')});a.querySelectorAll('input').forEach(x=>x.checked=false)})}
+function paint(){
+  $('at').textContent=digits(`${at+1} / ${screens.length}`);
+  box.querySelector('.bar i').style.width=`${(at+1)/screens.length*100}%`;
+  const say=!at?'start':!done(at)?'skip':review||at===last-1?'end':'next';
+  $('next').querySelectorAll('[data-say]').forEach(x=>x.hidden=x.dataset.say!==say);
+  $('next').classList.toggle('quiet',say==='skip');$('next').classList.toggle('deep',say!=='skip');
+  $('next').hidden=at===last;$('back').hidden=!at||at===last;$('again').hidden=$('want').hidden=at!==last;
+  rows.forEach((li,n)=>{const mark=!done(n+1)?'open':missed.has(n+1)?'later':'first';li.querySelectorAll('[data-mark]').forEach(x=>x.hidden=x.dataset.mark!==mark);li.querySelector('button').hidden=mark==='first'});
+  $('score').textContent=digits(`${rows.filter((_,n)=>done(n+1)&&!missed.has(n+1)).length} / ${rows.length}`);
+}
+function go(to){
+  at=to;if(at===last)review=false;
+  screens.forEach((s,i)=>s.hidden=i!==at);paint();
+  screens[at].querySelector('h3').focus({preventScroll:true});
+  box.scrollIntoView({block:'start'});
+}
+$('next').onclick=()=>go(review?last:at+1);
+$('back').onclick=()=>go(at-1);
+$('again').onclick=()=>{screens.forEach((_,i)=>clear(i));missed.clear();go(0)};
+box.addEventListener('click',e=>{
+  const pick=e.target.closest('button.pick'),check=e.target.closest('.check'),ask=e.target.closest('.ask');
+  if(!ask||ask.dataset.done||!pick&&!check)return;
+  let good;
+  if(check){
+    const boxes=[...ask.querySelectorAll('input')],chosen=boxes.filter(x=>x.checked),bad=chosen.filter(x=>!('ok' in x.dataset));
+    boxes.forEach(x=>color(x.closest('.pick'),x.checked?'ok' in x.dataset?'right':'wrong':''));
+    if(!chosen.length){talk(ask,'none');return}
+    good=!bad.length&&boxes.every(x=>x.checked===('ok' in x.dataset));
+    talk(ask,...good?['ok']:bad.length?bad.map(x=>x.dataset.key):['missing']);
+  }else{
+    good='ok' in pick.dataset;
+    ask.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-pressed',p===pick));
+    color(pick,good?'right':'wrong');
+    if('once' in ask.dataset)color(ask.querySelector('[data-ok]'),'right');
+    talk(ask,'once' in ask.dataset?'any':pick.dataset.key);
+  }
+  if(!good)missed.add(at);
+  if(good||'once' in ask.dataset){ask.dataset.done='1';ask.querySelectorAll('button.pick').forEach(p=>p.setAttribute('aria-disabled','true'))}
+  paint();
+  ask.querySelector('[data-for]:not([hidden])').scrollIntoView({block:'nearest'});
+});
+// After a right answer the boxes stay as they are, and a changed box loses its old color.
+box.addEventListener('change',e=>{const ask=e.target.closest('.ask');if(ask.dataset.done)e.target.checked=!e.target.checked;else color(e.target.closest('.pick'))});
+document.addEventListener('mm-language',paint);paint();
+}
+</script>
 <section class="band light" id="ways"><div class="in">
 <h2 data-other="تلات طرق تبدأ بيها">Three ways to start</h2>
 <ul class="ways">
@@ -173,7 +393,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 <a href="/samples/workbook.webp"><img src="/samples/workbook.webp" width="910" height="1287" alt="Workbook page with a key idea, an example and space to write" data-other-alt="صفحة من الكتيب فيها فكرة ومثال ومكان للكتابة" loading="lazy"><span data-other="كتيب الناس بتكتب فيه">A workbook people write in</span></a>
 <a href="/samples/customer-service-quick-guide.pdf"><img src="/samples/quick-guide.webp" width="909" height="1287" alt="One-page quick guide for customer service" data-other-alt="دليل سريع لخدمة العملاء في صفحة واحدة" loading="lazy"><span data-other="دليل سريع، افتح الـPDF">A quick guide, open the PDF</span></a>
 </div>
-<div class="more"><a class="btn deep" href="/#sample" data-other-href="/ar#sample"><span data-other="جرّب سؤال من كورس لينا">Try a question from our course</span></a></div>
+<div class="more"><a class="btn deep" href="#course"><span data-other="جرّب الكورس القصير">Try the short course</span></a><a class="btn line" href="/#sample" data-other-href="/ar#sample"><span data-other="جرّب سؤال من كورس لينا">Try a question from our course</span></a></div>
 </div></section>
 <section class="band velvet" id="steps"><div class="in">
 <h2 data-other="بنشتغل إزاي">How it works</h2>
