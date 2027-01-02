@@ -92,14 +92,14 @@ form .trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;ove
 <main>
 <p class="testbar" id="testbar" hidden data-ar="نسخة تجربة: التصويت والمشاركات هنا مش بتتحفظ.">Test copy: votes and posts here aren’t saved.</p>
 <section class="band velvet"><div class="in week">
-<div><p class="kind" data-ar="سؤال الأسبوع">Question of the week</p><h1 id="ask"></h1>
+<div><p class="kind" id="kind" data-ar="سؤال الأسبوع">Question of the week</p><h1 id="ask"></h1>
 <p class="big" data-ar="مفيش إجابة واحدة صح. صوّت، وبعدين قول لنا السبب.">There’s no single right answer. Vote, then tell us why.</p></div>
 <div class="vote"><h2 data-ar="أنت هتعمل إيه؟">What would you do?</h2><div id="options"></div><small id="total" role="status"></small></div>
 </div></section>
 <section class="band light"><div class="in sides">
 <div><h2 data-ar="الإجابات">Answers</h2><ul class="posts" id="answers"></ul></div>
 <div id="side"><form id="form" novalidate><h2 data-ar="شارك معانا">Share yours</h2>
-<fieldset class="pick"><legend class="trap" data-ar="نوع المشاركة">What are you sharing?</legend><label><input type="radio" name="kind" value="answer" checked><span data-ar="إجابتي على سؤال الأسبوع">My answer this week</span></label><label><input type="radio" name="kind" value="idea"><span data-ar="فكرة أو حاجة جديدة">An idea or something new</span></label></fieldset>
+<fieldset class="pick"><legend class="trap" data-ar="نوع المشاركة">What are you sharing?</legend><label><input type="radio" name="kind" value="answer" checked><span data-ar="إجابتي على السؤال">My answer to the question</span></label><label><input type="radio" name="kind" value="idea"><span data-ar="فكرة أو حاجة جديدة">An idea or something new</span></label></fieldset>
 <label class="f" for="c-text" id="l-text"></label><textarea id="c-text" maxlength="800" dir="auto"></textarea><p class="count" id="count"></p>
 <label class="f"><span data-ar="اسمك أو اسم مستعار">Your name or a nickname</span><input type="text" id="c-name" maxlength="60" autocomplete="nickname"></label>
 <label class="f"><span data-ar="بتشتغل إيه؟">What do you do?</span> <small data-ar="(اختياري)">(optional)</small><input type="text" id="c-job" maxlength="80" autocomplete="organization-title"></label>
@@ -125,8 +125,10 @@ form .trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;ove
 {
 const SEND={{community_to}},Q={{community}},$=i=>document.getElementById(i),L=()=>document.documentElement.lang==='ar'?1:0;
 const num=n=>L()?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
-const T={text:{answer:['Your answer, and why','إجابتك، وليه'],idea:['Your idea: what is it, and what did it change?','فكرتك: إيه هي، وغيّرت إيه؟']},none:{answer:['Nobody has answered yet. Yours could be the first.','لسه محدش جاوب. ممكن تبقى أول واحد.'],idea:['No ideas here yet. Share the one that worked for you.','لسه مفيش أفكار هنا. شارك الفكرة اللي نفعت معاك.']},first:['Vote to see what others chose.','صوّت عشان تشوف الباقي اختار إيه.'],votes:n=>[n===1?'1 vote so far':`${n} votes so far`,`عدد الأصوات لحد دلوقتي: ${num(n)}`],reply:['L&D Solutions replied:','رد L&D Solutions:'],ours:['L&D Solutions, to get us started','L&D Solutions، عشان نبدأ'],need:['Write a few words and your name.','اكتب كلمتين واسمك.'],mail:['Check the email address, or leave it empty.','راجع الإيميل، أو سيبه فاضي.'],fail:['That didn’t go through. Your words are still here, so please try again in a minute.','موصلتش. كلامك لسه موجود، جرّب تاني بعد دقيقة.'],novote:['Your vote didn’t go through. Try again in a minute.','صوتك موصلش. جرّب تاني بعد دقيقة.'],load:['The newest posts didn’t load. Refresh the page to try again.','آخر المشاركات محملتش. حدّث الصفحة وجرّب تاني.']};
+const T={text:{answer:['Your answer, and why','إجابتك، وليه'],idea:['Your idea: what is it, and what did it change?','فكرتك: إيه هي، وغيّرت إيه؟']},none:{answer:['Nobody has answered yet. Yours could be the first.','لسه محدش جاوب. ممكن تبقى أول واحد.'],idea:['No ideas here yet. Share the one that worked for you.','لسه مفيش أفكار هنا. شارك الفكرة اللي نفعت معاك.']},first:['Vote to see what others chose.','صوّت عشان تشوف الباقي اختار إيه.'],late:['Our latest question, still open','آخر سؤال عندنا، ولسه مفتوح'],votes:n=>[n===1?'1 vote so far':`${n} votes so far`,`عدد الأصوات لحد دلوقتي: ${num(n)}`],reply:['L&D Solutions replied:','رد L&D Solutions:'],ours:['L&D Solutions, to get us started','L&D Solutions، عشان نبدأ'],need:['Write a few words and your name.','اكتب كلمتين واسمك.'],mail:['Check the email address, or leave it empty.','راجع الإيميل، أو سيبه فاضي.'],fail:['That didn’t go through. Your words are still here, so please try again in a minute.','موصلتش. كلامك لسه موجود، جرّب تاني بعد دقيقة.'],novote:['Your vote didn’t go through. Try again in a minute.','صوتك موصلش. جرّب تاني بعد دقيقة.'],load:['The newest posts didn’t load. Refresh the page to try again.','آخر المشاركات محملتش. حدّث الصفحة وجرّب تاني.']};
 const today=new Date(Date.now()+72e5).toISOString().slice(0,10),past=Q.filter(q=>q.from<=today),now=past.at(-1)||Q[0],began=Date.now();
+// when the list runs out, the last question stays open but is no longer called this week’s
+const late=Date.parse(today)-Date.parse(now.from)>=7*864e5;
 let data={posts:[],votes:{}},state='',failed=false;
 const key=q=>'ld-vote-'+q.id,mem={},mine=q=>{let v=mem[q.id];try{v=localStorage.getItem(key(q))??v}catch{}return v==null?null:+v},keep=(q,i)=>{mem[q.id]=i;if(SEND)try{localStorage.setItem(key(q),i)}catch{}};
 // text is always set as text, so nothing a visitor writes is read as markup
@@ -135,7 +137,7 @@ const day=d=>new Intl.DateTimeFormat(L()?'ar-EG':'en-GB',{day:'numeric',month:'l
 const post=p=>{const li=el('li'),t=el('p','text',p.text),b=el('p','by');t.dir='auto';const n=el('b','',p.name);n.dir='auto';b.append(n,p.job?(L()?'، ':', ')+p.job:'',' · ',day(p.at));li.append(t,b);if(p.reply){const r=el('div','reply'),x=el('p','',p.reply);x.dir='auto';r.append(el('b','',T.reply[L()]),x);li.append(r)}return li};
 const none=(k)=>el('li','none',failed?T.load[L()]:T.none[k][L()]);
 const draw=()=>{
-  $('ask').textContent=now.ask[L()];
+  $('ask').textContent=now.ask[L()];if(late)$('kind').textContent=T.late[L()];
   const v=data.votes[now.id]||[0,0,0,0],sum=v.reduce((a,b)=>a+b,0),my=mine(now),open=my!=null;
   $('options').replaceChildren(...now.options.map((o,i)=>{const b=el('button',my===i?'mine':'');b.type='button';b.disabled=open||state==='voting';b.append(el('i'),el('span','',o[L()]));if(open&&sum){const pc=Math.round(v[i]/sum*100);b.append(el('b','',num(pc)+(L()?'٪':'%')));requestAnimationFrame(()=>requestAnimationFrame(()=>b.firstChild.style.width=pc+'%'))}b.addEventListener('click',()=>vote(i));return b}));
   $('total').textContent=state==='novote'?T.novote[L()]:open?(sum?T.votes(sum)[L()]:''):T.first[L()];
