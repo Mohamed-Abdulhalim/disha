@@ -1,0 +1,75 @@
+{
+ "id": "/",
+ "name": "L&D Solutions",
+ "short_name": "L&D Solutions",
+ "description": "تدريب للمديرين والفرق والأفراد، بالعربي والإنجليزي.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/ar",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#230a0e",
+ "theme_color": "#230a0e",
+ "categories": [
+  "education",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/app/screen-community-ar.png",
+   "sizes": "780x1560",
+   "type": "image/png",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "/app/screen-home-ar.png",
+   "sizes": "780x1560",
+   "type": "image/png",
+   "form_factor": "narrow"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "سؤال الأسبوع",
+   "url": "/ar/community",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "ابعت طلب",
+   "url": "/ar/request",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
