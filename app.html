@@ -100,7 +100,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 <div><h1 data-other="L&amp;D Solutions على موبايلك">L&amp;D Solutions on your phone</h1>
 <p class="big" data-other="الكورسات والمقالات وسؤال الأسبوع وطلباتك، بضغطة واحدة من شاشة موبايلك. مجاناً، على أندرويد وآيفون.">Courses, articles, the question of the week and your requests, one tap from your home screen. Free, on Android and iPhone.</p>
 <div class="cta"><button class="btn" id="get" type="button" hidden><span data-other="ثبّت التطبيق">Install the app</span></button><a class="btn" id="how" href="#steps"><span data-other="وريني إزاي">Show me how</span></a></div>
-<p id="in" role="status" hidden data-other="التطبيق بقى على موبايلك. افتحه من الشاشة الرئيسية.">The app is on your phone. Open it from your home screen.</p></div>
+<p id="in" role="status" hidden data-other="التطبيق متثبّت عندك. افتحه من الشاشة الرئيسية أو من قائمة التطبيقات.">The app is already installed. Open it from your home screen or your apps.</p></div>
 <div class="phone"><img src="/app/phone-en.webp" data-other-src="/app/phone-ar.webp" width="390" height="780" alt="The app’s Community screen on a phone" data-other-alt="شاشة مجتمعنا في التطبيق على موبايل"></div>
 </div></section>
 <section class="band light" id="steps"><div class="in">
@@ -163,7 +163,7 @@ if(droid){$('droid').classList.add('yours');$('ios').before($('droid'))}
 const done=()=>{$('get').hidden=$('how').hidden=true;$('in').hidden=false};
 const look=()=>{const ready=!!window.ldApp?.ready();$('get').hidden=!ready;$('how').hidden=ready};
 document.addEventListener('ld-install',look);document.addEventListener('ld-installed',done);
-addEventListener('DOMContentLoaded',()=>{look();if(window.ldApp?.inside)done()});
+addEventListener('DOMContentLoaded',()=>{look();if(window.ldApp?.inside)done();navigator.getInstalledRelatedApps?.().then(x=>{if(x.length)done()}).catch(()=>{})});
 $('get').addEventListener('click',()=>window.ldApp.install());
 }
 </script>
