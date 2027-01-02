@@ -1,0 +1,18 @@
+[
+ {"id": "w01", "from": "2027-01-03",
+  "ask": ["You have to cut a training day in half. What goes first?", "لازم تقصّر يوم تدريب للنص. هتشيل إيه الأول؟"],
+  "options": [["The background and history", "الخلفية والتاريخ"], ["Slides we read aloud", "السلايدز اللي بتتقري"], ["Long introductions", "التعارف الطويل"], ["One of the activities", "نشاط من الأنشطة"]],
+  "ours": ["We’d take out the slides we read aloud, and send them as one page to look at later. Practice stays until the very end, because it’s the part people can’t do alone.", "إحنا كنا هنشيل السلايدز اللي بتتقري، ونبعتها في صفحة واحدة يبصوا عليها بعدين. التطبيق آخر حاجة تتشال، لأنه الجزء اللي الناس متقدرش تعمله لوحدها."]},
+ {"id": "w02", "from": "2027-01-10",
+  "ask": ["Someone in your session hasn’t said a word all day. What do you do?", "حد في السيشن متكلمش خالص طول اليوم. هتعمل إيه؟"],
+  "options": [["Put them in a pair", "أخليه يشتغل مع حد"], ["Ask them by name", "أسأله باسمه"], ["Talk to them in the break", "أكلمه في البريك"], ["Leave them alone", "أسيبه براحته"]],
+  "ours": ["We’d start with pairs. Quiet doesn’t always mean lost, and talking to one person is easier than talking to twelve. If nothing changes, we’d have a friendly word in the break.", "إحنا كنا هنبدأ بشغل في أزواج. الساكت مش دايماً تايه، والكلام مع واحد أسهل من الكلام قدام اتناشر. ولو مفيش حاجة اتغيرت، كلمتين لطاف في البريك."]},
+ {"id": "w03", "from": "2027-01-17",
+  "ask": ["What is the hardest part of training where you work?", "إيه أصعب حاجة في التدريب في شغلك؟"],
+  "options": [["Finding the time", "نلاقي وقت"], ["Getting managers to support it", "المديرين يدعموه"], ["People using it afterward", "الناس تستخدمه بعدين"], ["Proving that it worked", "نثبت إنه نفع"]],
+  "ours": ["We’d say the third one. A good session can end in a week if nobody asks about it at work. So we agree with the manager on one thing to look for before the session starts.", "إحنا هنقول التالتة. سيشن كويسة ممكن تضيع في أسبوع لو محدش سأل عنها في الشغل. عشان كده بنتفق مع المدير على حاجة واحدة يبص عليها قبل ما السيشن تبدأ."]},
+ {"id": "w04", "from": "2027-01-24",
+  "ask": ["Where does AI help you most when you prepare training?", "الـAI بيساعدك في إيه أكتر وأنت بتحضّر تدريب؟"],
+  "options": [["Ideas and examples", "أفكار وأمثلة"], ["A first draft", "أول مسودة"], ["Simpler language", "لغة أبسط"], ["I don’t use it yet", "لسه مش بستخدمه"]],
+  "ours": ["For us it’s the first draft, but only from facts we give it. Then we check each number, name and rule before anyone sees it.", "بالنسبة لنا أول مسودة، بس من معلومات إحنا اللي بنديهاله. وبعدها بنراجع كل رقم واسم وقاعدة قبل ما حد يشوفها."]}
+]
