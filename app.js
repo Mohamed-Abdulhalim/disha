@@ -17,6 +17,15 @@
   };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; tell(); });
   addEventListener('appinstalled', () => { prompt = null; document.dispatchEvent(new Event('ld-installed')); });
+  // "Get the app" installs at once where the browser allows it. Anywhere else (iPhone) the link opens the steps.
+  const soon = () => new Promise(done => { if (prompt) return done(true); const t = setTimeout(() => done(false), 1500); document.addEventListener('ld-install', () => { clearTimeout(t); done(!!prompt); }, { once: true }); });
+  document.addEventListener('click', async e => {
+    const a = e.target.closest?.('a.get-app, .get-app a');
+    if (!a || app || e.ctrlKey || e.metaKey || e.shiftKey || !('onbeforeinstallprompt' in window)) return;
+    e.preventDefault();
+    if (await soon()) window.ldApp.install().catch(() => location.assign(a.href));
+    else location.assign(a.href);
+  });
   if (!app) return;
 
   // open in the language used last time

@@ -71,5 +71,15 @@
     }
    ]
   }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://www.ldsolutions.win/app.webmanifest"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://www.ldsolutions.win/app-ar.webmanifest"
+  }
  ]
 }
