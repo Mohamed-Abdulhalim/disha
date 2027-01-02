@@ -63,8 +63,9 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 .dull b{display:block;color:#1f4e9c;font-size:19px;margin-bottom:12px}.dull ul{list-style:disc;padding-inline-start:20px;display:grid;gap:6px}
 .mail{background:#fff;border-radius:10px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -30px #280a0f99}
 .mail .task{font-weight:700;font-size:19px;line-height:1.4;margin-bottom:16px}
-.mail button{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px 14px;border:1.5px solid #e1d8cf;border-radius:6px;background:#faf8f5;color:#3f151c;font:500 15px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer;transition:border-color .2s,background .2s;overflow-wrap:anywhere}
-.mail button:hover{border-color:#8b3042}.mail button.hit{background:#eccd91;border-color:#b98a2f}.mail button.ok{background:#eef3ec;border-color:#8fae93}
+.pick{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px 14px;border:1.5px solid #e1d8cf;border-radius:6px;background:#faf8f5;color:#3f151c;font:500 15px/1.5 Alexandria,sans-serif;text-align:start;cursor:pointer;transition:border-color .2s,background .2s;overflow-wrap:anywhere}
+.pick:hover{border-color:#8b3042}
+.mail button.hit{background:#eccd91;border-color:#b98a2f}.mail button.ok{background:#eef3ec;border-color:#8fae93}
 .mail .left{margin-top:18px;font-weight:700;color:#6a2230}.mail .why{min-height:5em;margin-top:6px;color:#5e3a3f}.mail [hidden]{display:none}
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .ways li{display:flex;flex-direction:column;background:#f2efeb;border-radius:10px;padding:clamp(24px,2.6vw,34px)}
@@ -113,11 +114,11 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 </ul></div></div>
 <div><h3 data-ar="بعد: موقف بتتصرف فيه">After: a situation to act in</h3>
 <div class="mail" id="mail"><p class="task" data-ar="الإيميل ده وصلك حالاً. دوس على التلات علامات اللي بتقول إنه مزيّف.">This email just arrived. Tap the three signs that it’s fake.</p>
-<button type="button" data-sign="1" data-ar="من: الدعم الفني، ⁦support@delta-home.help-desk.example⁩">From: IT Support &lt;support@delta-home.help-desk.example&gt;</button>
-<button type="button" data-fine="1" data-ar="أهلاً سارة،">Hello Sara,</button>
-<button type="button" data-sign="2" data-ar="الباسورد هينتهي خلال ٣٠ دقيقة. لو متصرفتيش دلوقتي، حسابك هيتقفل.">Your password expires in 30 minutes. If you don’t act now, your account will be closed.</button>
-<button type="button" data-sign="3" data-ar="جدّدي من هنا: ⁦delta-home.login-check.example⁩">Renew it here: delta-home.login-check.example</button>
-<button type="button" data-fine="2" data-ar="شكراً، فريق الدعم الفني">Thank you, the IT team</button>
+<button type="button" class="pick" data-sign="1" data-ar="من: الدعم الفني، ⁦support@delta-home.help-desk.example⁩">From: IT Support &lt;support@delta-home.help-desk.example&gt;</button>
+<button type="button" class="pick" data-fine="1" data-ar="أهلاً سارة،">Hello Sara,</button>
+<button type="button" class="pick" data-sign="2" data-ar="الباسورد هينتهي خلال ٣٠ دقيقة. لو متصرفتيش دلوقتي، حسابك هيتقفل.">Your password expires in 30 minutes. If you don’t act now, your account will be closed.</button>
+<button type="button" class="pick" data-sign="3" data-ar="جدّدي من هنا: ⁦delta-home.login-check.example⁩">Renew it here: delta-home.login-check.example</button>
+<button type="button" class="pick" data-fine="2" data-ar="شكراً، فريق الدعم الفني">Thank you, the IT team</button>
 <p class="left"><span data-ar="العلامات اللي لقيتها:">Signs found:</span> <span id="found">0</span></p>
 <div class="why" aria-live="polite"><p data-why="0" data-ar="دوس على أي سطر.">Tap any line.</p>
 <p data-why="s1" hidden data-ar="صح. اسم الشركة موجود في العنوان، بس العنوان نفسه مش بتاعها. بص على آخر جزء قبل النقطة الأخيرة.">Yes. The company’s name is in the address, but the address isn’t the company’s. Read it from the end.</p>
@@ -129,6 +130,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 </div></div></div>
 </div>
 </div></section>
+{{course}}
 <section class="band light" id="ways"><div class="in">
 <h2 data-ar="تلات طرق تبدأ بيها">Three ways to start</h2>
 <ul class="ways">
@@ -147,7 +149,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 <a href="/samples/workbook.webp"><img src="/samples/workbook.webp" width="910" height="1287" alt="Workbook page with a key idea, an example and space to write" data-ar-alt="صفحة من الكتيب فيها فكرة ومثال ومكان للكتابة" loading="lazy"><span data-ar="كتيب الناس بتكتب فيه">A workbook people write in</span></a>
 <a href="/samples/customer-service-quick-guide.pdf"><img src="/samples/quick-guide.webp" width="909" height="1287" alt="One-page quick guide for customer service" data-ar-alt="دليل سريع لخدمة العملاء في صفحة واحدة" loading="lazy"><span data-ar="دليل سريع، افتح الـPDF">A quick guide, open the PDF</span></a>
 </div>
-<div class="more"><a class="btn deep" href="/#sample"><span data-ar="جرّب سؤال من كورس لينا">Try a question from our course</span></a></div>
+<div class="more"><a class="btn deep" href="#course"><span data-ar="جرّب الكورس القصير">Try the short course</span></a><a class="btn line" href="/#sample"><span data-ar="جرّب سؤال من كورس لينا">Try a question from our course</span></a></div>
 </div></section>
 <section class="band velvet" id="steps"><div class="in">
 <h2 data-ar="بنشتغل إزاي">How it works</h2>
