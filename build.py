@@ -373,7 +373,7 @@ def fill(name):
         "host": lambda: urlparse(ADDRESS).netloc,
         "address": lambda: address_tags(path),
         "share": lambda: share_tags(path),
-        "switch": lambda: f'<a class="lang" id="lang" href="{ar_path(path)}" data-ar-href="{path}" hreflang="ar" data-ar-hreflang="en" lang="ar" data-ar-lang="en" data-ar="English">العربية</a>',
+        "switch": lambda: ("" if name in ("app", "offline", "request", "check") else TO_APP) + f'<a class="lang" id="lang" href="{ar_path(path)}" data-ar-href="{path}" hreflang="ar" data-ar-hreflang="en" lang="ar" data-ar-lang="en" data-ar="English">العربية</a>',
     }
     page = page.replace("{{footer}}", parts["footer"]())
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)](), page)
@@ -412,12 +412,25 @@ def resolve_requests(page):
     return re.sub(r'<a data-topic [^>]*data-ar="([^"]*)">([^<]*)</a>', topic, page)
 
 
+TO_APP = '<a class="get-app to-app" href="/app" data-ar="حمّل التطبيق">Get the app</a>\n'
 APP = """<link rel="manifest" href="/app.webmanifest" data-ar-href="/app-ar.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="L&amp;D Solutions">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/app.js" defer></script>
+<style>
+.top a.to-app{gap:8px;padding:0 15px;border:1px solid #eccd91;border-radius:6px;color:#eccd91;font-weight:700;font-size:15px}.top a.to-app:hover{background:#eccd91;color:#3e151c}
+.to-app::before{content:"";flex:none;width:12px;height:20px;border:2px solid;border-radius:4px;background:linear-gradient(currentColor,currentColor) 50% calc(100% - 2px)/4px 2px no-repeat}
+.top a.to-app,.top .in:has(.to-app) .lang,.top .in:has(.to-app) nav a{flex:none}
+@media(max-width:1319px){.top .in:has(.to-app) a.ask{display:none}}
+@media(min-width:1320px){.top .in:has(.ask){gap:16px;max-width:1280px}.top .in:has(.ask) nav{gap:16px}}
+@media(min-width:861px) and (max-width:1200px){.top .in:has(.to-app) nav a:nth-child(3),.top .in:has(.to-app) nav a:last-child{display:none}.top .in:has(.to-app){gap:14px}.top .in:has(.to-app) nav{gap:14px}}
+@media(max-width:860px){.top .in:has(.to-app) nav{display:none}}
+@media(max-width:420px){.top a.to-app{padding:0 12px;font-size:14px}.to-app::before{display:none}.top .in:has(.to-app) .lang{padding:0 11px!important;font-size:14px!important}.top .in:has(.to-app){gap:10px}}
+@media(max-width:379px){.top .in:has(.to-app) .me{gap:8px}.top .in:has(.to-app) .me svg{width:28px}.top .in:has(.to-app) .me span{font-size:14px}.top .in:has(.to-app){padding-inline:14px}}
+@media(max-width:350px){.top .in:has(.to-app) .me span{display:none}}
+</style>
 </head>"""
 
 
