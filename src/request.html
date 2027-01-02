@@ -124,7 +124,7 @@ const show=()=>{
   $('company-note').hidden=firm;
   const c=$('course'),named=TOPICS[topic];
   $('which').hidden=c.value!=='other';$('f-which').disabled=$('which').hidden||kind()!=='course';
-  $('about').hidden=!named||kind()==='course'||kind()==='ai';
+  $('about').hidden=!named||['course','ai','design'].includes(kind());
   if(named)$('about-name').textContent=named[ar()?1:0];
 };
 const clear=box=>{box.querySelector('.err')?.remove();for(const i of all('[aria-invalid]',box)){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}};
@@ -170,6 +170,8 @@ const collect=()=>{
   return {rows,data};
 };
 function both(e){const now=e.textContent,o=e.dataset.other??now;return ar()?[o,now]:[now,o]}
+// the request sheet knows company requests, so a course design request arrives as one, with every answer under Needs
+const post=d=>d.kind!=='design'?d:{...d,kind:'company',topic:'Course design and content',need:[['Start',d.need],['They have',d.have],['Length',d.length],['Tool',d.tool]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n'),tool:''};
 const title=([key,label])=>label?label[ar()?1:0]:key==='kind'||key==='topic'?w()[key]:w().you[key];
 const fail=()=>{const f=$('fail');f.textContent=w().failed;f.hidden=false};
 const finish=()=>{
@@ -192,7 +194,7 @@ form.addEventListener('submit',async e=>{
   b.disabled=true;b.textContent=w().sending;
   try{
     if(SEND){
-      const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...data,reply:'Email',site:ar()?'Arabic':'English',website:form.elements.website.value,seconds:Math.round((Date.now()-began)/1000)}),signal:AbortSignal.timeout(30000)});
+      const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...post(data),reply:'Email',site:ar()?'Arabic':'English',website:form.elements.website.value,seconds:Math.round((Date.now()-began)/1000)}),signal:AbortSignal.timeout(30000)});
       if(!r.ok||!(await r.json()).ok)throw 0;
     }
     sent={rows,data};finish();scrollTo({top:0});$('done').querySelector('h2').focus({preventScroll:true});
@@ -203,6 +205,7 @@ const first=form.querySelector(`[name=kind][value="${CSS.escape(query.get('for')
 if(first)first.checked=true;
 if(kind()==='course'&&[...$('course').options].some(o=>o.value===topic))$('course').value=topic;
 if(kind()==='ai'&&TOPICS[topic]?.[2]!=null)all('[data-kind=ai] [name=need]')[TOPICS[topic][2]].checked=true;
+if(kind()==='design'&&query.get('start')){const i=['design','build','fix'].indexOf(query.get('start'));if(i>=0)all('[data-kind=design] [name=need]')[i].checked=true}
 if(kind()==='company'&&TOPICS[topic])all('[data-kind=company] [name=need]')[0].checked=true;
 show();
 addEventListener('pageshow',show);
